@@ -1160,34 +1160,34 @@
     {
       "id": "light-motion-blur",
       "status": "in_progress",
-      "progress": 2,
+      "progress": 60,
       "module": "Cycles Lighting · Motion Blur",
       "thumb": null,
       "thumbPosition": null,
       "releaseTrack": null,
       "releaseTag": null,
-      "syncedHash": "02fee759a7f6efd7",
+      "syncedHash": "f5fb69bd31f69626",
       "links": [],
       "i18n": {
         "en": {
           "titleHtml": "Light Motion Blur",
-          "badge": "In Progress · Phase 1 Design",
+          "badge": "In Progress · Phase 1 Validated",
           "descHtml": "Addresses stock Cycles' limitation where lights remain stationary in world coordinates during a frame—enabling world-space light motion interpolation across the shutter interval so moving or camera-attached lights produce accurate motion blur.",
-          "progressLabel": "Development Progress (Phase-1 Light Motion Core & Manual Light-Tree-Off Path Defined, with Light Tree / Constant Handling Deferred; Zero-Scale Decomposition & Numerical Model Finalized; Only Native Light UI Source Changes So Far — Motion Core Not Yet Implemented, Built, or Rendered)",
+          "progressLabel": "Development Progress (Phase-1 Isolated Branch & Matching Runtime Built; 18 Focused C++ Tests, CPU / OptiX Bounded Renders, Full-Res Vehicle Output, Deep EXR / Light Linking / Overscan & Cancel-and-Rerender Checks Passed; Requires Manual Light Tree Off — Light Tree & Constant Support Deferred; Equal-Noise Efficiency, Peak GPU Memory, Other Platforms, Mainline Merge & Release Pending)",
           "milestones": []
         },
         "zh": {
           "titleHtml": "灯光 Motion Blur (<code>Light Motion Blur</code>)",
-          "badge": "首阶段设计定型 · In Progress",
+          "badge": "首阶段运行已验证 · In Progress",
           "descHtml": "解决原版 Cycles 运动模糊未计算灯光在世界坐标中位移的问题（当前帧渲染期间灯光保持静止，导致随相机或载具同步移动的灯光产生错误拖影），在快门区间内支持灯光世界空间运动插值。",
-          "progressLabel": "当前研发进度（已确定首阶段灯光运动核心与手动关闭 Light Tree 路径，Light Tree 与 Constant 处理后延；零缩放分解算法及数值模型已闭合；当前仅完成原生灯光 UI 源码修改，运动核心尚未实现、构建或渲染）",
+          "progressLabel": "当前研发进度（首阶段独立分支及匹配运行时已完整构建；18 项聚焦 C++ 测试、CPU / OptiX 有界渲染、汽车场景全分辨率输出、Deep EXR / Light Linking / Overscan 及取消后重渲验证均已通过；当前需手动关闭 Light Tree，Light Tree 与 Constant 支持后延；同噪声效率、GPU 显存峰值、其他平台验证及合入发布仍待完成）",
           "milestones": []
         },
         "fr": {
           "titleHtml": "Flou de mouvement des lumières (<code>Light Motion Blur</code>)",
-          "badge": "En cours · Conception phase 1",
+          "badge": "En cours · Phase 1 validée",
           "descHtml": "Corrige la limitation de Cycles standard où les lumières restent fixes en coordonnées monde durant l'obturation — prenant en charge l'interpolation du mouvement des lumières dans l'espace monde sur l'intervalle d'obturation pour éviter tout flou erroné lorsque les lumières se déplacent ou suivent la caméra.",
-          "progressLabel": "Progression (Périmètre phase 1 défini pour le cœur de mouvement des lumières et le mode sans Light Tree, avec Light Tree / Constant reportés ; algorithme de décomposition à échelle nulle et modèle numérique finalisés ; seules les modifications sources de l'interface native des lumières sont présentes — cœur non encore implémenté, compilé ni rendu)",
+          "progressLabel": "Progression (Branche isolée phase 1 et runtime correspondant compilés ; 18 tests C++ ciblés, rendus CPU / OptiX bornés, sortie véhicule pleine résolution, Deep EXR / Light Linking / Overscan et reprise après annulation validés ; nécessite de désactiver Light Tree manuellement — prise en charge Light Tree et Constant reportée ; efficacité à bruit égal, pic mémoire GPU, autres plateformes, fusion et publication en attente)",
           "milestones": []
         }
       }
