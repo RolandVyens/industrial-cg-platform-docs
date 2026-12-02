@@ -64,7 +64,7 @@
     "blob": "243180297921654f80b4e822769625e94b0ddf81"
   },
   "en/feature-tracking.md": {
-    "lastmod": "2026-12-02T14:18:51.000Z",
+    "lastmod": "2026-12-02T14:47:01.000Z",
     "blob": "aae8775a124b4e033b35c5914ff8aaadc0d79e48"
   },
   "en/index.md": {
@@ -195,6 +195,10 @@
     "lastmod": "2026-11-18T11:40:10.000Z",
     "blob": "b36a7d3318e3da4cc838ec178cd827c1c5744d1b"
   },
+  "en/tutorials/index.md": {
+    "lastmod": "2026-12-02T14:19:41.759Z",
+    "blob": "672c8be7620ad5b2575ae16147e479309baaa3fc"
+  },
   "en/vs-stock-blender/index.md": {
     "lastmod": "2026-11-28T07:47:24.000Z",
     "blob": "0aeb0010c848ee9f77272d2e6311b7e83d0faa7c"
@@ -232,7 +236,7 @@
     "blob": "9274924829a46942afb6272b1b3a3e5581087afc"
   },
   "fr/feature-tracking.md": {
-    "lastmod": "2026-12-02T14:18:51.000Z",
+    "lastmod": "2026-12-02T14:47:01.000Z",
     "blob": "5aa952d935f4b169a3a80c4d95ca7355eb2316e6"
   },
   "fr/index.md": {
@@ -363,6 +367,10 @@
     "lastmod": "2026-11-18T11:40:10.000Z",
     "blob": "662dcf6d55e05da2b9373c465a14efa807788d62"
   },
+  "fr/tutorials/index.md": {
+    "lastmod": "2026-12-02T14:19:43.905Z",
+    "blob": "b5c000650fc285696f4e47ef86637567f97ec69e"
+  },
   "fr/vs-stock-blender/index.md": {
     "lastmod": "2026-11-28T07:47:24.000Z",
     "blob": "0336610dd21c2a213636993daf60136aacf4d8a0"
@@ -404,7 +412,7 @@
     "blob": "dc93562aced942d1bfe1db83e4923594ae2b15a9"
   },
   "zh/feature-tracking.md": {
-    "lastmod": "2026-12-02T14:18:51.000Z",
+    "lastmod": "2026-12-02T14:47:01.000Z",
     "blob": "697ce85d872c5e3000a07f8aa1a63680c9b0428f"
   },
   "zh/index.md": {
@@ -534,6 +542,10 @@
   "zh/industrial-pipeline-tools.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
     "blob": "d70637f4db17368cd49a0be6130241db0d72fe75"
+  },
+  "zh/tutorials/index.md": {
+    "lastmod": "2026-12-02T14:19:42.834Z",
+    "blob": "b6dc4a6a8a1b077d56cff70fd0e0b477e9686513"
   },
   "zh/vs-stock-blender/index.md": {
     "lastmod": "2026-11-28T07:47:24.000Z",
