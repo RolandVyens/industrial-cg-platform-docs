@@ -1266,6 +1266,102 @@
           "milestones": []
         }
       }
+    },
+    {
+      "id": "viewport-lightgroup-preview",
+      "status": "planned",
+      "progress": 0,
+      "module": "Cycles Viewport · Lightgroups",
+      "thumb": null,
+      "thumbPosition": null,
+      "releaseTrack": null,
+      "releaseTag": null,
+      "syncedHash": null,
+      "links": [],
+      "i18n": {
+        "en": {
+          "titleHtml": "Viewport Lightgroup Preview",
+          "badge": "Planned",
+          "descHtml": "Interactive Cycles viewport preview of individual Lightgroups—allowing lighting artists to solo, mute, and inspect per-lightgroup illumination directly in the 3D Viewport without launching a full F12 render.",
+          "milestones": []
+        },
+        "zh": {
+          "titleHtml": "视口灯光组预览 (<code>Viewport Lightgroup Preview</code>)",
+          "badge": "规划中",
+          "descHtml": "支持在 3D 视口中直接实时预览各个 Lightgroup 的照明贡献，灯光师无需启动完整渲染即可在交互视口内独显、隔离并微调单组灯光效果。",
+          "milestones": []
+        },
+        "fr": {
+          "titleHtml": "Aperçu des Lightgroups dans le viewport (<code>Viewport Lightgroup Preview</code>)",
+          "badge": "Prévu",
+          "descHtml": "Aperçu interactif des groupes de lumières (Lightgroups) directement dans le viewport Cycles, permettant aux artistes d'isoler et de vérifier l'éclairage par groupe sans lancer un rendu complet.",
+          "milestones": []
+        }
+      }
+    },
+    {
+      "id": "qt-light-manager",
+      "status": "planned",
+      "progress": 0,
+      "module": "bQt · PySide6 · Lighting UI",
+      "thumb": null,
+      "thumbPosition": null,
+      "releaseTrack": null,
+      "releaseTag": null,
+      "syncedHash": null,
+      "links": [],
+      "i18n": {
+        "en": {
+          "titleHtml": "Qt Light Manager",
+          "badge": "Planned",
+          "descHtml": "Dedicated top-level Qt lighting spreadsheet and control window for multi-light VFX shots—supporting batch solo/mute, exposure, color, Lightgroup assignment, and live scene write-back.",
+          "milestones": []
+        },
+        "zh": {
+          "titleHtml": "Qt 灯光管理器 (<code>Qt Light Manager</code>)",
+          "badge": "规划中",
+          "descHtml": "基于 Qt 构建的独立顶级灯光管理窗口，专为多灯光复杂镜头设计，支持批量开关、独显（Solo）、曝光与色温调节、Lightgroup 分配及实时同步写回 Blender 场景。",
+          "milestones": []
+        },
+        "fr": {
+          "titleHtml": "Gestionnaire de lumières Qt (<code>Qt Light Manager</code>)",
+          "badge": "Prévu",
+          "descHtml": "Fenêtre Qt autonome de gestion des lumières pour les plans VFX complexes : solo/mute par lots, exposition, couleur, affectation de Lightgroups et synchronisation directe dans la scène.",
+          "milestones": []
+        }
+      }
+    },
+    {
+      "id": "qt-override-manager",
+      "status": "planned",
+      "progress": 0,
+      "module": "bQt · PySide6 · Overrides UI",
+      "thumb": null,
+      "thumbPosition": null,
+      "releaseTrack": null,
+      "releaseTag": null,
+      "syncedHash": null,
+      "links": [],
+      "i18n": {
+        "en": {
+          "titleHtml": "Qt Override Manager",
+          "badge": "Planned",
+          "descHtml": "Dedicated top-level Qt window for authoring, inspecting, and batch-managing per-ViewLayer and per-collection render overrides across complex multi-layer VFX shots.",
+          "milestones": []
+        },
+        "zh": {
+          "titleHtml": "Qt Override 管理器 (<code>Qt Override Manager</code>)",
+          "badge": "规划中",
+          "descHtml": "基于 Qt 构建的独立顶级 Override 管理窗口，用于集中查看、编排与批量管理复杂多视图层镜头中的集合与物体级渲染覆盖（Overrides）。",
+          "milestones": []
+        },
+        "fr": {
+          "titleHtml": "Gestionnaire d'Overrides Qt (<code>Qt Override Manager</code>)",
+          "badge": "Prévu",
+          "descHtml": "Fenêtre Qt autonome dédiée à la création, l'inspection et la gestion par lots des remplacements de rendu (Overrides) par ViewLayer et par collection dans les plans VFX multicouches.",
+          "milestones": []
+        }
+      }
     }
   ]
 }
