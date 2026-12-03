@@ -1167,26 +1167,37 @@
       "releaseTrack": null,
       "releaseTag": null,
       "syncedHash": "3b6801317aef1105",
-      "links": [],
+      "links": [
+        {
+          "href": "https://github.com/qishao176/Blender_QCycles",
+          "external": true,
+          "primary": false,
+          "label": {
+            "en": "Credit: Blender QCycles (qishao176) ↗",
+            "zh": "致谢来源：Blender QCycles (qishao176) ↗",
+            "fr": "Crédit : Blender QCycles (qishao176) ↗"
+          }
+        }
+      ],
       "i18n": {
         "en": {
           "titleHtml": "Light Motion Blur",
           "badge": "In Progress · Constant Shutter Fixed",
-          "descHtml": "Addresses stock Cycles' limitation where lights remain stationary in world coordinates during a frame—enabling world-space light motion interpolation across the shutter interval so moving or camera-attached lights produce accurate motion blur.",
+          "descHtml": "Addresses stock Cycles' limitation where lights remain stationary in world coordinates during a frame—enabling world-space light motion interpolation across the shutter interval so moving or camera-attached lights produce accurate motion blur. Ported from <strong>Blender QCycles</strong> (credit: <code>qishao176</code>).",
           "progressLabel": "Development Progress (Phase-1 Light Motion Bounded Validation Done; Standalone Constant-Shutter Uniform Sampling & Lifecycle Fix Passed CPU / OptiX Builds, 22 Native Tests & Curve/Toggle Checks — No Endpoint Clipping & Identical Custom-Curve / Motion-Off Output; Moving Lights Still Require Manual Light Tree Off; Light Tree Support, Performance, Platform Qualification, Merge & Release Pending)",
           "milestones": []
         },
         "zh": {
           "titleHtml": "灯光 Motion Blur (<code>Light Motion Blur</code>)",
           "badge": "Constant 快门修复已验证 · In Progress",
-          "descHtml": "解决原版 Cycles 运动模糊未计算灯光在世界坐标中位移的问题（当前帧渲染期间灯光保持静止，导致随相机或载具同步移动的灯光产生错误拖影），在快门区间内支持灯光世界空间运动插值。",
+          "descHtml": "解决原版 Cycles 运动模糊未计算灯光在世界坐标中位移的问题（当前帧渲染期间灯光保持静止，导致随相机或载具同步移动的灯光产生错误拖影），在快门区间内支持灯光世界空间运动插值。移植自 <strong>Blender QCycles</strong>（Credit：<code>qishao176</code>）。",
           "progressLabel": "当前研发进度（首阶段灯光运动开发版已完成有界验证；Constant 快门独立修复已落地并通过 CPU / OptiX 构建、22 项聚焦原生测试及曲线/开关切换验证，默认均匀采样不再截短首尾，自定义快门曲线与关闭运动模糊对照完全一致；动态灯仍需手动关闭 Light Tree，Light Tree 支持、性能与多平台验收及合入发布待完成）",
           "milestones": []
         },
         "fr": {
           "titleHtml": "Flou de mouvement des lumières (<code>Light Motion Blur</code>)",
           "badge": "En cours · Obturateur Constant corrigé",
-          "descHtml": "Corrige la limitation de Cycles standard où les lumières restent fixes en coordonnées monde durant l'obturation — prenant en charge l'interpolation du mouvement des lumières dans l'espace monde sur l'intervalle d'obturation pour éviter tout flou erroné lorsque les lumières se déplacent ou suivent la caméra.",
+          "descHtml": "Corrige la limitation de Cycles standard où les lumières restent fixes en coordonnées monde durant l'obturation — prenant en charge l'interpolation du mouvement des lumières dans l'espace monde sur l'intervalle d'obturation pour éviter tout flou erroné lorsque les lumières se déplacent ou suivent la caméra. Porté depuis <strong>Blender QCycles</strong> (crédit : <code>qishao176</code>).",
           "progressLabel": "Progression (Validation bornée phase 1 terminée ; correctif autonome de l'obturateur Constant validé sur CPU / OptiX, 22 tests natifs et bascules courbe/interrupteur — plus de troncature des extrémités et résultats identiques en courbe personnalisée ou flou désactivé ; Light Tree manuel encore requis pour les lumières mobiles ; prise en charge Light Tree, performances, multiplateforme, fusion et publication en attente)",
           "milestones": []
         }
