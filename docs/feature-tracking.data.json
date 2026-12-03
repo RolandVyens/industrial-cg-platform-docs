@@ -1160,13 +1160,13 @@
     {
       "id": "light-motion-blur",
       "status": "in_progress",
-      "progress": 65,
+      "progress": 85,
       "module": "Cycles Lighting · Motion Blur",
       "thumb": null,
       "thumbPosition": null,
       "releaseTrack": null,
       "releaseTag": null,
-      "syncedHash": "7d52c065a6cf30a4",
+      "syncedHash": "6d937cfa76375a12",
       "links": [
         {
           "href": "https://github.com/qishao176/Blender_QCycles",
@@ -1182,23 +1182,23 @@
       "i18n": {
         "en": {
           "titleHtml": "Light Motion Blur",
-          "badge": "In Progress · Light Tree Integration",
+          "badge": "In Progress · Light Tree Validated",
           "descHtml": "Addresses stock Cycles' limitation where lights remain stationary in world coordinates during a frame—enabling world-space light motion interpolation across the shutter interval so moving or camera-attached lights produce accurate motion blur. Ported from <strong>Blender QCycles</strong> (credit: <code>qishao176</code>).",
-          "progressLabel": "Development Progress (Phase-1 Light Motion & Constant-Shutter Fix Bounded Validation Complete; Light Tree Support Now Underway — Reusing Native Single Light Tree & Motion Parameters to Bound Performance Overhead and Complexity; Source Build & Focused Verification in Progress, Light-Tree-Enabled Runtime Qualification, Mainline Merge & Release Pending)",
+          "progressLabel": "Development Progress (Light Motion Core, Constant Shutter & Light Tree Support Implemented on Feature Branch; Windows Build, 25 Native Tests, CPU / OptiX Contract Checks & 128 spp Vehicle Comparison Passed — Warmed Scene Roughly Parity, Static Probes +3–7% Overhead, Few-Light Glass ~11.5% Slower; Broad Performance/Platform Qualification, Integration & Release Pending)",
           "milestones": []
         },
         "zh": {
           "titleHtml": "灯光 Motion Blur (<code>Light Motion Blur</code>)",
-          "badge": "Light Tree 集成验证中 · In Progress",
+          "badge": "Light Tree 研发已验证 · In Progress",
           "descHtml": "解决原版 Cycles 运动模糊未计算灯光在世界坐标中位移的问题（当前帧渲染期间灯光保持静止，导致随相机或载具同步移动的灯光产生错误拖影），在快门区间内支持灯光世界空间运动插值。移植自 <strong>Blender QCycles</strong>（Credit：<code>qishao176</code>）。",
-          "progressLabel": "当前研发进度（首阶段灯光运动与 Constant 快门修复已完成有界验证；已启动 Light Tree 支持实施，复用原生单树与运动参数以控制性能开销与复杂度；当前处于源码构建及专项验证阶段，尚未取得开启 Light Tree 运行资格，尚未合入或发布）",
+          "progressLabel": "当前研发进度（灯光运动核心、Constant 快门与 Light Tree 支持已在独立特性分支完成开发，复用原生单树与运动数据；匹配 Windows 构建、25 项原生测试、CPU / OptiX 合同及汽车 128 spp 对照通过——原场景热身基本持平，静态探针仍有 3–7% 开销，少灯玻璃开树约慢 11.5%；广泛性能/平台验收、主线集成与正式发布待完成）",
           "milestones": []
         },
         "fr": {
           "titleHtml": "Flou de mouvement des lumières (<code>Light Motion Blur</code>)",
-          "badge": "En cours · Intégration Light Tree",
+          "badge": "En cours · Light Tree validé",
           "descHtml": "Corrige la limitation de Cycles standard où les lumières restent fixes en coordonnées monde durant l'obturation — prenant en charge l'interpolation du mouvement des lumières dans l'espace monde sur l'intervalle d'obturation pour éviter tout flou erroné lorsque les lumières se déplacent ou suivent la caméra. Porté depuis <strong>Blender QCycles</strong> (crédit : <code>qishao176</code>).",
-          "progressLabel": "Progression (Validation bornée phase 1 et correctif d'obturateur Constant terminés ; intégration Light Tree en cours en réutilisant l'arbre unique natif et les paramètres de mouvement afin de limiter le surcoût et la complexité ; compilation et vérifications ciblées en cours, qualification d'exécution avec Light Tree actif, fusion et publication en attente)",
+          "progressLabel": "Progression (Cœur de mouvement des lumières, obturateur Constant et prise en charge Light Tree implémentés sur branche dédiée ; compilation Windows, 25 tests natifs, contrôles CPU / OptiX et comparaison véhicule 128 spp validés — scène chauffée quasi à parité, sondes statiques +3–7 %, verre peu éclairé ~11,5 % plus lent ; qualification performances/plateformes, intégration et publication en attente)",
           "milestones": []
         }
       }
@@ -1231,6 +1231,38 @@
           "titleHtml": "Échantillons supplémentaires par Shader et Objet (<code>Shader &amp; Object Extra Samples</code>)",
           "badge": "Prévu",
           "descHtml": "Permet d'allouer un budget d'échantillons supplémentaire ciblé par shader ou par objet afin d'éliminer localement le bruit (réflexions rugueuses, transmission, SSS, actifs principaux) sans augmenter l'échantillonnage global de la scène.",
+          "milestones": []
+        }
+      }
+    },
+    {
+      "id": "high-perf-animation-initiative",
+      "status": "planned",
+      "progress": 0,
+      "module": "Animation · Rigging · Depsgraph",
+      "thumb": null,
+      "thumbPosition": null,
+      "releaseTrack": null,
+      "releaseTag": null,
+      "syncedHash": null,
+      "links": [],
+      "i18n": {
+        "en": {
+          "titleHtml": "High-Performance Animation Initiative",
+          "badge": "Planned",
+          "descHtml": "Long-term animation and rigging performance initiative targeting a <strong>100× speedup</strong> in complex character rig evaluation and viewport playback for heavy production animation shots.",
+          "milestones": []
+        },
+        "zh": {
+          "titleHtml": "高性能动画计划 (<code>High-Performance Animation Initiative</code>)",
+          "badge": "规划中",
+          "descHtml": "面向重度角色与复杂绑定镜头的长期性能攻坚计划，目标将动画 Rig 求值与视口回放性能提升 <strong>100 倍</strong>，消除影视级多角色动画制作中的交互与回放瓶颈。",
+          "milestones": []
+        },
+        "fr": {
+          "titleHtml": "Initiative d'animation haute performance (<code>High-Performance Animation Initiative</code>)",
+          "badge": "Prévu",
+          "descHtml": "Initiative dédiée aux performances d'animation et de rigging visant une accélération de <strong>100×</strong> de l'évaluation des rigs complexes et de la lecture en viewport pour les plans de production lourds.",
           "milestones": []
         }
       }
