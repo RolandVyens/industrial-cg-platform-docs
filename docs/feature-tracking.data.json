@@ -16,14 +16,14 @@
       "thumbPosition": null,
       "releaseTrack": null,
       "releaseTag": null,
-      "syncedHash": "82eaaa207bd8ba90",
+      "syncedHash": "06d302d236f2e354",
       "links": [],
       "i18n": {
         "en": {
           "titleHtml": "Real-Time World Light Fog (<code>Atmosphere Volume</code>)",
           "badge": "In Progress · Viewport & Deep Verified",
-          "descHtml": "An Arnold-style <code>Atmosphere Volume</code> World shader node and dedicated <code>Atmosphere</code> render pass for Cycles—generating volumetric light beams (God Rays) for point, spot, and area lights with native <strong>Deep EXR output</strong> and intuitive density, scatter tint, attenuation, anisotropy, and per-light sampling controls.",
-          "progressLabel": "Development Progress (5.2.5 & 5.3.1 Pre-Acceptance Candidates Passed Atmosphere Deep Windows CPU/OptiX, Nuke Flatten/Insert & 4K 1,000-Light Same-Frame Parity; Windows OptiX Interactive Viewport Measured at ~10–12 Updates/s on 1,000-Light Scene with Fog Active; Other Supported GPU Backends, Denoising/Convergence, Production Merge & Public Release Pending)",
+          "descHtml": "An Arnold-style <code>Atmosphere Volume</code> World shader node and dedicated <code>Atmosphere</code> render pass for Cycles—generating volumetric light beams (God Rays) for point, spot, and area lights with native <strong>Deep EXR output</strong>, per-lightgroup routing into existing <code>Volume</code> / <code>Volume Direct</code> passes (wired in candidate), and intuitive density, scatter tint, attenuation, anisotropy, and per-light sampling controls.",
+          "progressLabel": "Development Progress (5.2.5 & 5.3.1 Pre-Acceptance Candidates Passed Atmosphere Deep Windows CPU/OptiX, Nuke Flatten/Insert & 4K 1,000-Light Same-Frame Parity; Windows OptiX Interactive Viewport Measured at ~10–12 Updates/s on 1,000-Light Scene with Fog Active; Per-Lightgroup Fog Pass Routing Wired in Candidate Source — Dedicated Lightgroup Output & Performance Acceptance, Other Supported GPU Backends, Denoising/Convergence, Production Merge & Public Release Pending)",
           "milestones": [
             {
               "done": true,
@@ -70,8 +70,8 @@
         "zh": {
           "titleHtml": "实时世界灯光雾 (<code>Atmosphere Volume</code>)",
           "badge": "视口与 Deep 已验证 · In Progress",
-          "descHtml": "Cycles 世界着色器中的实时灯光雾（<code>Atmosphere Volume</code>）节点与独立 <code>Atmosphere</code> 渲染通道：点光源、聚光灯与面光源均可生成体积光束（丁达尔光 / God Rays），原生支持 <strong>Deep EXR 深度输出</strong>，并提供直观的浓度、散射染色、吸收衰减、各向异性与逐灯采样控制。",
-          "progressLabel": "当前研发进度（5.2.5 候选及基于 5.3.0 的 5.3.1 预验候选已通过 Atmosphere Deep 的 Windows CPU / OptiX、Nuke 展平与插片验证及原始千灯 4K 同帧对照；原始千灯场景已完成 Windows OptiX 交互视口实测，开雾拖动每秒更新约 10–12 次；其余 GPU 后端性能、降噪与收敛、生产合入及正式发布待完成）",
+          "descHtml": "Cycles 世界着色器中的实时灯光雾（<code>Atmosphere Volume</code>）节点与独立 <code>Atmosphere</code> 渲染通道：点光源、聚光灯与面光源均可生成体积光束（丁达尔光 / God Rays），原生支持 <strong>Deep EXR 深度输出</strong>（候选版已接通雾光按灯组输出至现有 <code>Volume</code> / <code>Volume Direct</code> 通道），并提供直观的浓度、散射染色、吸收衰减、各向异性与逐灯采样控制。",
+          "progressLabel": "当前研发进度（5.2.5 候选及基于 5.3.0 的 5.3.1 预验候选已通过 Atmosphere Deep 的 Windows CPU / OptiX、Nuke 展平与插片验证及原始千灯 4K 同帧对照；原始千灯场景已完成 Windows OptiX 交互视口实测，开雾拖动每秒更新约 10–12 次；雾光灯组通道已在候选源码接通，灯组专项输出与性能验收、其余 GPU 后端性能、降噪与收敛、生产合入及正式发布待完成）",
           "milestones": [
             {
               "done": true,
@@ -118,8 +118,8 @@
         "fr": {
           "titleHtml": "Brouillard lumineux mondial en temps réel (<code>Atmosphere Volume</code>)",
           "badge": "En cours · Viewport & Deep validés",
-          "descHtml": "Nœud de shader mondial <code>Atmosphere Volume</code> (inspiré d'Arnold) et passe dédiée <code>Atmosphere</code> pour Cycles : génère des faisceaux volumétriques (God Rays) pour les lumières ponctuelles, spots et zones avec <strong>sortie Deep EXR native</strong>, ainsi que des contrôles intuitifs de densité, teinte de diffusion, atténuation, anisotropie et échantillonnage par lumière.",
-          "progressLabel": "Progression (Atmosphere Deep validé sur les candidats 5.2.5 et 5.3.1 sous Windows CPU / OptiX, dans Nuke en aplatissement/insertion et en parité sur même image 4K à 1 000 lumières ; viewport interactif Windows OptiX mesuré à ~10–12 mises à jour/s avec brouillard actif sur la scène à 1 000 lumières ; autres backends GPU, débruitage/convergence, fusion production et sortie publique en attente)",
+          "descHtml": "Nœud de shader mondial <code>Atmosphere Volume</code> (inspiré d'Arnold) et passe dédiée <code>Atmosphere</code> pour Cycles : génère des faisceaux volumétriques (God Rays) pour les lumières ponctuelles, spots et zones avec <strong>sortie Deep EXR native</strong>, routage du brouillard par groupe de lumières vers les passes <code>Volume</code> / <code>Volume Direct</code> existantes (intégré au candidat), ainsi que des contrôles intuitifs de densité, teinte de diffusion, atténuation, anisotropie et échantillonnage par lumière.",
+          "progressLabel": "Progression (Atmosphere Deep validé sur les candidats 5.2.5 et 5.3.1 sous Windows CPU / OptiX, dans Nuke en aplatissement/insertion et en parité sur même image 4K à 1 000 lumières ; viewport interactif Windows OptiX mesuré à ~10–12 mises à jour/s avec brouillard actif sur la scène à 1 000 lumières ; routage des passes de brouillard par groupe de lumières raccordé dans le candidat — validation dédiée des sorties/performances par groupe de lumières, autres backends GPU, débruitage/convergence, fusion production et sortie publique en attente)",
           "milestones": [
             {
               "done": true,
@@ -1166,7 +1166,7 @@
       "thumbPosition": null,
       "releaseTrack": null,
       "releaseTag": null,
-      "syncedHash": "3b6801317aef1105",
+      "syncedHash": "7d52c065a6cf30a4",
       "links": [
         {
           "href": "https://github.com/qishao176/Blender_QCycles",
@@ -1182,23 +1182,23 @@
       "i18n": {
         "en": {
           "titleHtml": "Light Motion Blur",
-          "badge": "In Progress · Constant Shutter Fixed",
+          "badge": "In Progress · Light Tree Integration",
           "descHtml": "Addresses stock Cycles' limitation where lights remain stationary in world coordinates during a frame—enabling world-space light motion interpolation across the shutter interval so moving or camera-attached lights produce accurate motion blur. Ported from <strong>Blender QCycles</strong> (credit: <code>qishao176</code>).",
-          "progressLabel": "Development Progress (Phase-1 Light Motion Bounded Validation Done; Standalone Constant-Shutter Uniform Sampling & Lifecycle Fix Passed CPU / OptiX Builds, 22 Native Tests & Curve/Toggle Checks — No Endpoint Clipping & Identical Custom-Curve / Motion-Off Output; Moving Lights Still Require Manual Light Tree Off; Light Tree Support, Performance, Platform Qualification, Merge & Release Pending)",
+          "progressLabel": "Development Progress (Phase-1 Light Motion & Constant-Shutter Fix Bounded Validation Complete; Light Tree Support Now Underway — Reusing Native Single Light Tree & Motion Parameters to Bound Performance Overhead and Complexity; Source Build & Focused Verification in Progress, Light-Tree-Enabled Runtime Qualification, Mainline Merge & Release Pending)",
           "milestones": []
         },
         "zh": {
           "titleHtml": "灯光 Motion Blur (<code>Light Motion Blur</code>)",
-          "badge": "Constant 快门修复已验证 · In Progress",
+          "badge": "Light Tree 集成验证中 · In Progress",
           "descHtml": "解决原版 Cycles 运动模糊未计算灯光在世界坐标中位移的问题（当前帧渲染期间灯光保持静止，导致随相机或载具同步移动的灯光产生错误拖影），在快门区间内支持灯光世界空间运动插值。移植自 <strong>Blender QCycles</strong>（Credit：<code>qishao176</code>）。",
-          "progressLabel": "当前研发进度（首阶段灯光运动开发版已完成有界验证；Constant 快门独立修复已落地并通过 CPU / OptiX 构建、22 项聚焦原生测试及曲线/开关切换验证，默认均匀采样不再截短首尾，自定义快门曲线与关闭运动模糊对照完全一致；动态灯仍需手动关闭 Light Tree，Light Tree 支持、性能与多平台验收及合入发布待完成）",
+          "progressLabel": "当前研发进度（首阶段灯光运动与 Constant 快门修复已完成有界验证；已启动 Light Tree 支持实施，复用原生单树与运动参数以控制性能开销与复杂度；当前处于源码构建及专项验证阶段，尚未取得开启 Light Tree 运行资格，尚未合入或发布）",
           "milestones": []
         },
         "fr": {
           "titleHtml": "Flou de mouvement des lumières (<code>Light Motion Blur</code>)",
-          "badge": "En cours · Obturateur Constant corrigé",
+          "badge": "En cours · Intégration Light Tree",
           "descHtml": "Corrige la limitation de Cycles standard où les lumières restent fixes en coordonnées monde durant l'obturation — prenant en charge l'interpolation du mouvement des lumières dans l'espace monde sur l'intervalle d'obturation pour éviter tout flou erroné lorsque les lumières se déplacent ou suivent la caméra. Porté depuis <strong>Blender QCycles</strong> (crédit : <code>qishao176</code>).",
-          "progressLabel": "Progression (Validation bornée phase 1 terminée ; correctif autonome de l'obturateur Constant validé sur CPU / OptiX, 22 tests natifs et bascules courbe/interrupteur — plus de troncature des extrémités et résultats identiques en courbe personnalisée ou flou désactivé ; Light Tree manuel encore requis pour les lumières mobiles ; prise en charge Light Tree, performances, multiplateforme, fusion et publication en attente)",
+          "progressLabel": "Progression (Validation bornée phase 1 et correctif d'obturateur Constant terminés ; intégration Light Tree en cours en réutilisant l'arbre unique natif et les paramètres de mouvement afin de limiter le surcoût et la complexité ; compilation et vérifications ciblées en cours, qualification d'exécution avec Light Tree actif, fusion et publication en attente)",
           "milestones": []
         }
       }
