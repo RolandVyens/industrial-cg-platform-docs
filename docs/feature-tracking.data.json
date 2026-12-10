@@ -10,7 +10,7 @@
     {
       "id": "atmosphere-volume",
       "status": "in_progress",
-      "progress": 90,
+      "progress": 95,
       "module": "World Shader · Cycles Volume",
       "thumb": null,
       "thumbPosition": null,
@@ -23,7 +23,7 @@
           "titleHtml": "Real-Time World Light Fog (<code>Atmosphere Volume</code>)",
           "badge": "In Progress · Viewport & Deep Verified",
           "descHtml": "An Arnold-style <code>Atmosphere Volume</code> World shader node and dedicated <code>Atmosphere</code> render pass for Cycles—generating volumetric light beams (God Rays) for point, spot, and area lights with native <strong>Deep EXR output</strong>, per-lightgroup routing into existing <code>Volume</code> / <code>Volume Direct</code> passes (wired in candidate), and intuitive density, scatter tint, attenuation, anisotropy, and per-light sampling controls.",
-          "progressLabel": "Development Progress (5.2.5 & 5.3 Combined Candidates Integrate Light Motion Blur, Constant Shutter & Light Tree with Atmosphere Volume/Deep — Passing 33 Native Tests & 183 CPU/OptiX Flat & Deep Checks; 5.2.5 Sun Fog Scattering Passed Build, 39 Native Tests, CPU/OptiX Flat & Deep, Nuke Deep Insert & 4K 1,000-Light+Sun Preview — ~0.6% No-Sun Overhead, ~5.59% Cost for Adding 1 Sun, Emissive Meshes Excluded; Acceptance, Final 5.3.1 Base, Mainline Merge & Release Pending)",
+          "progressLabel": "Development Progress (5.2.5 & 5.3 Combined Candidates Integrate Light Motion Blur, Constant Shutter & Light Tree with Atmosphere Volume/Deep — Passing 33 Native Tests & 183 CPU/OptiX Flat & Deep Checks; 5.2.5 Sun Fog Scattering Passed Build, 39 Native Tests, CPU/OptiX Flat & Deep, Nuke Deep Insert & 4K 1,000-Light+Sun Preview — ~0.6% No-Sun Overhead, ~5.59% Cost for Adding 1 Sun, Emissive Meshes Excluded; Code Reliability Improved & Preparing for Release; Final 5.3.1 Base, Mainline Merge & Public Release Pending)",
           "milestones": [
             {
               "done": true,
@@ -71,7 +71,7 @@
           "titleHtml": "实时世界灯光雾 (<code>Atmosphere Volume</code>)",
           "badge": "视口与 Deep 已验证 · In Progress",
           "descHtml": "Cycles 世界着色器中的实时灯光雾（<code>Atmosphere Volume</code>）节点与独立 <code>Atmosphere</code> 渲染通道：点光源、聚光灯与面光源均可生成体积光束（丁达尔光 / God Rays），原生支持 <strong>Deep EXR 深度输出</strong>（候选版已接通雾光按灯组输出至现有 <code>Volume</code> / <code>Volume Direct</code> 通道），并提供直观的浓度、散射染色、吸收衰减、各向异性与逐灯采样控制。",
-          "progressLabel": "当前研发进度（5.2.5 与 5.3 双线组合候选已接入灯光运动模糊、Constant 快门与 Light Tree 并各通过 33 项原生测试与 183 份 CPU / OptiX 平面及 Deep 验证；5.2.5 Sun 太阳光雾散射已完成构建、39 项原生测试、CPU / OptiX 平面与 Deep、Nuke 插片及原始千灯 4K 加 Sun 实图验证——无 Sun 计时净增约 0.6%，增加 1 盏 Sun 成本约 5.59%，强遮挡场景仍存在弱灯组噪声权衡且不含发光网格；正式 5.3.1 基底、主线合入与发布仍待完成）",
+          "progressLabel": "当前研发进度（5.2.5 与 5.3 双线组合候选已接入灯光运动模糊、Constant 快门与 Light Tree 并各通过 33 项原生测试与 183 份 CPU / OptiX 平面及 Deep 验证；5.2.5 Sun 太阳光雾散射已完成构建、39 项原生测试、CPU / OptiX 平面与 Deep、Nuke 插片及原始千灯 4K 加 Sun 实图验证——无 Sun 计时净增约 0.6%，增加 1 盏 Sun 成本约 5.59%，强遮挡场景仍存在弱灯组噪声权衡且不含发光网格；已进一步提升代码可靠性，准备发布；正式 5.3.1 基底、主线合入与公开发布仍待完成）",
           "milestones": [
             {
               "done": true,
@@ -119,7 +119,7 @@
           "titleHtml": "Brouillard lumineux mondial en temps réel (<code>Atmosphere Volume</code>)",
           "badge": "En cours · Viewport & Deep validés",
           "descHtml": "Nœud de shader mondial <code>Atmosphere Volume</code> (inspiré d'Arnold) et passe dédiée <code>Atmosphere</code> pour Cycles : génère des faisceaux volumétriques (God Rays) pour les lumières ponctuelles, spots et zones avec <strong>sortie Deep EXR native</strong>, routage du brouillard par groupe de lumières vers les passes <code>Volume</code> / <code>Volume Direct</code> existantes (intégré au candidat), ainsi que des contrôles intuitifs de densité, teinte de diffusion, atténuation, anisotropie et échantillonnage par lumière.",
-          "progressLabel": "Progression (Les candidats combinés 5.2.5 et 5.3 intègrent le flou de mouvement des lumières, l'obturateur Constant et Light Tree avec Atmosphere Volume/Deep — 33 tests natifs et 183 sorties CPU / OptiX planes et Deep validés ; la diffusion atmosphérique Sun sur 5.2.5 est validée par 39 tests natifs, sorties CPU / OptiX planes et Deep, insertion Nuke et aperçu 4K à 1 000 lumières + Sun — surcoût ~0,6 % sans Sun, ~5,59 % pour 1 Sun, maillages émissifs exclus ; base 5.3.1, fusion et publication en attente)",
+          "progressLabel": "Progression (Les candidats combinés 5.2.5 et 5.3 intègrent le flou de mouvement des lumières, l'obturateur Constant et Light Tree avec Atmosphere Volume/Deep — 33 tests natifs et 183 sorties CPU / OptiX planes et Deep validés ; la diffusion atmosphérique Sun sur 5.2.5 est validée par 39 tests natifs, sorties CPU / OptiX planes et Deep, insertion Nuke et aperçu 4K à 1 000 lumières + Sun — surcoût ~0,6 % sans Sun, ~5,59 % pour 1 Sun, maillages émissifs exclus ; fiabilité du code renforcée en vue de la publication ; base 5.3.1, fusion et publication officielle en attente)",
           "milestones": [
             {
               "done": true,
@@ -1160,7 +1160,7 @@
     {
       "id": "light-motion-blur",
       "status": "in_progress",
-      "progress": 90,
+      "progress": 95,
       "module": "Cycles Lighting · Motion Blur",
       "thumb": null,
       "thumbPosition": null,
@@ -1184,21 +1184,21 @@
           "titleHtml": "Light Motion Blur",
           "badge": "In Progress · Combined Candidate Verified",
           "descHtml": "Addresses stock Cycles' limitation where lights remain stationary in world coordinates during a frame—enabling world-space light motion interpolation across the shutter interval so moving or camera-attached lights produce accurate motion blur. Ported from <strong>Blender QCycles</strong> (credit: <code>qishao176</code>).",
-          "progressLabel": "Development Progress (Full Light Motion Blur, Constant Shutter, Light Tree & Review Fixes Backported to 5.2.5 and Verified on Both 5.2.5 & 5.3 Combined Candidates — Each Passing Matching Build, 33 Native Tests & 183 Bounded CPU / OptiX Output Checks, Plus Moving-Light-in-Fog & CPU Deep Layout Fixes; Official 5.3.1 Base, Manual UI/Viewport Testing, Final Packaging, Mainline Merge & Release Pending)",
+          "progressLabel": "Development Progress (Full Light Motion Blur, Constant Shutter, Light Tree & Review Fixes Backported to 5.2.5 and Verified on Both 5.2.5 & 5.3 Combined Candidates — Each Passing Matching Build, 33 Native Tests & 183 Bounded CPU / OptiX Output Checks, Plus Moving-Light-in-Fog & CPU Deep Layout Fixes; Code Reliability Improved & Preparing for Release; Official 5.3.1 Base, Manual UI/Viewport Testing, Final Packaging, Mainline Merge & Release Pending)",
           "milestones": []
         },
         "zh": {
           "titleHtml": "灯光 Motion Blur (<code>Light Motion Blur</code>)",
           "badge": "双线组合候选已验证 · In Progress",
           "descHtml": "解决原版 Cycles 运动模糊未计算灯光在世界坐标中位移的问题（当前帧渲染期间灯光保持静止，导致随相机或载具同步移动的灯光产生错误拖影），在快门区间内支持灯光世界空间运动插值。移植自 <strong>Blender QCycles</strong>（Credit：<code>qishao176</code>）。",
-          "progressLabel": "当前研发进度（已将完整灯光运动模糊、Constant 快门、Light Tree 及评审修复回移至 5.2.5，并在 5.2.5 与 5.3 两条组合候选上通过匹配构建、33 项原生测试及 183 份 CPU / OptiX 有界输出验收，同时修复雾中运动灯时间/尺寸支持及 CPU Deep 记录布局冲突；官方 5.3.1 基底、人工 UI / 视口测试、最终安装包及主线合入发布仍待完成）",
+          "progressLabel": "当前研发进度（已将完整灯光运动模糊、Constant 快门、Light Tree 及评审修复回移至 5.2.5，并在 5.2.5 与 5.3 两条组合候选上通过匹配构建、33 项原生测试及 183 份 CPU / OptiX 有界输出验收，同时修复雾中运动灯时间/尺寸支持及 CPU Deep 记录布局冲突；已进一步提升代码可靠性，准备发布；官方 5.3.1 基底、人工 UI / 视口测试、最终安装包及主线合入发布仍待完成）",
           "milestones": []
         },
         "fr": {
           "titleHtml": "Flou de mouvement des lumières (<code>Light Motion Blur</code>)",
           "badge": "En cours · Candidats combinés validés",
           "descHtml": "Corrige la limitation de Cycles standard où les lumières restent fixes en coordonnées monde durant l'obturation — prenant en charge l'interpolation du mouvement des lumières dans l'espace monde sur l'intervalle d'obturation pour éviter tout flou erroné lorsque les lumières se déplacent ou suivent la caméra. Porté depuis <strong>Blender QCycles</strong> (crédit : <code>qishao176</code>).",
-          "progressLabel": "Progression (Flou de mouvement des lumières complet, obturateur Constant, Light Tree et correctifs de revue rétroportés sur 5.2.5 et validés sur les candidats combinés 5.2.5 et 5.3 — chacun validé par compilation correspondante, 33 tests natifs et 183 sorties CPU / OptiX bornées, avec correctifs lumières mobiles dans le brouillard et mise en page CPU Deep ; base officielle 5.3.1, tests UI/viewport manuels, empaquetage final, fusion et publication en attente)",
+          "progressLabel": "Progression (Flou de mouvement des lumières complet, obturateur Constant, Light Tree et correctifs de revue rétroportés sur 5.2.5 et validés sur les candidats combinés 5.2.5 et 5.3 — chacun validé par compilation correspondante, 33 tests natifs et 183 sorties CPU / OptiX bornées, avec correctifs lumières mobiles dans le brouillard et mise en page CPU Deep ; fiabilité du code renforcée en vue de la publication ; base officielle 5.3.1, tests UI/viewport manuels, empaquetage final, fusion et publication en attente)",
           "milestones": []
         }
       }
