@@ -30,10 +30,13 @@ Industrial CG Platform is intended for:
 | Feature | What It Does |
 | --- | --- |
 | [Deep EXR](/en/industrial-cg-platform/features/deep-exr) | Native deep compositing output for Cycles |
+| [Real-Time Atmosphere Light Fog (Atmosphere Volume)](/en/industrial-cg-platform/features/atmosphere-volume) | Fast atmospheric scattering and volumetric light beams with Deep EXR and Lightgroup Volume passes |
+| [Light Motion Blur](/en/industrial-cg-platform/features/light-motion-blur) | Shutter-time sampling for animated Point, Spot, Area, and Sun lights with Light Tree support |
 | [EXR Overscan](/en/industrial-cg-platform/features/exr-overscan) | Preserves displayWindow and expands dataWindow for downstream VFX padding |
 | [Lightgroup Lobe Passes](/en/industrial-cg-platform/features/lightgroup-lobe-passes) | Per-lightgroup diffuse/glossy/transmission/volume split passes |
 | [Shadow Color](/en/industrial-cg-platform/features/shadow-color) | Per-light and per-world artistic shadow tinting |
 | [ViewLayer Manager](/en/industrial-cg-platform/features/viewlayer-manager) | Qt-based ViewLayer management tool with presets |
+| [MCP Server (`icp-blender-mcp`)](/en/industrial-cg-platform/features/mcp-server) | Dedicated MCP server with bundled ICP Python API docs, diagnostics, and live/CLI control |
 
 ## How It Differs from Stock Blender
 

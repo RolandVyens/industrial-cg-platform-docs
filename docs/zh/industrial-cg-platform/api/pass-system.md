@@ -1,109 +1,85 @@
 ---
 title: "Pass 与 AOV 系统"
-description: "本页记录了 Industrial CG Platform 如何扩展 Blender 的渲染通道（Render Pass）与 AOV 系统。"
+description: "本文档介绍 Industrial CG Platform 如何扩展 Blender 的渲染 Pass 与 AOV 系统，涵盖 Atmosphere 通道、材质通道灯光 AOV 与 Deep EXR 输出管线。"
 ---
 # Pass 与 AOV 系统
 
-本页记录了 Industrial CG Platform 如何扩展 Blender 的渲染通道（Render Pass）与 AOV 系统。
+本文档介绍 Industrial CG Platform 如何扩展 Blender 的渲染 Pass 与 AOV 系统。
 
-## 新通道类型
+## Atmosphere 通道
 
-### Deep EXR 通道
-
-| 通道类型 | 内部名称 | 描述 |
+| Pass 类型 | 内部名称 | 说明 |
 | --- | --- | --- |
-| `PASS_DEEP_COMBINED` | `Deep Combined` | 用于 deep 合成的逐采样 RGBA 与深度数据 |
-| `PASS_DEEP_POSITION` | `Deep Position` | 逐采样世界空间位置数据 |
+| `PASS_ATMOSPHERE` | `Atmosphere` | 独立 RGBA 通道，输出相机可见的 `Atmosphere Volume` 大气散射贡献与不透明度遮罩 |
 
-### Atmosphere 通道（Atmosphere Volume - 开发中）
+通过 `view_layer.cycles.use_pass_atmosphere` 启用（**View Layer Properties > Passes > Light > Atmosphere**）。开启材质通道灯光 AOV 时，`Atmosphere Volume` 还会将每盏灯的雾散射自动写入所属灯光组的 `Combined_<lg>`、`volume_<lg>` 与 `volume_direct_<lg>` 通道。
 
-| 通道类型 | 内部名称 | 描述 |
-| --- | --- | --- |
-| `PASS_ATMOSPHERE` | `Atmosphere` | 实时世界灯光雾（`Atmosphere Volume`）独立渲染通道 |
+## 材质通道灯光 AOV 注册
 
-::: warning
-`Atmosphere` 通道属于正在研发中的 `Atmosphere Volume` 特性，该特性目前尚未正式发布。
-:::
-
-## 灯光组分量通道注册
-
-在视图层（ViewLayer）上启用 `use_lightgroup_light_pass_aovs` 时，系统会在渲染准备设置（Render Setup）阶段注册额外的逐灯光组通道。
+当 ViewLayer 开启 `view_layer.cycles.use_lightgroup_light_pass_aovs` 时，系统会在渲染同步阶段按灯光组注册额外通道。
 
 ### 注册流程
 
 ```
-场景同步 Scene sync → Film 设置 Film setup → 对每一个灯光组进行遍历 For each lightgroup:
-  → 如果启用了拆分分量通道 If split passes enabled:
-    → 注册 Combined_<lg>
-    → 注册 Diffuse_Direct_<lg> (如果启用)
-    → 注册 Diffuse_Indirect_<lg> (如果启用)
-    → 注册 Glossy_Direct_<lg> (如果启用)
-    → ... (注册所有已启用的分量组合)
+Scene sync → Film setup → 遍历可拆分灯光组：
+  → 注册 Combined_<lg>
+  → 注册 diffuse_<lg> / diffuse_direct_<lg> / diffuse_indirect_<lg>（若已启用）
+  → 注册 glossy_<lg> / glossy_direct_<lg> / glossy_indirect_<lg>（若已启用）
+  → 注册 transmission_<lg> / transmission_direct_<lg> / transmission_indirect_<lg>（若已启用）
+  → 注册 volume_<lg> / volume_direct_<lg> / volume_indirect_<lg>（若已启用）
 ```
 
-### 通道命名约定
+### 通道命名规则
 
 ```
-<Lobe>_<Direction>_<LightgroupName>
+<lobe>_<LightgroupName>                     # 合并分量通道
+<lobe>_<direct|indirect>_<LightgroupName>   # 直接 / 间接拆分通道
 ```
 
 其中：
-- **Lobe（分量）**：`Diffuse`（漫反射）、`Glossy`（光泽）、`Transmission`（透射）、`Volume`（体积）
-- **Direction（方向）**：`Direct`（直接）、`Indirect`（间接）
+- **lobe**（小写）：`diffuse`、`glossy`、`transmission`、`volume`
+- **direction**（小写）：`direct`、`indirect`
 - **LightgroupName**：用户定义的灯光组名称
 
-每个灯光组的 `Combined_<lg>` 通道将始终默认存在。
+每个灯光组仍保留标准的 `Combined_<lg>` 通道。
 
-### Film 偏移量映射
+### Film 偏移映射
 
-每个注册的通道都会在 Cycles film 缓冲区中获得一个唯一的偏移量。灯光组拆分分量索引映射公式如下：
+每个已注册通道在 Cycles Film 缓冲区中都拥有唯一偏移量；`lightgroup_split_index` 数组将每个灯光组启用的拆分通道映射到对应的 Film 偏移，并在内核中通过 `kernel_data_fetch(lightgroup_split_index, index)` 访问。
 
-```
-lightgroup_split_index[lightgroup_id * num_split_types + split_type_index] = film_offset
-```
+## Pass 回读
 
-这可以在内核中通过 `kernel_data_fetch(lightgroup_split_index, index)` 来直接读取。
+### 通道身份保持
 
-## 通道数据回读 (Pass Readback)
+逐灯光组拆分通道在回读阶段严格通过自身的实际 `PassType` 身份匹配，而非匹配第一个通用 Pass 类型，从而避免直接光通道变空或不同分量之间发生串台（`intern/cycles/integrator/path_trace_tile.h`）。
 
-### 标识一致性保留 (Identity Preservation)
+### 合成器集成
 
-一项关键的正确性修正确保了逐灯光组的拆分分量通道能通过其真实的 `PassType` 标识来正确回读，而不是通过第一个匹配的通用通道类型回读。这可以有效防止：
+Atmosphere 与材质通道灯光 AOV 均作为标准 Blender 渲染通道暴露，可直接出现在：
+- Blender 合成器的 `Render Layers` 节点输出端口。
+- 图像编辑器的通道下拉选择器。
+- 多层 OpenEXR 输出文件的命名图层中。
 
-- 存在间接光通道时，直接光通道异常显示为空白。
-- 不同灯光组分量组合之间的通道内容发生别名/混淆冲突。
+## Deep EXR 输出管线
 
-该修正位于：
-```
-intern/cycles/integrator/path_trace_tile.h
-```
+当场景输出或合成器 `File Output` 节点使用 `DEEP_EXR` 格式时，Deep 采集按需自动激活：
 
-### 合成器集成 (Compositor Integration)
+1. Cycles 根据 `KernelFilm.use_deep_output` 与 `deep_simple_mode`（Simple / Physical）或 Alpha-only 策略分配每图块的深度样本缓冲。
+2. 路径追踪期间，表面几何体、物体体积、原生 World Volume 与 `Atmosphere Volume` 的深度区间统一写入 Deep 缓冲。
+3. 写出前使用相互独立的 `deep_merge_tolerance` 与 `deep_alpha_merge_tolerance` 阈值压缩样本，并通过 OpenEXR Deep Scanline API 输出（支持 `RLE`、`ZIPS` 与 `None`）。
 
-灯光组分量通道作为标准的 Blender 渲染通道向外暴露，并会呈现在以下位置：
-- Blender 合成器（Compositor）中，表现为渲染层（Render Layers）节点的独立输出套接字（Socket）。
-- 图像编辑器（Image Editor）的通道选择下拉菜单中。
-- 多层 OpenEXR 输出中，保存为有明确命名的图像图层。
+### Deep Tile Budget
 
-## Deep EXR 输出格式
+`scene.cycles.deep_tile_budget_mb`（默认 `1024` MiB，`0` 移除配额）用于约束每个渲染设备的 Deep 工作内存占用；超出预算时 Cycles 会自动缩小有效图块尺寸，不会直接降低深度精度或合并样本。
 
-启用 Deep EXR 输出时：
-
-1. 渲染管线在存储颜色数据的同时，将逐采样的深度数据一并进行存储。
-2. 在输出阶段，使用 OpenEXR 的 deep 图像 API 写入生成的 deep 文件。
-3. 该 deep 格式与行业标准的 deep 合成工具完全兼容（如 Nuke 的 `DeepRead` 节点等）。
-
-### Deep Tile 预算 (Deep Tile Budget)
-
-`deep_tile_budget` 参数控制着在 tile 渲染期间每个像素可以存储的最大采样数。数值越高，保留的深度细节就越完美，但也会相应消耗更多内存。
-
-## 源文件
+## 相关源码文件
 
 | 文件 | 用途 |
 | --- | --- |
-| `intern/cycles/scene/film.cpp` | 通道注册与 film 设置逻辑 |
-| `intern/cycles/integrator/path_trace_tile.h` | 带有标识一致性保留的通道数据回读逻辑 |
-| `intern/cycles/blender/addon/properties.py` | Cycles 插件通道属性定义 |
-| `source/blender/render/intern/pipeline.cc` | Blender 渲染管线通道集成逻辑 |
-| `source/blender/makesrna/intern/rna_scene.cc` | RNA 通道属性定义 |
-| `intern/cycles/kernel/types.h` | 内核通道类型枚举定义 |
+| `intern/cycles/scene/film.cpp` | Pass 注册与 Film 初始化 |
+| `intern/cycles/kernel/film/atmosphere_passes.h` | Atmosphere RGBA 通道与按灯组写入体积通道 |
+| `intern/cycles/integrator/path_trace_tile.h` | 保持身份的图块级 Pass 回读 |
+| `intern/cycles/blender/addon/engine.py` | 灯光组拆分通道描述符（`_LIGHTGROUP_SPLIT_PASS_DESCRIPTORS`） |
+| `intern/cycles/blender/addon/properties.py` | Cycles 通道与 Deep 属性定义 |
+| `source/blender/render/intern/pipeline.cc` | Blender 渲染管线通道集成 |
+| `intern/cycles/kernel/types.h` | 内核 Pass 枚举（`PASS_ATMOSPHERE`） |

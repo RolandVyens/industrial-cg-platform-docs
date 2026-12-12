@@ -50,24 +50,25 @@ Au premier clic, l'extension d'exécution BQt intégrée est automatiquement act
 
 Modifie le ViewLayer actuellement sélectionné avec des sections pour :
 
+#### Basic
+
+Regroupe les réglages de base du ViewLayer : **Name**, **Use For Rendering**, **Deep** (étiquette volontairement conservée en anglais) et **Samples**.
+
 #### Passes (Render Passes)
 
-Organisé en sous-groupes natifs de Blender :
+Organisé en sous-groupes natifs de Blender (pour Cycles) :
 
 | Groupe | Contenu |
 | --- | --- |
-| **Données (Data)** | Combined, Z, Mist, Normal, Position, Vector, UV, Object Index, Material Index, etc. |
-| **Lumière (Light)** | Diffuse (Direct/Indirect/Color), Glossy, Transmission, Volume, Emission, Background, Shadow, Ambient Occlusion |
-| **Shader** | Entrées de passes Shader AOV personnalisées |
-| **Effets / Utilitaires** | Données de débruitage (Denoising), Nombre d'échantillons (Sample Count) |
+| **Données (Data)** | Combined, Z, Mist, Position, Normal, Vector, UV, Grease Pencil, Object Index, Material Index |
+| **Lumière (Light)** | Diffuse (Direct/Indirect), Glossy (Direct/Indirect), Transmission (Direct/Indirect), Emission, Environment, Ambient Occlusion |
+| **Shader** | Diffuse Color, Glossy Color, Transmission Color |
+| **Effets / Utilitaires** | Volume Direct, Volume Indirect, Shadow Catcher |
+| **Additional (Cycles)** | Passes Cycles détectées dynamiquement telles que `Atmosphere`, Denoising Data et Sample Count |
 
 #### Cryptomatte
 
 Section dédiée aux paramètres de passes Cryptomatte (disponible pour Eevee et Cycles).
-
-#### Profondeur (Deep)
-
-Propriété de sortie Deep OpenEXR au niveau du ViewLayer (étiquette volontairement conservée en anglais pour des raisons techniques).
 
 #### Shader AOV
 
@@ -79,15 +80,15 @@ Gère les groupes de lumières affectés au ViewLayer actuel.
 
 #### Passes de Lumière Cycles AOV (Cycles Light Pass AOVs)
 
-Activez et configurez la sortie de passes par lobe de lightgroup :
-- Diffuse (Direct / Indirect)
-- Glossy (Direct / Indirect)
-- Transmission (Direct / Indirect)
-- Volume (Direct / Indirect)
+Activez et configurez la sortie de passes par lobe de lightgroup (`All`, `Combined`, `Direct`, `Indirect`) :
+- Diffuse (`All` / `Combined` / `Direct` / `Indirect`)
+- Glossy (`All` / `Combined` / `Direct` / `Indirect`)
+- Transmission (`All` / `Combined` / `Direct` / `Indirect`)
+- Volume (`All` / `Combined` / `Direct` / `Indirect`)
 
 ### Barre d'outils des préréglages (Presets)
 
-- **Save** — Enregistre les paramètres de passes du ViewLayer actuel en tant que préréglage nommé.
+- **Save New** — Enregistre les paramètres de passes du ViewLayer actuel en tant que nouveau préréglage nommé.
 - **Update** — Met à jour un préréglage existant avec les paramètres actuels.
 - **Apply** — Applique un préréglage à tous les ViewLayers actuellement sélectionnés dans la liste de gauche.
 - **Delete** — Supprime un préréglage.

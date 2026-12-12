@@ -17,7 +17,7 @@ Industrial CG Platform adds native Deep EXR output support to Blender Cycles, ma
 
 - **Lossless deep merge** — Combine multiple CG render layers in Nuke using `DeepMerge` without edge artifacts or manual holdout mattes.
 - **Per-sample depth** — Each pixel carries full depth information, allowing downstream compositors to slice, resample, and relight at arbitrary depth ranges.
-- **Volume & World Volume support** — Both object volumes and native Blender World Volume shaders are supported in Deep EXR output, with improved volume-slice Alpha behavior and deep compositing performance. Finite world fog preserves depth intervals while remaining unbounded fog is recorded in a far-depth sample for lossless Nuke insertion.
+- **Volume, World Volume & Environment Fog support** — Object volumes, native Blender World Volume shaders, and [Environment Fog (Atmosphere Volume)](/en/industrial-cg-platform/features/atmosphere-volume) are all supported in Deep EXR output (Alpha-only, Simple, and Physical modes on CPU and NVIDIA RTX OptiX). Finite fog preserves depth intervals while remaining unbounded fog is recorded in a far-depth sample for lossless Nuke insertion.
 - **Direct scene output and compositor** — Works both as direct render output and through the Blender compositor.
 
 ## Choose an Output Path
@@ -51,10 +51,10 @@ Use this path when the render should write one Deep EXR directly from the scene 
 | **Color** | Selects which color channels are stored. It does not change `Z` or `ZBack`. | Must use `RGBA`. Deep EXR compositing requires the Alpha channel. |
 | **Color Depth** | Controls RGBA storage only. `16-bit` uses half-float; `32-bit` uses full-float. `Z` and `ZBack` always remain 32-bit float. | Use 16-bit for smaller output or 32-bit for greater color and alpha precision. |
 | **Codec** | Compresses the Deep EXR file. Deep EXR supports None, RLE, and ZIPS. | `ZIPS` is the general lossless choice. |
-| **Deep Merge Tolerance** | Depth-distance threshold for merging nearby Deep samples. | Default `0.010`. Smaller values preserve more separate depth samples. |
-| **Alpha Merge Tolerance** | Alpha-difference threshold used together with the depth tolerance. | Default `0.010`. Smaller values preserve more opacity detail. |
+| **Deep Merge Tolerance** | Depth-distance threshold for merging compatible surface or volume samples, evaluated independently of alpha difference. Set `0` to disable depth-based compression. | Default `0.010`. Smaller values preserve more separate depth samples. |
+| **Alpha Merge Tolerance** | Local alpha-difference threshold (within the projected depth neighborhood), evaluated independently of depth tolerance. Set `0` to disable alpha-based compression. | Default `0.010`. Smaller values preserve more opacity detail. |
 
-Samples merge only when both tolerance tests pass. Color Depth does not change their count or depth position; it only changes RGBA storage precision.
+`Deep Merge Tolerance` and `Alpha Merge Tolerance` operate independently — setting either to `0` disables only that respective compression rule. Color Depth does not change sample count or depth position; it only changes RGBA storage precision.
 
 ### Option B: Compositor File Output
 
@@ -97,7 +97,7 @@ These controls are separate from both output-format locations. Open **Render Pro
 | Control | What it changes | Default |
 | --- | --- | --- |
 | **Tile Size** | Sets the requested render tile dimension for high-resolution rendering. | 2048 px |
-| **Deep Tile Budget** | Limits Deep tile-buffer memory per rendering device. Cycles reduces the effective tile size when necessary to stay within this budget. Set `0` to disable the limit. | 1024 MB |
+| **Deep Tile Budget** | Limits Deep working memory per rendering device (in MiB). Cycles reduces the effective tile size when necessary to stay within this budget. Set `0` to remove this quota limit (host and device memory limits still apply). | 1024 MiB |
 
 Deep Tile Budget is a memory limit, not a Deep quality setting. It does not directly reduce depth precision or merge samples.
 

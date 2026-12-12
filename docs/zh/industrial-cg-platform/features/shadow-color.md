@@ -56,6 +56,7 @@ cover: "/features/shadow-color.webp"
 
 - 阴影颜色仅影响该特定灯光的阴影贡献，不会改变场景中其他灯光的阴影行为。
 - 该效果在阴影区域纯粹是加色渲染（additive color），并不会模拟彩色半透明遮光物体的折射阴影。
+- 勾选了 **Portal** 的面光源不投射阴影且会禁用 **Shadow Color**；世界环境的 **Shadow Color** 需在 **World Properties > Settings > Surface** 中保持 **Cast Shadow** 开启才会生效。
 
 ## 另请参阅
 

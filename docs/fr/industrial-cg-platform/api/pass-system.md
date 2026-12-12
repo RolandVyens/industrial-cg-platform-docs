@@ -1,109 +1,85 @@
 ---
-title: "Système de Passes & AOV"
-description: "Cette page documente comment Industrial CG Platform étend le système de passes de rendu et d'AOV de Blender."
+title: "Système de passes et AOV"
+description: "Cette page explique comment Industrial CG Platform étend le système de passes de rendu et d'AOV de Blender, incluant la passe Atmosphere, les passes par lobe de lightgroup et le pipeline Deep EXR."
 ---
-# Système de Passes & AOV
+# Système de passes et AOV
 
-Cette page documente comment Industrial CG Platform étend le système de passes de rendu et d'AOV de Blender.
+Cette page explique comment Industrial CG Platform étend le système de passes de rendu et d'AOV de Blender.
 
-## Nouveaux Types de Passes
+## Passe Atmosphere
 
-### Passes Deep EXR
-
-| Type de Passe | Nom Interne | Description |
+| Type de passe | Nom interne | Description |
 | --- | --- | --- |
-| `PASS_DEEP_COMBINED` | `Deep Combined` | RGBA par échantillon avec profondeur pour la composition deep |
-| `PASS_DEEP_POSITION` | `Deep Position` | Données de position en espace monde par échantillon |
+| `PASS_ATMOSPHERE` | `Atmosphere` | Passe RGBA dédiée livrant la contribution atmosphérique `Atmosphere Volume` visible par la caméra et son masque d'opacité |
 
-### Passe Atmosphere (Atmosphere Volume - En développement)
+Activée via `view_layer.cycles.use_pass_atmosphere` (**View Layer Properties > Passes > Light > Atmosphere**). Lorsque les passes par lobe de lightgroup sont activées, `Atmosphere Volume` écrit également la contribution de brouillard de chaque lumière dans les passes `Combined_<lg>`, `volume_<lg>` et `volume_direct_<lg>` de son lightgroup.
 
-| Type de Passe | Nom Interne | Description |
-| --- | --- | --- |
-| `PASS_ATMOSPHERE` | `Atmosphere` | Passe dédiée à la contribution du brouillard lumineux mondial (`Atmosphere Volume`) |
+## Enregistrement des passes par lobe de lightgroup
 
-::: warning
-La passe `Atmosphere` fait partie de la fonctionnalité `Atmosphere Volume`, actuellement en développement et pas encore publiée.
-:::
+Lorsque `view_layer.cycles.use_lightgroup_light_pass_aovs` est activé sur un ViewLayer, le système enregistre des passes supplémentaires par lightgroup lors de la préparation du rendu.
 
-## Enregistrement des Passes par Lobe de Lightgroup
-
-Lorsque `use_lightgroup_light_pass_aovs` est activé sur un ViewLayer, le système enregistre des passes supplémentaires par lightgroup lors de la configuration du rendu.
-
-### Flux d'Enregistrement
+### Flux d'enregistrement
 
 ```
-Sync ScèneScene sync → Config Film Film setup → Pour chaque lightgroup For each lightgroup:
-  → Si les passes séparées sont activées If split passes enabled:
-    → Enregistrer Combined_<lg>
-    → Enregistrer Diffuse_Direct_<lg> (si activé)
-    → Enregistrer Diffuse_Indirect_<lg> (si activé)
-    → Enregistrer Glossy_Direct_<lg> (si activé)
-    → ... (toutes les combinaisons de lobes activées)
+Scene sync → Film setup → Pour chaque lightgroup séparable :
+  → Enregistrer Combined_<lg>
+  → Enregistrer diffuse_<lg> / diffuse_direct_<lg> / diffuse_indirect_<lg> (si activé)
+  → Enregistrer glossy_<lg> / glossy_direct_<lg> / glossy_indirect_<lg> (si activé)
+  → Enregistrer transmission_<lg> / transmission_direct_<lg> / transmission_indirect_<lg> (si activé)
+  → Enregistrer volume_<lg> / volume_direct_<lg> / volume_indirect_<lg> (si activé)
 ```
 
-### Convention de Dénomination des Passes
+### Convention de nommage
 
 ```
-<Lobe>_<Direction>_<LightgroupName>
+<lobe>_<NomLightgroup>                     # Passe de lobe combinée
+<lobe>_<direct|indirect>_<NomLightgroup>   # Passe directe / indirecte séparée
 ```
 
 Où :
-- **Lobe** : `Diffuse`, `Glossy`, `Transmission`, `Volume`
-- **Direction** : `Direct`, `Indirect`
-- **LightgroupName** : Le nom du lightgroup défini par l'utilisateur
+- **lobe** (minuscules) : `diffuse`, `glossy`, `transmission`, `volume`
+- **direction** (minuscules) : `direct`, `indirect`
+- **NomLightgroup** : nom du groupe de lumières défini par l'utilisateur
 
-La passe `Combined_<lg>` est toujours présente pour chaque lightgroup par défaut.
+La passe standard `Combined_<lg>` reste présente pour chaque lightgroup.
 
-### Mappage du Décalage de Film
+### Mappage d'offset Film
 
-Chaque passe enregistrée reçoit un décalage unique dans le tampon du film de Cycles. Le tableau d'index de séparation de lightgroup mappe :
+Chaque passe enregistrée reçoit un offset unique dans le tampon Film de Cycles. Le tableau `lightgroup_split_index` associe chaque passe séparée activée à son offset Film, accessible dans le noyau via `kernel_data_fetch(lightgroup_split_index, index)`.
 
-```
-lightgroup_split_index[lightgroup_id * num_split_types + split_type_index] = film_offset
-```
+## Lecture des passes
 
-Cela est accessible dans le noyau (kernel) via `kernel_data_fetch(lightgroup_split_index, index)`.
+### Préservation de l'identité
 
-## Lecture de Passe (Pass Readback)
+Les passes séparées par lightgroup sont lues selon leur identité `PassType` réelle plutôt que via le premier type générique correspondant, évitant les passes directes vides ou les collisions entre lobes (`intern/cycles/integrator/path_trace_tile.h`).
 
-### Préservation de l'Identité (Identity Preservation)
+### Intégration compositeur
 
-Un correctif de précision essentiel garantit que les passes de lobe séparées par lightgroup sont lues via leur véritable identité `PassType`, et non via le premier type de passe générique correspondant. Cela évite :
+La passe Atmosphere et les passes par lobe de lightgroup sont exposées comme des passes Blender standard :
+- Sorties du nœud `Render Layers` dans le compositeur Blender.
+- Sélecteur de passes de l'éditeur d'images.
+- Calques nommés dans les fichiers OpenEXR multicouches.
 
-- Les passes direct-only apparaissant vides lorsque des passes indirect-only existent.
-- Les conflits d'alias de contenu de passe entre différentes combinaisons de lobes de lightgroup.
+## Pipeline de sortie Deep EXR
 
-Le correctif réside dans :
-```
-intern/cycles/integrator/path_trace_tile.h
-```
+La capture Deep EXR s'active à la demande lorsqu'une sortie de scène ou un nœud `File Output` cible `DEEP_EXR` :
 
-### Intégration du Compositeur (Compositor Integration)
+1. Cycles alloue le stockage Deep par tuile selon `KernelFilm.use_deep_output` et `deep_simple_mode` (Simple vs Physical) ou le mode Alpha-only.
+2. Pendant le path tracing, les intervalles de profondeur des surfaces, volumes d'objets, World Volumes et `Atmosphere Volume` sont enregistrés dans le tampon Deep de la tuile.
+3. Les seuils indépendants `deep_merge_tolerance` et `deep_alpha_merge_tolerance` compressent les échantillons avant écriture via l'API Deep Scanline d'OpenEXR (`RLE`, `ZIPS` ou `None`).
 
-Les passes par lobe de lightgroup sont exposées sous forme de passes de rendu standard de Blender et apparaissent dans :
-- Le compositeur de Blender sous forme de sorties de nœud Render Layers.
-- Le sélecteur de passes de l'éditeur d'images.
-- La sortie OpenEXR multicouche sous forme de calques nommés.
+### Deep Tile Budget
 
-## Format de Sortie Deep EXR
+`scene.cycles.deep_tile_budget_mb` (défaut `1024` MiB, `0` supprime le quota) limite la mémoire de travail Deep par périphérique de rendu en réduisant la taille de tuile effective si nécessaire ; ce paramètre ne réduit pas directement la précision de profondeur et ne fusionne pas les échantillons.
 
-Lorsque la sortie Deep EXR est activée :
+## Fichiers sources
 
-1. Le pipeline de rendu stocke les données de profondeur par échantillon en plus des données de couleur.
-2. Lors de la sortie, l'API d'image deep d'OpenEXR est utilisée pour écrire le fichier deep.
-3. Le format deep est compatible avec les outils de composition deep standard de l'industrie (nœud `DeepRead` de Nuke, etc.).
-
-### Budget de Tile Deep (Deep Tile Budget)
-
-Le paramètre `deep_tile_budget` contrôle le nombre d'échantillons par pixel pouvant être stockés pendant le rendu des tiles. Des valeurs plus élevées préservent plus de détails de profondeur mais consomment plus de mémoire.
-
-## Fichiers Sources
-
-| Fichier | Objectif |
+| Fichier | Rôle |
 | --- | --- |
-| `intern/cycles/scene/film.cpp` | Enregistrement des passes et configuration du film |
-| `intern/cycles/integrator/path_trace_tile.h` | Lecture de passe avec préservation de l'identité |
-| `intern/cycles/blender/addon/properties.py` | Définitions des propriétés de passe de l'extension Cycles |
-| `source/blender/render/intern/pipeline.cc` | Intégration des passes du pipeline de rendu de Blender |
-| `source/blender/makesrna/intern/rna_scene.cc` | Définitions des propriétés de passe RNA |
-| `intern/cycles/kernel/types.h` | Énumérations des types de passes du noyau |
+| `intern/cycles/scene/film.cpp` | Enregistrement des passes et configuration Film |
+| `intern/cycles/kernel/film/atmosphere_passes.h` | Passe RGBA Atmosphere et écriture des passes Volume par lightgroup |
+| `intern/cycles/integrator/path_trace_tile.h` | Lecture des passes avec préservation d'identité |
+| `intern/cycles/blender/addon/engine.py` | Descripteurs des passes séparées (`_LIGHTGROUP_SPLIT_PASS_DESCRIPTORS`) |
+| `intern/cycles/blender/addon/properties.py` | Définitions des propriétés de passes et Deep |
+| `source/blender/render/intern/pipeline.cc` | Intégration des passes dans le pipeline de rendu Blender |
+| `intern/cycles/kernel/types.h` | Énumérations de passes noyau (`PASS_ATMOSPHERE`) |

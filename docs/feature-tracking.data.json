@@ -17,7 +17,18 @@
       "releaseTrack": null,
       "releaseTag": null,
       "syncedHash": "9a89e8b2c1aae0a5",
-      "links": [],
+      "links": [
+        {
+          "href": "/{locale}/industrial-cg-platform/features/atmosphere-volume",
+          "external": false,
+          "primary": true,
+          "label": {
+            "en": "Feature Manual →",
+            "zh": "阅读功能手册 →",
+            "fr": "Manuel de la fonctionnalité →"
+          }
+        }
+      ],
       "i18n": {
         "en": {
           "titleHtml": "Real-Time World Light Fog (<code>Atmosphere Volume</code>)",
@@ -1168,6 +1179,16 @@
       "releaseTag": null,
       "syncedHash": "993c43c84a902db2",
       "links": [
+        {
+          "href": "/{locale}/industrial-cg-platform/features/light-motion-blur",
+          "external": false,
+          "primary": true,
+          "label": {
+            "en": "Feature Manual →",
+            "zh": "阅读功能手册 →",
+            "fr": "Manuel de la fonctionnalité →"
+          }
+        },
         {
           "href": "https://github.com/qishao176/Blender_QCycles",
           "external": true,

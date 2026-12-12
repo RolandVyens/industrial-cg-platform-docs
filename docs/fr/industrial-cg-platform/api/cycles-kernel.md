@@ -1,111 +1,109 @@
 ---
-title: "Extensions du Noyau Cycles"
-description: "Cette page documente les ajouts C++ au niveau du noyau (kernel) qu'Industrial CG Platform apporte au moteur de rendu Cycles."
+title: "Extensions du noyau Cycles"
+description: "Cette page documente les extensions C++ du noyau Cycles ajoutées par Industrial CG Platform pour Deep EXR, Atmosphere Volume, Light Motion Blur, Shadow Color et les passes par lobe de lightgroup."
 ---
-# Extensions du Noyau Cycles
+# Extensions du noyau Cycles
 
-Cette page documente les ajouts C++ au niveau du noyau (kernel) qu'Industrial CG Platform apporte au moteur de rendu Cycles.
+Cette page documente les ajouts C++ au niveau du noyau effectués par Industrial CG Platform dans le moteur de rendu Cycles.
 
-## Extensions de Noyau Deep EXR
-
-### Types de Passes
-
-```cpp
-// intern/cycles/kernel/types.h
-PASS_DEEP_COMBINED   // Passe RGBA combinée Deep
-PASS_DEEP_POSITION   // Données de position par échantillon Deep
-```
-
-Ces types de passes sont enregistrés dans le film de Cycles et permettent la sortie de données de profondeur par échantillon dans le pipeline de rendu.
+## Extensions noyau Deep EXR
 
 ### Champs KernelFilm
 
 ```cpp
-// intern/cycles/kernel/types.h (structure KernelFilm)
-int pass_deep_combined;     // Décalage de film pour la passe combinée deep
-int pass_deep_position;     // Décalage de film pour la passe de position deep
-int deep_tile_budget;       // Budget mémoire par tile pour les échantillons deep
+// intern/cycles/kernel/data_template.h (KernelFilm)
+int use_deep_output;
+int deep_simple_mode;
+int deep_optical_only_kernel;
+int deep_max_samples;
+int deep_width;
+int deep_height;
+uint64_t deep_samples_ptr;
+uint64_t deep_sample_counts_ptr;
 ```
 
-### Pipeline de Sortie Deep
+### Pipeline de sortie Deep
 
-Le pipeline de sortie deep étend le chemin d'écriture de film standard de Cycles :
-1. Pendant le lancer de rayons (path tracing), chaque échantillon enregistre sa profondeur en plus des données de couleur.
-2. Le film accumule les échantillons deep par tile, sous le contrôle du paramètre `deep_tile_budget`.
-3. Au moment de la sortie, les données deep sont écrites à l'aide de l'API d'image deep d'OpenEXR.
+1. La capture Deep s'active à la demande lorsque la sortie de scène ou un nœud `File Output` cible `Deep EXR`.
+2. En **mode Simple** (`deep_simple_mode = 1`, par défaut), les intervalles de profondeur et d'opacité sont capturés puis colorisés à partir du Beauty non débruité ; en **mode Physical** (`deep_simple_mode = 0`), la luminance native est capturée à chaque intervalle.
+3. Les surfaces, volumes d'objets, World Volumes natifs et `Atmosphere Volume` partagent le chemin de capture Deep unifié sur **CPU** et **NVIDIA RTX OptiX**.
 
-## Extensions de Noyau pour la Couleur d'Ombre
+## Extensions noyau Atmosphere Volume
 
-### Champs KernelBackground
+### Structure KernelAtmosphereVolume
 
 ```cpp
-// intern/cycles/kernel/types.h (structure KernelBackground)
-float3 shadow_color;        // Couleur d'ombre du monde (RGB)
+// intern/cycles/kernel/data_template.h
+KERNEL_STRUCT_BEGIN(KernelAtmosphereVolume, atmosphere_volume)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float4, color)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float4, attenuation_color)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float, density)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float, attenuation)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float, anisotropy)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float, camera_visibility)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, int, enabled)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, int, samples_per_light)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, int, density_program_shader)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, int, color_program_shader)
+KERNEL_STRUCT_END(KernelAtmosphereVolume)
 ```
 
-### Champs KernelLight
+### Intégrateur et Film
 
-```cpp
-// intern/cycles/kernel/types.h (structure KernelLight)
-float3 shadow_color;        // Couleur d'ombre par lumière (RGB)
-```
+- `intern/cycles/kernel/integrator/atmosphere_volume*.h` implémente la diffusion volumétrique et l'absorption le long des rayons caméra pour les lumières Point, Spot, Area et Sun, avec bornes lumineuses conservatives (`atmosphere_bounds_offset`) et évaluation procédurale de `Density`/`Color`.
+- `intern/cycles/kernel/film/atmosphere_passes.h` accumule le brouillard dans `Combined`, `PASS_ATMOSPHERE` (`film.pass_atmosphere`), ainsi que `Combined_<lg>`, `volume_<lg>` et `volume_direct_<lg>` par lightgroup.
+- `intern/cycles/kernel/integrator/atmosphere_volume_deep.h` intègre les segments atmosphériques dans le tampon Deep EXR (Alpha-only, Simple et Physical).
 
-La couleur de l'ombre est appliquée dans le chemin d'évaluation de l'ombre de l'intégrateur, teintant les contributions d'ombre avec la couleur spécifiée.
+## Extensions noyau Light Motion Blur
 
-## Passes par Lobe de Lightgroup
-
-### Système d'Indexation de Lobe Séparé
+### Drapeau intégrateur et échantillonnage dynamique
 
 ```cpp
 // intern/cycles/kernel/types.h
-int lightgroup_split_index[];   // Remappage par lightgroup du lobe séparé vers le décalage de film
+KERNEL_INTEGRATOR_LIGHT_MOTION = (1 << 2)
 ```
 
-L'index de séparation de lightgroup est un tableau de données (accessible via `kernel_data_fetch`) qui mappe la passe de lobe séparée de chaque lightgroup à son décalage de tampon de film. Cela remplace l'ancienne approche par pointeur de périphérique brut.
+- Les lumières analytiques (**Point**, **Spot**, **Area**, **Sun**) échantillonnent leurs transformations monde, Radius/Size/Scale et entrées shader au temps actif `ray.time` dans les chemins sample, intersect, eval, UV, MNEE, volume et Atmosphere Volume.
+- **Light Tree** : les lumières dynamiques publient des boîtes englobantes, cônes et énergies de crête conservateurs sur l'obturation dans le Light Tree unique existant.
+- **Obturateur Constant** : les courbes Constant uniformes évitent la table inverse-CDF quantifiée et échantillonnent directement le temps (`time = u`).
 
-### Extensions d'Écriture du Film
-
-Les fonctions d'écriture de film suivantes ont été étendues pour prendre en charge la sortie de lobe par lightgroup :
+## Extensions noyau Shadow Color
 
 ```cpp
-// intern/cycles/kernel/film/write.h
-film_write_lightgroup_split_pass()  // Écrire dans une passe de lobe de lightgroup spécifique
+// intern/cycles/kernel/types.h
+KERNEL_INTEGRATOR_SHADOW_COLOR = (1 << 1)
+// KernelBackground & KernelLight
+float shadow_color[3];
 ```
 
-### Correction du Lightgroup d'Environnement (Environment Lightgroup Fix)
+La couleur d'ombre est appliquée lors de l'évaluation des ombres de l'intégrateur, teintant uniquement les zones occultées sans modifier l'éclairage direct non ombré.
 
-Un correctif de précision essentiel garantit que les passes de lobe de lightgroup du monde/environnement s'écrivent correctement même lorsque la passe `Background` et la passe `Emission` sont désactivées dans le ViewLayer :
+## Passes par lobe de lightgroup
+
+### Système d'index de lobe séparé
 
 ```cpp
-// intern/cycles/kernel/integrator/shade_surface.h
-// Utilise un type de contribution explicite plutôt qu'une comparaison de décalage de passe
-// pour éviter le problème d'alias de PASS_UNUSED lorsque les deux passes sont désactivées
+// intern/cycles/kernel/data_template.h
+int lightgroup_split_index_count;
+// Accès via kernel_data_fetch(lightgroup_split_index, index)
 ```
 
-### Correction de Collision de Lampe (Finite Light Lamp-Hit Fix)
+Associe chaque passe de lobe activée (`diffuse`, `glossy`, `transmission`, `volume` × `combined`/`direct`/`indirect`) à son offset dans le tampon Film de Cycles.
 
-Le chemin normal de collision de lampe (`PRIMITIVE_LAMP` impact direct) écrit désormais dans les passes de lobe de lightgroup pour les lumières finies (zone, point, spot, soleil), tandis que les chemins de maillage émissif restent combinés uniquement :
+### Correctifs environnement et lumières finies
 
-```cpp
-// intern/cycles/kernel/integrator/shade_light.h
-// L'émission d'impact direct pour une lumière finie écrit dans la famille de lobes existante
-```
+- Les passes par lobe de l'environnement écrivent via un type de contribution explicite afin d'éviter la collision `PASS_UNUSED` lorsque `Background` et `Emission` sont désactivés (`shade_surface.h`).
+- Les impacts directs de lumières finies (`PRIMITIVE_LAMP`) écrivent dans leur famille de lobes tandis que les maillages émissifs restent en mode combiné uniquement (`shade_light.h`).
 
-## Brouillard lumineux mondial (Atmosphere Volume - En développement)
+## Fichiers sources
 
-::: warning
-Les extensions de noyau pour le brouillard lumineux mondial (`Atmosphere Volume`) sont actuellement en cours de développement actif et ne sont pas encore publiées. Cette section sera complétée lors de la sortie de la fonctionnalité.
-:::
-
-## Fichiers Sources
-
-| Fichier | Objectif |
+| Fichier | Rôle |
 | --- | --- |
-| `intern/cycles/kernel/types.h` | Structures de données du noyau, énumérations de passes, champs de film |
-| `intern/cycles/kernel/film/write.h` | Fonctions d'écriture de film, y compris les passes de lightgroup séparées |
-| `intern/cycles/kernel/integrator/shade_surface.h` | Ombrage de surface avec correction du lightgroup d'environnement |
-| `intern/cycles/kernel/integrator/shade_light.h` | Ombrage de lumière avec correction du lobe d'impact de lampe |
-| `intern/cycles/integrator/path_trace_tile.h` | Lecture de passe au niveau des tiles avec identité de passe séparée |
-| `intern/cycles/scene/film.cpp` | Configuration du film et enregistrement des passes |
-| `intern/cycles/scene/light.cpp` | Synchronisation de la lumière avec la couleur d'ombre |
-| `intern/cycles/scene/background.cpp` | Synchronisation du monde/arrière-plan avec la couleur d'ombre |
+| `intern/cycles/kernel/types.h` | Énumérations de passes (`PASS_ATMOSPHERE`), drapeaux intégrateur (`KERNEL_INTEGRATOR_SHADOW_COLOR`, `KERNEL_INTEGRATOR_LIGHT_MOTION`) |
+| `intern/cycles/kernel/data_template.h` | `KernelAtmosphereVolume`, champs Deep `KernelFilm`, `atmosphere_bounds_offset` |
+| `intern/cycles/kernel/integrator/atmosphere_volume*.h` | Diffusion Atmosphere Volume, bornes lumineuses, visibilité et Deep |
+| `intern/cycles/kernel/film/atmosphere_passes.h` | Passe RGBA Atmosphere et écriture des passes Volume par lightgroup |
+| `intern/cycles/kernel/film/write.h` | Fonctions d'écriture Film dont les passes par lobe |
+| `intern/cycles/kernel/integrator/shade_surface.h` | Shading de surface avec correctif lightgroup environnement |
+| `intern/cycles/kernel/integrator/shade_light.h` | Shading de lumière avec lobes directs et mouvement des lumières |
+| `intern/cycles/integrator/path_trace_tile.h` | Lecture des passes par tuile avec identité préservée |

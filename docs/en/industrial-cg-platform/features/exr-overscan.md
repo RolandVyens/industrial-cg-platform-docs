@@ -43,7 +43,7 @@ The Overscan panel will be greyed out if:
 | Parameter | Sizing Mode | Default | Description |
 | --- | --- | --- | --- |
 | **Mode** | Enum | `PERCENTAGE` | Sizing calculation method: `PERCENTAGE` or `PIXELS`. |
-| **Amount / Size** | Percentage | `0.0` | Sizing percentage (e.g. `10.0` for 10% on all sides). |
+| **Amount** | Percentage | `0.0` | Uniform overscan percentage on all four sides, computed from the longest frame edge `max(width, height)` (RNA: `overscan_size`). |
 | **Left / Right / Bottom / Top** | Pixels | `0` | Individual margin paddings in pixels (available only in `PIXELS` mode). |
 
 ## EXR Window Semantics
@@ -51,7 +51,7 @@ The Overscan panel will be greyed out if:
 To ensure downstream software parses overscanned EXR files correctly, Industrial CG Platform adheres to the official OpenEXR window standards:
 
 - **Display Window (`displayWindow`)**: Defines the delivery frame format (e.g. `1920x1080` with origin `(0, 0)`). This determines the project resolution inside compositing tools.
-- **Data Window (`dataWindow`)**: Defines the actual bounding box of pixels stored in the file. For a 10% overscan on a `1920x1080` frame, the data window expands to `2304x1464` with an offset origin of `(-192, -192)`.
+- **Data Window (`dataWindow`)**: Defines the actual bounding box of pixels stored in the file. Because Percentage mode derives uniform padding from the longest frame edge (`ceil(percentage / 100 × max(width, height))`), a 10% overscan on a `1920x1080` frame adds `192 px` on all four sides, expanding the data window to `2304x1464` with an offset origin of `(-192, -192)`.
 
 ```
                   Data Window (Overscanned bounds: 2304 x 1464)

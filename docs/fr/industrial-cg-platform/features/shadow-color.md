@@ -56,6 +56,7 @@ Commencez par des couleurs d'ombre subtiles et désaturées. Une légère teinte
 
 - La couleur d'ombre n'affecte que la contribution d'ombre de la lumière spécifique. Elle ne modifie pas le comportement d'ombre des autres lumières de la scène.
 - L'effet est une couleur purement additive dans la région d'ombre — il ne simule pas des objets translucides colorés projetant des ombres colorées.
+- Les lumières Area avec **Portal** activé ne projettent pas d'ombres et désactivent **Shadow Color** ; la couleur d'ombre du monde nécessite que **Cast Shadow** soit activé sous **World Properties > Settings > Surface**.
 
 ## Voir Aussi
 

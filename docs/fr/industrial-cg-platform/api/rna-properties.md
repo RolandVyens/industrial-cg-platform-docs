@@ -1,57 +1,87 @@
 ---
 title: "Propriétés RNA"
-description: "Cette page documente les nouvelles propriétés RNA qu'Industrial CG Platform ajoute au modèle de données de Blender."
+description: "Cette page documente les propriétés RNA ajoutées ou exposées par Industrial CG Platform dans le modèle de données de Blender, dont Atmosphere Volume, Light Motion Blur, Deep EXR, Overscan, Shadow Color et Lightgroup Lobe Passes."
 ---
 # Propriétés RNA
 
-Cette page documente les nouvelles propriétés RNA qu'Industrial CG Platform ajoute au modèle de données de Blender.
+Cette page documente les propriétés RNA ajoutées ou exposées par Industrial CG Platform dans le modèle de données de Blender.
 
-## Propriétés ViewLayer
+## Propriétés Cycles du ViewLayer (`CyclesRenderLayerSettings`)
 
-### `ViewLayer.use_deep`
+### `use_pass_atmosphere`
 
 | Propriété | Valeur |
 | --- | --- |
 | **Type** | `BoolProperty` |
 | **Défaut** | `False` |
-| **Description** | Activer la sortie Deep EXR pour ce ViewLayer |
-| **Emplacement UI** | Propriétés > View Layer > Passes |
+| **Description** | Génère la contribution atmosphérique visible par la caméra et son masque d'opacité (passe RGBA `Atmosphere`) |
+| **Emplacement UI** | Properties > View Layer > Passes > Light > Atmosphere |
 
 ```python
-# Exemple d'accès Python
 view_layer = bpy.context.view_layer
-view_layer.use_deep = True
+view_layer.cycles.use_pass_atmosphere = True
 ```
 
-### `ViewLayer.use_lightgroup_light_pass_aovs`
+### `use_lightgroup_light_pass_aovs`
 
 | Propriété | Valeur |
 | --- | --- |
 | **Type** | `BoolProperty` |
 | **Défaut** | `False` |
-| **Description** | Activer la sortie de passe par lobe de lightgroup |
-| **Emplacement UI** | Propriétés > View Layer > Passes > Lumière |
+| **Description** | Active la sortie des passes par lobe pour chaque lightgroup |
+| **Emplacement UI** | Properties > View Layer > Passes > Light Groups > Light Pass AOVs |
 
 ```python
-view_layer.use_lightgroup_light_pass_aovs = True
+view_layer.cycles.use_lightgroup_light_pass_aovs = True
 ```
 
-### Booléens AOV par Lobe
+### Booléens AOV par lobe
 
-Chaque composant de lobe peut être activé individuellement :
+Chaque lobe (`diffuse`, `glossy`, `transmission`, `volume`) expose `all`, `combined`, `direct` et `indirect` sur `view_layer.cycles` :
 
 ```python
-view_layer.use_lightgroup_diffuse_direct = True
-view_layer.use_lightgroup_diffuse_indirect = True
-view_layer.use_lightgroup_glossy_direct = True
-view_layer.use_lightgroup_glossy_indirect = True
-view_layer.use_lightgroup_transmission_direct = True
-view_layer.use_lightgroup_transmission_indirect = True
-view_layer.use_lightgroup_volume_direct = True
-view_layer.use_lightgroup_volume_indirect = True
+crl = bpy.context.view_layer.cycles
+crl.use_lightgroup_light_pass_aov_diffuse_all = False
+crl.use_lightgroup_light_pass_aov_diffuse_combined = True
+crl.use_lightgroup_light_pass_aov_diffuse_direct = True
+crl.use_lightgroup_light_pass_aov_diffuse_indirect = True
+crl.use_lightgroup_light_pass_aov_glossy_direct = True
+crl.use_lightgroup_light_pass_aov_glossy_indirect = True
+crl.use_lightgroup_light_pass_aov_transmission_direct = True
+crl.use_lightgroup_light_pass_aov_transmission_indirect = True
+crl.use_lightgroup_light_pass_aov_volume_combined = True
+crl.use_lightgroup_light_pass_aov_volume_direct = True
+crl.use_lightgroup_light_pass_aov_volume_indirect = True
 ```
 
-## Propriétés de Lumière (Light)
+## Nœud de shader mondial Atmosphere Volume (`ShaderNodeAtmosphereVolume`)
+
+Ajouté à l'arbre de shader mondial (`Add > Shader > Atmosphere Volume`), avec une prise de sortie `Atmosphere` reliée à `World Output > Volume`.
+
+- **Prises procédurales** : `Density` (`Float`, défaut `0.0`, plage `0.0`–`1000.0`) et `Color` (`Color`, défaut `(1.0, 1.0, 1.0, 1.0)`).
+- **Propriétés uniformes du nœud** (stockées dans `NodeShaderAtmosphereVolume`) :
+
+| Propriété | Type | Défaut | Plage | Description |
+| --- | --- | --- | --- | --- |
+| `attenuation` | `FloatProperty` | `0.0` | `0.0` – `FLT_MAX` (UI `0.0`–`1000.0`) | Absorption uniforme supplémentaire par unité de distance |
+| `attenuation_color` | `FloatVectorProperty` (`COLOR`) | `(1.0, 1.0, 1.0)` | `0.0` – `1.0` | Teinte d'absorption uniforme (le blanc pur n'ajoute aucune absorption chromatique) |
+| `anisotropy` | `FloatProperty` (`FACTOR`) | `0.0` | `-1.0` – `1.0` | Directionnalité uniforme de la diffusion |
+| `samples_per_light` | `IntProperty` | `8` | `1` – `64` | Échantillons atmosphériques par lumière contributrice et échantillon caméra |
+| `camera_visibility` | `FloatProperty` (`FACTOR`) | `1.0` | `0.0` – `1.0` | Facteur de contribution atmosphérique visible par la caméra |
+
+```python
+world = bpy.context.scene.world
+nt = world.node_tree
+atmo = nt.nodes.new("ShaderNodeAtmosphereVolume")
+atmo.inputs["Density"].default_value = 0.05
+atmo.inputs["Color"].default_value = (0.75, 0.85, 1.0, 1.0)
+atmo.attenuation = 0.01
+atmo.anisotropy = 0.35
+atmo.samples_per_light = 8
+atmo.camera_visibility = 1.0
+```
+
+## Propriétés de lumière et flou de mouvement
 
 ### `Light.shadow_color`
 
@@ -61,17 +91,32 @@ view_layer.use_lightgroup_volume_indirect = True
 | **Défaut** | `(0.0, 0.0, 0.0)` — aucune teinte d'ombre |
 | **Sous-type** | `COLOR` |
 | **Min/Max** | `0.0` / `1.0` par canal |
-| **Description** | Teinte de couleur appliquée à la région d'ombre de cette lumière |
-| **Emplacement UI** | Propriétés > Données de l'objet > Lumière |
+| **Description** | Teinte de couleur appliquée aux ombres de cette lumière (désactivé sur Area Portal) |
+| **Emplacement UI** | Properties > Object Data > Light |
 
 ```python
 light = bpy.data.lights['Key']
-light.shadow_color = (0.1, 0.05, 0.2)  # Teinte d'ombre violette subtile
+light.shadow_color = (0.1, 0.05, 0.2)  # Légère teinte violette
 ```
 
-## Propriétés du Monde (World)
+### Flou de mouvement des lumières (`CyclesObjectSettings`)
 
-### `World.shadow_color`
+Industrial CG Platform expose les contrôles `Object.cycles` natifs de Blender sur les objets `LIGHT` (désactivés pour les Area Portals ; `use_deform_motion` est masqué pour les lumières) :
+
+| Propriété | Type | Défaut | Plage | Description |
+| --- | --- | --- | --- | --- |
+| `Object.cycles.use_motion_blur` | `BoolProperty` | `True` | — | Active le flou de mouvement pour cette lumière |
+| `Object.cycles.motion_steps` | `IntProperty` | `1` | `1` – `7` | Précision sous-image (`2^steps + 1`, jusqu'à `129` pas) |
+
+```python
+light_obj = bpy.data.objects['Key']
+light_obj.cycles.use_motion_blur = True
+light_obj.cycles.motion_steps = 3  # 9 pas de mouvement
+```
+
+## Propriétés du monde
+
+### `World.cycles.shadow_color`
 
 | Propriété | Valeur |
 | --- | --- |
@@ -79,34 +124,32 @@ light.shadow_color = (0.1, 0.05, 0.2)  # Teinte d'ombre violette subtile
 | **Défaut** | `(0.0, 0.0, 0.0)` — aucune teinte d'ombre |
 | **Sous-type** | `COLOR` |
 | **Min/Max** | `0.0` / `1.0` par canal |
-| **Description** | Teinte de couleur appliquée à la région d'ombre de l'éclairage du monde |
-| **Emplacement UI** | Propriétés > Monde |
+| **Description** | Teinte de couleur appliquée aux ombres du monde (nécessite `World.cycles.use_shadows`) |
+| **Emplacement UI** | Properties > World > Settings > Surface |
 
 ```python
 world = bpy.data.worlds['World']
-world.shadow_color = (0.05, 0.08, 0.15)  # Ombres bleues fraîches pour le monde
+world.cycles.shadow_color = (0.05, 0.08, 0.15)  # Ombres froides bleutées
 ```
 
-## Extensions Principales de Blender
+## Extensions du cœur Blender
 
 ### `PROP_SEARCH_KEEP_ORDER`
 
 | Propriété | Valeur |
 | --- | --- |
-| **Type** | Indicateur RNA sur `PropertyRNA` |
+| **Type** | Drapeau RNA sur `PropertyRNA` |
 | **Emplacement** | `source/blender/makesrna/RNA_types.hh` |
-| **Objectif** | Ignorer le tri alphabétique automatique dans `template_search` pour les collections RNA |
+| **Objectif** | Ignore le tri alphabétique dans `template_search` pour les collections RNA |
 
-Cet indicateur est appliqué à `Scene.view_layers` afin que le sélecteur ViewLayer natif respecte le véritable ordre RNA (tel que défini par les commandes de réorganisation du ViewLayer Manager) au lieu de trier les éléments par ordre alphabétique.
+Appliqué à `Scene.view_layers` afin que le sélecteur natif respecte l'ordre réel défini dans le gestionnaire de ViewLayer.
 
 ```cpp
 // source/blender/makesrna/intern/rna_scene.cc
 RNA_def_property_flag(prop, PROP_SEARCH_KEEP_ORDER);
 ```
 
-## Propriétés d'Overscan Cycles
-
-Les propriétés suivantes configurent les paramètres d'Overscan EXR sous les paramètres du moteur Cycles (accessibles via `Scene.cycles`).
+## Propriétés Cycles Overscan (`Scene.cycles`)
 
 ### `CyclesRenderSettings.overscan_mode`
 
@@ -114,8 +157,8 @@ Les propriétés suivantes configurent les paramètres d'Overscan EXR sous les p
 | --- | --- |
 | **Type** | `Enum` (`'PERCENTAGE'`, `'PIXELS'`) |
 | **Défaut** | `'PERCENTAGE'` |
-| **Description** | Mode de dimensionnement pour la région d'overscan |
-| **Emplacement UI** | Propriétés > Sortie > Overscan |
+| **Description** | Mode de calcul de la région d'overscan |
+| **Emplacement UI** | Properties > Output > Overscan > Mode |
 
 ### `CyclesRenderSettings.overscan_size`
 
@@ -123,27 +166,33 @@ Les propriétés suivantes configurent les paramètres d'Overscan EXR sous les p
 | --- | --- |
 | **Type** | `FloatProperty` |
 | **Défaut** | `0.0` (plage : `0.0` à `100.0`) |
-| **Description** | Pourcentage de marge d'overscan sur tous les côtés (mode Percentage) |
-| **Emplacement UI** | Propriétés > Sortie > Overscan > Size |
+| **Description** | Pourcentage d'overscan uniforme sur les quatre côtés, calculé à partir de `max(width, height)` |
+| **Emplacement UI** | Properties > Output > Overscan > Amount |
 
-### Propriétés de Marge (Mode Pixels)
+### Propriétés de marge (mode Pixels)
 
-Les propriétés suivantes spécifient les marges de bordure personnalisées en pixels lorsque `overscan_mode` est défini sur `'PIXELS'` :
+Lorsque `overscan_mode` vaut `'PIXELS'` :
 - `CyclesRenderSettings.overscan_left` (Int, défaut `0`)
-- `CyclesRenderSettings.overscan_right` (Int, default `0`)
-- `CyclesRenderSettings.overscan_bottom` (Int, default `0`)
-- `CyclesRenderSettings.overscan_top` (Int, default `0`)
+- `CyclesRenderSettings.overscan_right` (Int, défaut `0`)
+- `CyclesRenderSettings.overscan_bottom` (Int, défaut `0`)
+- `CyclesRenderSettings.overscan_top` (Int, défaut `0`)
 
 ```python
-# Exemple d'accès Python
 scene = bpy.context.scene
 scene.cycles.overscan_mode = 'PERCENTAGE'
 scene.cycles.overscan_size = 10.0
 ```
 
-## Propriétés Deep EXR Cycles
+## Propriétés Deep EXR
 
-Les propriétés suivantes configurent le comportement Deep EXR sous les paramètres du moteur Cycles (accessibles via `Scene.cycles`).
+Le rendu Deep EXR s'active automatiquement dès que la sortie de scène ou un nœud `File Output` du compositeur utilise `file_format = 'DEEP_EXR'`.
+
+### `ImageFormatSettings.deep_merge_tolerance` et `deep_alpha_merge_tolerance`
+
+| Propriété | Type | Défaut | Plage | Description |
+| --- | --- | --- | --- | --- |
+| `deep_merge_tolerance` | `FloatProperty` | `0.01` | `0.0` – `1.0` | Fusionne les échantillons compatibles dans cette distance de profondeur indépendamment de l'alpha (`0` désactive la compression par profondeur) |
+| `deep_alpha_merge_tolerance` | `FloatProperty` | `0.01` | `0.0` – `1.0` | Fusionne les échantillons compatibles dans cet écart alpha local et le voisinage de profondeur projeté, indépendamment de la tolérance de profondeur (`0` désactive la compression par alpha) |
 
 ### `CyclesRenderSettings.deep_simple_mode`
 
@@ -151,14 +200,13 @@ Les propriétés suivantes configurent le comportement Deep EXR sous les paramè
 | --- | --- |
 | **Type** | `BoolProperty` |
 | **Défaut** | `True` |
-| **Description** | Reconstruire les couleurs Deep de surface et de volume à partir du Beauty non débruité au lieu de capturer les couleurs natives en profondeur ; désactiver pour passer en mode Physical |
-| **Emplacement UI** | Propriétés > Rendu > Performance > Deep > Simple Mode |
+| **Description** | Reconstruit les couleurs Deep de surface et de volume depuis le Beauty non débruité au lieu de capturer les couleurs natives par profondeur |
+| **Emplacement UI** | Properties > Render > Performance > Deep > Simple Mode |
 
 ```python
-# Exemple d'accès Python
 scene = bpy.context.scene
 scene.cycles.deep_simple_mode = True   # Mode Simple (défaut)
-scene.cycles.deep_simple_mode = False  # Mode Physical (couleurs natives en profondeur)
+scene.cycles.deep_simple_mode = False  # Mode Physical (couleurs natives)
 ```
 
 ### `CyclesRenderSettings.deep_tile_budget_mb`
@@ -167,16 +215,17 @@ scene.cycles.deep_simple_mode = False  # Mode Physical (couleurs natives en prof
 | --- | --- |
 | **Type** | `IntProperty` |
 | **Défaut** | `1024` (plage : `0` à `65536`) |
-| **Description** | Budget mémoire de travail (en Mo) pour le traitement des tuiles Deep sur le périphérique de rendu (`0` désactive la limite) |
-| **Emplacement UI** | Propriétés > Rendu > Performance > Memory > Deep Tile Budget |
+| **Description** | Budget mémoire de travail (en MiB) pour le traitement Deep par périphérique de rendu (`0` supprime le quota ; les limites mémoire hôte/GPU s'appliquent toujours) |
+| **Emplacement UI** | Properties > Render > Performance > Memory > Deep Tile Budget |
 
-## Fichiers Sources
+## Fichiers sources
 
-| Fichier | Objectif |
+| Fichier | Rôle |
 | --- | --- |
-| `source/blender/makesrna/intern/rna_scene.cc` | Propriétés AOV de lobe de ViewLayer, indicateur `PROP_SEARCH_KEEP_ORDER` |
-| `source/blender/makesrna/RNA_types.hh` | Définition de l'indicateur `PROP_SEARCH_KEEP_ORDER` |
-| `source/blender/editors/interface/interface_utils.cc` | Sauter le tri alphabétique lorsque `PROP_SEARCH_KEEP_ORDER` est activé |
-| `intern/cycles/blender/addon/properties.py` | Déclarations des propriétés d'overscan Cycles |
-| `scripts/startup/bl_ui/properties_output.py` | Disposition de l'interface utilisateur pour le panneau de sortie Overscan |
-
+| `source/blender/makesrna/intern/rna_nodetree.cc` | Propriétés RNA de `ShaderNodeAtmosphereVolume` |
+| `source/blender/nodes/shader/nodes/node_shader_atmosphere_volume.cc` | Déclaration et interface du nœud `Atmosphere Volume` |
+| `source/blender/makesrna/intern/rna_scene.cc` | `deep_merge_tolerance`, `deep_alpha_merge_tolerance`, `PROP_SEARCH_KEEP_ORDER` |
+| `source/blender/makesrna/intern/rna_light.cc` | Définition RNA de `Light.shadow_color` |
+| `intern/cycles/blender/addon/properties.py` | Propriétés Cycles Overscan, Deep, `use_pass_atmosphere`, Light Pass AOV et `motion_steps` |
+| `intern/cycles/blender/addon/ui.py` | Panneaux UI Cycles pour Atmosphere, Light Motion Blur, Deep, Shadow Color et Light Pass AOVs |
+| `scripts/startup/bl_ui/properties_output.py` | Interface du panneau de sortie Overscan |

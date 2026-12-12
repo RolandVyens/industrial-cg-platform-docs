@@ -1,6 +1,6 @@
 # Industrial CG Platform — Full Reference for LLMs
 
-> Industrial CG Platform is a production-oriented VFX fork of stock Blender (Windows x64 stable releases) maintained by Roland Vyens / CGWeave. It brings native Cycles Deep EXR (including World Volume Deep Support), EXR Overscan, per-lightgroup lobe passes, Shadow Color, and a Qt-based ViewLayer Manager directly into Blender, paired with open-source pipeline add-ons and color configs for Foundry Nuke, Autodesk Maya, and SideFX Houdini.
+> Industrial CG Platform is a production-oriented VFX fork of stock Blender (Windows x64 stable releases) maintained by Roland Vyens / CGWeave. It brings native Cycles Deep EXR (including World Volume and Environment Fog Deep Support), Environment Fog (Atmosphere Volume), Light Motion Blur, EXR Overscan, per-lightgroup lobe passes, Shadow Color, and a Qt-based ViewLayer Manager directly into Blender, paired with open-source pipeline add-ons and color configs for Foundry Nuke, Autodesk Maya, and SideFX Houdini.
 
 ## Platform Facts & Scope
 
@@ -44,7 +44,13 @@ Tracks shipped production features (including Native Cycles Deep EXR, Deep EXR A
 ## Core Platform Features
 
 ### Deep EXR — https://cgweave.com/en/industrial-cg-platform/features/deep-exr
-Adds native Deep EXR output to Blender Cycles so pixels store per-sample depth alongside color and alpha for lossless deep compositing (`DeepMerge`, deep holdouts, and volumetric inserts) in Foundry Nuke. Supports Simple and Physical modes under `Render Properties -> Performance -> Deep -> Simple Mode` for surface, object volume, and native World Volume deep samples, usable via direct Scene Output or compositor File Output nodes.
+Adds native Deep EXR output to Blender Cycles so pixels store per-sample depth alongside color and alpha for lossless deep compositing (`DeepMerge`, deep holdouts, and volumetric inserts) in Foundry Nuke. Supports Alpha-only, Simple, and Physical modes under `Render Properties -> Performance -> Deep -> Simple Mode` for surface, object volume, native World Volume, and Environment Fog deep samples, with independent `Deep Merge Tolerance` and `Alpha Merge Tolerance`, usable via direct Scene Output or compositor File Output nodes.
+
+### Real-Time Atmosphere Light Fog (Atmosphere Volume) — https://cgweave.com/en/industrial-cg-platform/features/atmosphere-volume
+Dedicated `Atmosphere Volume` World shader node and `Atmosphere` render pass for fast volumetric light beams and atmospheric scattering/absorption across Point, Spot, Area, and Sun lights (emissive meshes excluded). Supports procedural `Density` and `Color` inputs (`Geometry > Position`), uniform `Attenuation`, `Attenuation Color`, `Anisotropy`, `Samples per Light` (1–64, default 8), and `Camera` visibility, per-lightgroup routing into `Combined_<lg>`, `volume_<lg>`, and `volume_direct_<lg>`, plus Alpha-only, Simple, and Physical Deep EXR output on CPU and NVIDIA RTX OptiX.
+
+### Light Motion Blur — https://cgweave.com/en/industrial-cg-platform/features/light-motion-blur
+Enables shutter-time world-space motion, parameter, and shader input sampling for animated Point, Spot, Area, and Sun lights (ported from Blender QCycles by `qishao176`), resolving frozen-light reflections and vehicle/camera rig smearing. Reuses Blender's native `Object Properties -> Motion Blur` and `Steps` (`2^steps + 1`, up to 129; Area Portals excluded) and supports Light Tree, uniform Constant shutter sampling, Environment Fog, Deep EXR, EXR Overscan, Shadow Color, and Light/Shadow Linking.
 
 ### EXR Overscan — https://cgweave.com/en/industrial-cg-platform/features/exr-overscan
 Enables Cycles to render extra margin pixels beyond the delivery frame without altering camera focal length or framing. Writes the standard delivery frame into OpenEXR `displayWindow` metadata and the expanded overscan bounds into `dataWindow` metadata for Nuke lens undistortion, camera shake, and matchmoving workflows; gated off automatically when Render Region is active.
@@ -57,6 +63,9 @@ Adds per-light and per-world `Shadow Color` properties in Cycles to tint shadowe
 
 ### ViewLayer Manager — https://cgweave.com/en/industrial-cg-platform/features/viewlayer-manager
 Provides a standalone Qt window (built on the bundled BQt / PySide6 system extension) for managing ViewLayers, render passes, Shader AOVs, lightgroups, and Cycles light-pass AOV controls in one place. Supports saving and batch-applying pass presets across multiple selected ViewLayers, with English, Simplified Chinese, Traditional Chinese, and French UI translations.
+
+### MCP Server (`icp-blender-mcp`) — https://cgweave.com/en/industrial-cg-platform/features/mcp-server
+Lightweight Model Context Protocol (MCP) server dedicated to Industrial CG Platform (derived from Blender Lab's `blender_mcp` under `GPL-3.0-or-later`). Bundles the full Industrial CG Platform Python API reference, ICP-specific LLM instructions (`prompts.yml`), `get_icp_environment_info` / `get_icp_environment_info_for_cli` diagnostics, live TCP socket control via the bundled Blender add-on, and background `*_for_cli` tools.
 
 ## Pipeline Plugins & Color Management
 

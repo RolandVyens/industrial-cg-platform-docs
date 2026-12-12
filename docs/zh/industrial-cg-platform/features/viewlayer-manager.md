@@ -50,24 +50,25 @@ ViewLayer 管理器是一个专用的、基于 Qt 的工具窗口，提供了一
 
 编辑当前选中的 ViewLayer 属性，包含以下部分：
 
+#### 基础设置 (Basic)
+
+集中显示当前 ViewLayer 的核心开关与设置：**Name**、**Use For Rendering**、**Deep**（按设计保持纯英文标签）以及 **Samples**。
+
 #### 通道 (Passes)
 
-按 Blender 原生逻辑进行分组：
+按 Blender 原生逻辑进行分组（以 Cycles 为例）：
 
 | 分组 | 包含内容 |
 | --- | --- |
-| **数据 (Data)** | 综合 (Combined), 深度 (Z), 迷雾 (Mist), 法线 (Normal), 位置 (Position), 速度矢量 (Vector), UV, 物体索引 (Object Index), 材质索引 (Material Index) 等 |
-| **灯光 (Light)** | 漫反射 (Diffuse Direct/Indirect/Color), 光泽 (Glossy), 透射 (Transmission), 体积 (Volume), 自发光 (Emission), 环境背景 (Background), 阴影 (Shadow), 环境光遮蔽 (Ambient Occlusion) |
-| **着色器 (Shader)** | 自定义 Shader AOV 列表项 |
-| **效果/实用工具 (Effects / Utility)** | 降噪数据 (Denoising Data), 采样数 (Sample Count) |
+| **数据 (Data)** | Combined, Z, Mist, Position, Normal, Vector, UV, Grease Pencil, Object Index, Material Index |
+| **灯光 (Light)** | Diffuse (Direct/Indirect), Glossy (Direct/Indirect), Transmission (Direct/Indirect), Emission, Environment, Ambient Occlusion |
+| **着色器 (Shader)** | Diffuse Color, Glossy Color, Transmission Color |
+| **效果/实用工具 (Effects / Utility)** | Volume Direct, Volume Indirect, Shadow Catcher |
+| **附加通道 (Additional (Cycles))** | 自动发现的扩展 Cycles 通道，如 `Atmosphere`、Denoising Data 与 Sample Count 等 |
 
 #### Cryptomatte
 
 针对 Cryptomatte 通道设置的专用管理区域（同时适用于 Eevee 和 Cycles 渲染引擎）。
-
-#### 深度 (Deep)
-
-ViewLayer 级别的 Deep EXR 深度输出开关（由于软件后端要求，此标签特意保持纯英文显示）。
 
 #### 着色器 AOV (Shader AOV)
 
@@ -79,15 +80,15 @@ ViewLayer 级别的 Deep EXR 深度输出开关（由于软件后端要求，此
 
 #### Cycles 灯光通道 AOV (Cycles Light Pass AOVs)
 
-启用并配置逐灯光组分量通道的输出：
-- Diffuse 漫反射 (Direct 直接 / Indirect 间接)
-- Glossy 光泽 (Direct 直接 / Indirect 间接)
-- Transmission 透射 (Direct 直接 / Indirect 间接)
-- Volume 体积 (Direct 直接 / Indirect 间接)
+启用并配置逐灯光组分量通道的输出（`All` / `Combined` / `Direct` / `Indirect`）：
+- Diffuse 漫反射 (`All` / `Combined` / `Direct` / `Indirect`)
+- Glossy 光泽 (`All` / `Combined` / `Direct` / `Indirect`)
+- Transmission 透射 (`All` / `Combined` / `Direct` / `Indirect`)
+- Volume 体积 (`All` / `Combined` / `Direct` / `Indirect`)
 
 ### 预设工具栏
 
-- **保存 (Save)** — 将当前 ViewLayer 的通道设置另存为一个命名的预设。
+- **新建保存 (Save New)** — 将当前 ViewLayer 的通道设置另存为一个新的命名预设。
 - **更新 (Update)** — 使用当前设置覆盖和更新现有预设。
 - **应用 (Apply)** — 将选中的预设批量应用到左侧列表中所有选中的 ViewLayer。
 - **删除 (Delete)** — 移除现有预设。

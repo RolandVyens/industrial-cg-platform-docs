@@ -12,11 +12,11 @@ La référence API couvre des extensions dans cinq domaines :
 
 | Domaine | Description | Page |
 | --- | --- | --- |
-| **Noyau Cycles** | Nouveaux champs de film du noyau, types de passes, extensions d'intégrateur | [Extensions du noyau Cycles](/fr/industrial-cg-platform/api/cycles-kernel) |
-| **Propriétés RNA** | Nouvelles propriétés ViewLayer, Light et World exposées à l'interface utilisateur et à Python | [Propriétés RNA](/fr/industrial-cg-platform/api/rna-properties) |
-| **Opérateurs Python** | Nouveaux opérateurs Blender et API d'exécution Qt partagée | [Opérateurs Python](/fr/industrial-cg-platform/api/python-operators) |
+| **Noyau Cycles** | Champs Deep `KernelFilm`, `KernelAtmosphereVolume`, `KERNEL_INTEGRATOR_LIGHT_MOTION`, Shadow Color et passes par lobe | [Extensions du noyau Cycles](/fr/industrial-cg-platform/api/cycles-kernel) |
+| **Propriétés RNA** | `ShaderNodeAtmosphereVolume`, Light Motion Blur, Deep EXR, Overscan, Shadow Color, `use_pass_atmosphere` et Light Pass AOVs | [Propriétés RNA](/fr/industrial-cg-platform/api/rna-properties) |
+| **Opérateurs Python** | Opérateurs Blender et API d'exécution Qt partagée (`blender_vfx_qt`) | [Opérateurs Python](/fr/industrial-cg-platform/api/python-operators) |
 | **Intégration bQt** | Architecture d'intégration, règles de disposition et modèles de conception Qt-Blender avancés | [Guide d'utilisation bQt](/fr/industrial-cg-platform/api/bqt-usage) |
-| **Système Pass & AOV** | Enregistrement du nouveau type de passe, conventions de nommage et architecture de relecture | [Système Pass & AOV](/fr/industrial-cg-platform/api/pass-system) |
+| **Système Pass & AOV** | `PASS_ATMOSPHERE`, enregistrement des passes de lobe en minuscules, lecture par identité et pipeline Deep EXR | [Système Pass & AOV](/fr/industrial-cg-platform/api/pass-system) |
 
 ## Conventions
 

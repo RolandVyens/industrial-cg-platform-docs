@@ -22,14 +22,14 @@ This gives lighting artists and compositors the same level of control per lightg
 
 ## How To Enable
 
-1. Open **Properties > View Layer Properties > Passes > Light**.
+1. Open **Properties > View Layer Properties > Passes > Light Groups**.
 2. Create your lightgroups as normal.
-3. Check **Light Pass AOVs** to enable per-lightgroup lobe pass output.
-4. Select which lobe components you want:
-   - **Diffuse** (Direct / Indirect)
-   - **Glossy** (Direct / Indirect)
-   - **Transmission** (Direct / Indirect)
-   - **Volume** (Direct / Indirect)
+3. Expand **Light Pass AOVs** and enable its header checkbox to activate per-lightgroup lobe pass output.
+4. Select which lobe components you want (`All`, `Combined`, `Direct`, or `Indirect`) for each lobe:
+   - **Diffuse** (`All` / `Combined` / `Direct` / `Indirect`)
+   - **Glossy** (`All` / `Combined` / `Direct` / `Indirect`)
+   - **Transmission** (`All` / `Combined` / `Direct` / `Indirect`)
+   - **Volume** (`All` / `Combined` / `Direct` / `Indirect`)
 
 <figure class="doc-screenshot doc-screenshot--wide">
 <a href="/screenshots/lightgroup-lobe-passes/view-layer-light-pass-aovs.webp" target="_blank" rel="noopener"><img src="/screenshots/lightgroup-lobe-passes/view-layer-light-pass-aovs.webp" alt="Industrial CG Platform View Layer Properties showing a Lightgroup and the expanded Light Pass AOVs controls" loading="lazy"></a>
@@ -38,25 +38,30 @@ This gives lighting artists and compositors the same level of control per lightg
 
 ## Output Naming Convention
 
-Each lightgroup lobe pass is named following this pattern:
+Each lightgroup lobe pass uses lowercase prefixes following these patterns:
 
 ```
-<Lobe>_<Direct|Indirect>_<LightgroupName>
+<lobe>_<LightgroupName>                     # Combined lobe pass
+<lobe>_<direct|indirect>_<LightgroupName>   # Split direct / indirect pass
 ```
 
 For example, with a lightgroup named `key`:
 
 | Pass Name | Content |
 | --- | --- |
-| `Combined_key` | Combined lightgroup pass |
-| `Diffuse_Direct_key` | Direct diffuse from `key` lights |
-| `Diffuse_Indirect_key` | Indirect diffuse from `key` lights |
-| `Glossy_Direct_key` | Direct glossy from `key` lights |
-| `Glossy_Indirect_key` | Indirect glossy from `key` lights |
-| `Transmission_Direct_key` | Direct transmission from `key` lights |
-| `Transmission_Indirect_key` | Indirect transmission from `key` lights |
-| `Volume_Direct_key` | Direct volume from `key` lights |
-| `Volume_Indirect_key` | Indirect volume from `key` lights |
+| `Combined_key` | Standard combined lightgroup pass |
+| `diffuse_key` | Combined diffuse from `key` lights |
+| `diffuse_direct_key` | Direct diffuse from `key` lights |
+| `diffuse_indirect_key` | Indirect diffuse from `key` lights |
+| `glossy_key` | Combined glossy from `key` lights |
+| `glossy_direct_key` | Direct glossy from `key` lights |
+| `glossy_indirect_key` | Indirect glossy from `key` lights |
+| `transmission_key` | Combined transmission from `key` lights |
+| `transmission_direct_key` | Direct transmission from `key` lights |
+| `transmission_indirect_key` | Indirect transmission from `key` lights |
+| `volume_key` | Combined volume (including Atmosphere Volume fog) from `key` lights |
+| `volume_direct_key` | Direct volume (including Atmosphere Volume fog) from `key` lights |
+| `volume_indirect_key` | Indirect volume from `key` lights |
 
 ## Aggregate Balance
 
@@ -71,6 +76,7 @@ for each lightgroup. This means:
 - **Emissive mesh lightgroups** are combined-only by design (no lobe split).
 - **Finite lights** (area, point, spot, sun) fully reconstruct through their lobe passes.
 - **World/environment lightgroups** correctly write lobe passes even when `Background pass` and `Emission pass` are disabled in the view layer.
+- **Environment Fog (`Atmosphere Volume`)** automatically routes each light's atmospheric fog contribution into its lightgroup's `Combined_<lg>`, `volume_<lg>`, and `volume_direct_<lg>` passes.
 
 ## Compositor & Nuke Workflow
 

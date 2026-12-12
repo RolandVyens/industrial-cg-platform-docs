@@ -22,14 +22,14 @@ Cela donne aux artistes lumière et aux compositeurs le même niveau de contrôl
 
 ## Comment l'activer
 
-1. Ouvrez **Propriétés > Propriétés du View Layer > Passes > Lumière (Properties > View Layer Properties > Passes > Light)**.
+1. Ouvrez **Propriétés > Propriétés du View Layer > Passes > Light Groups (Properties > View Layer Properties > Passes > Light Groups)**.
 2. Créez vos groupes de lumières (lightgroups) comme d'habitude.
-3. Cochez **Light Pass AOVs** pour activer la sortie des passes par lobe de lightgroup.
-4. Sélectionnez les composants de lobe que vous souhaitez :
-   - **Diffuse** (Direct / Indirect)
-   - **Glossy** (Direct / Indirect)
-   - **Transmission** (Direct / Indirect)
-   - **Volume** (Direct / Indirect)
+3. Développez **Light Pass AOVs** et cochez sa case d'en-tête pour activer la sortie des passes par lobe de lightgroup.
+4. Sélectionnez les composants souhaités (`All`, `Combined`, `Direct`, `Indirect`) pour chaque lobe :
+   - **Diffuse** (`All` / `Combined` / `Direct` / `Indirect`)
+   - **Glossy** (`All` / `Combined` / `Direct` / `Indirect`)
+   - **Transmission** (`All` / `Combined` / `Direct` / `Indirect`)
+   - **Volume** (`All` / `Combined` / `Direct` / `Indirect`)
 
 <figure class="doc-screenshot doc-screenshot--wide">
 <a href="/screenshots/lightgroup-lobe-passes/view-layer-light-pass-aovs.webp" target="_blank" rel="noopener"><img src="/screenshots/lightgroup-lobe-passes/view-layer-light-pass-aovs.webp" alt="Propriétés du View Layer d’Industrial CG Platform montrant un Lightgroup et les contrôles Light Pass AOVs ouverts" loading="lazy"></a>
@@ -38,25 +38,30 @@ Cela donne aux artistes lumière et aux compositeurs le même niveau de contrôl
 
 ## Convention de Nommage des Sorties
 
-Chaque passe de lobe de lightgroup est nommée selon le modèle suivant :
+Chaque passe de lobe de lightgroup utilise des préfixes en minuscules selon ces modèles :
 
 ```
-<Lobe>_<Direct|Indirect>_<NomLightgroup>
+<lobe>_<NomLightgroup>                     # Passe de lobe combinée
+<lobe>_<direct|indirect>_<NomLightgroup>   # Passe directe / indirecte séparée
 ```
 
 Par exemple, avec un lightgroup nommé `key` :
 
 | Nom de la passe | Contenu |
 | --- | --- |
-| `Combined_key` | Passe de lightgroup combinée |
-| `Diffuse_Direct_key` | Diffusion directe des lumières `key` |
-| `Diffuse_Indirect_key` | Diffusion indirecte des lumières `key` |
-| `Glossy_Direct_key` | Brillance directe des lumières `key` |
-| `Glossy_Indirect_key` | Brillance indirecte des lumières `key` |
-| `Transmission_Direct_key` | Transmission directe des lumières `key` |
-| `Transmission_Indirect_key` | Transmission indirecte des lumières `key` |
-| `Volume_Direct_key` | Volume direct des lumières `key` |
-| `Volume_Indirect_key` | Volume indirect des lumières `key` |
+| `Combined_key` | Passe de lightgroup combinée standard |
+| `diffuse_key` | Diffusion combinée des lumières `key` |
+| `diffuse_direct_key` | Diffusion directe des lumières `key` |
+| `diffuse_indirect_key` | Diffusion indirecte des lumières `key` |
+| `glossy_key` | Brillance combinée des lumières `key` |
+| `glossy_direct_key` | Brillance directe des lumières `key` |
+| `glossy_indirect_key` | Brillance indirecte des lumières `key` |
+| `transmission_key` | Transmission combinée des lumières `key` |
+| `transmission_direct_key` | Transmission directe des lumières `key` |
+| `transmission_indirect_key` | Transmission indirecte des lumières `key` |
+| `volume_key` | Volume combiné (y compris le brouillard Atmosphere Volume) des lumières `key` |
+| `volume_direct_key` | Volume direct (y compris le brouillard Atmosphere Volume) des lumières `key` |
+| `volume_indirect_key` | Volume indirect des lumières `key` |
 
 ## Équilibre Global (Aggregate Balance)
 
@@ -71,6 +76,7 @@ Pour chaque groupe de lumières, cela signifie :
 - **Les groupes de maillages émissifs** sont uniquement combinés par conception (pas de décomposition par lobe).
 - **Les lumières finies** (zone, point, spot, soleil) sont entièrement reconstruites via leurs passes de lobe.
 - **Les groupes de monde/environnement** écrivent correctement les passes de lobe même si `Background pass` et `Emission pass` sont désactivés dans le view layer.
+- **Le brouillard environnemental (`Atmosphere Volume`)** route automatiquement la contribution atmosphérique de chaque lumière vers les passes `Combined_<lg>`, `volume_<lg>` et `volume_direct_<lg>` de son lightgroup.
 
 ## Flux de travail Compositeur & Nuke
 

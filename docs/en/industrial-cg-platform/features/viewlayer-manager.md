@@ -50,24 +50,25 @@ On first click, the bundled BQt runtime extension is automatically enabled for t
 
 Edits the currently selected ViewLayer with sections for:
 
+#### Basic
+
+Displays core per-ViewLayer controls: **Name**, **Use For Rendering**, **Deep** (intentionally English-only label), and **Samples**.
+
 #### Passes
 
-Organized in Blender-native subgroups:
+Organized in Blender-native subgroups (for Cycles):
 
 | Group | Contents |
 | --- | --- |
-| **Data** | Combined, Z, Mist, Normal, Position, Vector, UV, Object Index, Material Index, etc. |
-| **Light** | Diffuse (Direct/Indirect/Color), Glossy, Transmission, Volume, Emission, Background, Shadow, Ambient Occlusion |
-| **Shader** | Shader AOV entries |
-| **Effects / Utility** | Denoising data, Sample Count |
+| **Data** | Combined, Z, Mist, Position, Normal, Vector, UV, Grease Pencil, Object Index, Material Index |
+| **Light** | Diffuse (Direct/Indirect), Glossy (Direct/Indirect), Transmission (Direct/Indirect), Emission, Environment, Ambient Occlusion |
+| **Shader** | Diffuse Color, Glossy Color, Transmission Color |
+| **Effects / Utility** | Volume Direct, Volume Indirect, Shadow Catcher |
+| **Additional (Cycles)** | Dynamically discovered Cycles passes such as `Atmosphere`, Denoising Data, and Sample Count |
 
 #### Cryptomatte
 
 Dedicated section for Cryptomatte pass settings (available for both Eevee and Cycles).
-
-#### Deep
-
-ViewLayer-level Deep EXR property (intentionally English-only label).
 
 #### Shader AOV
 
@@ -79,15 +80,15 @@ Manage lightgroups assigned to the current ViewLayer.
 
 #### Cycles Light Pass AOVs
 
-Enable and configure per-lightgroup lobe pass output:
-- Diffuse (Direct / Indirect)
-- Glossy (Direct / Indirect)
-- Transmission (Direct / Indirect)
-- Volume (Direct / Indirect)
+Enable and configure per-lightgroup lobe pass output (`All`, `Combined`, `Direct`, `Indirect`):
+- Diffuse (`All` / `Combined` / `Direct` / `Indirect`)
+- Glossy (`All` / `Combined` / `Direct` / `Indirect`)
+- Transmission (`All` / `Combined` / `Direct` / `Indirect`)
+- Volume (`All` / `Combined` / `Direct` / `Indirect`)
 
 ### Preset Toolbar
 
-- **Save** — Save the current ViewLayer's pass settings as a named preset.
+- **Save New** — Save the current ViewLayer's pass settings as a new named preset.
 - **Update** — Update an existing preset with the current settings.
 - **Apply** — Apply a preset to all currently selected ViewLayers in the left list.
 - **Delete** — Remove a preset.

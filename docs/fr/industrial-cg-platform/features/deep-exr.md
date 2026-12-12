@@ -17,7 +17,7 @@ Industrial CG Platform ajoute une prise en charge native de la sortie Deep EXR �
 
 - **Fusion profonde sans perte** — Combinez plusieurs calques de rendu CG dans Nuke à l'aide de `DeepMerge` sans artefacts de bord ni masques de découpe manuels (holdout mattes).
 - **Profondeur par échantillon** — Chaque pixel contient des informations de profondeur complètes, permettant aux compositeurs en aval de découper, rééchantillonner et réeclairer à des plages de profondeur arbitraires.
-- **Prise en charge des volumes et du World Volume** — Les volumes d'objets ainsi que les shaders World Volume natifs de Blender sont pris en charge en sortie Deep EXR, avec un comportement Alpha amélioré sur les tranches volumétriques et de meilleures performances de compositing Deep. Le brouillard fini conserve ses intervalles de profondeur tandis que la contribution restante du brouillard non borné est enregistrée dans un échantillon lointain pour une insertion sans perte dans Nuke.
+- **Prise en charge des volumes, du World Volume et du brouillard environnemental** — Les volumes d'objets, les shaders World Volume natifs et le [brouillard environnemental (Atmosphere Volume)](/fr/industrial-cg-platform/features/atmosphere-volume) sont tous pris en charge en sortie Deep EXR (modes Alpha-only, Simple et Physical sur CPU et NVIDIA RTX OptiX). Le brouillard fini conserve ses intervalles de profondeur tandis que la contribution restante du brouillard non borné est enregistrée dans un échantillon lointain pour une insertion sans perte dans Nuke.
 - **Sortie directe et compositeur** — Fonctionne à la fois comme sortie de rendu de scène directe et via le nœud de sortie de fichier du compositeur Blender.
 
 ## Choisir un mode de sortie
@@ -51,10 +51,10 @@ Utilisez cette méthode lorsque le rendu doit écrire directement un seul Deep E
 | **Couleur** | Sélectionne les canaux de couleur stockés sans modifier `Z` ou `ZBack`. | Utilisez obligatoirement `RGBA`. Le compositing Deep EXR nécessite le canal Alpha. |
 | **Profondeur de couleur** | Contrôle uniquement le stockage RGBA. `16 bits` utilise le half-float et `32 bits` le full-float ; `Z` et `ZBack` restent toujours en flottant 32 bits. | 16 bits réduit la sortie ; 32 bits préserve davantage les couleurs et l’alpha. |
 | **Codec** | Compresse le fichier Deep EXR. Deep EXR prend en charge None, RLE et ZIPS. | `ZIPS` est le choix général sans perte. |
-| **Tolérance de fusion Deep** | Seuil de distance en profondeur pour fusionner les échantillons Deep voisins. | Valeur par défaut `0.010` ; une valeur plus petite conserve plus d’échantillons distincts. |
-| **Tolérance de fusion Alpha** | Seuil d’écart alpha utilisé avec la tolérance de profondeur. | Valeur par défaut `0.010` ; une valeur plus petite préserve davantage les détails d’opacité. |
+| **Tolérance de fusion Deep** | Seuil de distance en profondeur pour fusionner les échantillons de surface ou de volume compatibles, indépendamment de la différence alpha. `0` désactive la compression par profondeur. | Valeur par défaut `0.010` ; une valeur plus petite conserve plus d’échantillons distincts. |
+| **Tolérance de fusion Alpha** | Seuil d’écart alpha local (dans le voisinage de profondeur projeté), évalué indépendamment de la tolérance de profondeur. `0` désactive la compression par alpha. | Valeur par défaut `0.010` ; une valeur plus petite préserve davantage les détails d’opacité. |
 
-Les échantillons ne sont fusionnés que si les deux tests de tolérance sont satisfaits. La profondeur de couleur ne modifie ni leur nombre ni leur position, uniquement la précision de stockage RGBA.
+`Deep Merge Tolerance` et `Alpha Merge Tolerance` fonctionnent indépendamment : mettre l’un à `0` désactive uniquement la règle de compression correspondante. La profondeur de couleur ne modifie ni le nombre ni la position des échantillons, uniquement la précision de stockage RGBA.
 
 ### Option B : sortie de fichier du compositeur
 
@@ -97,7 +97,7 @@ Ces contrôles sont séparés des deux emplacements de format précédents. Avec
 | Contrôle | Effet | Défaut |
 | --- | --- | --- |
 | **Tile Size** | Définit la dimension de tuile demandée pour le rendu haute résolution. | 2048 px |
-| **Deep Tile Budget** | Limite la mémoire du tampon de tuile Deep par périphérique de rendu. Cycles réduit si nécessaire la taille de tuile effective pour respecter ce budget. `0` désactive la limite. | 1024 MB |
+| **Deep Tile Budget** | Limite la mémoire de travail Deep par périphérique de rendu (en MiB). Cycles réduit si nécessaire la taille de tuile effective pour respecter ce budget. `0` supprime ce quota (les limites mémoire hôte et GPU restent applicables). | 1024 MiB |
 
 Deep Tile Budget est une limite de mémoire, pas un réglage de qualité Deep. Il ne réduit pas directement la précision de profondeur et ne fusionne pas les échantillons.
 

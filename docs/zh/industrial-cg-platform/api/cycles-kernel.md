@@ -1,111 +1,109 @@
 ---
 title: "Cycles 内核扩展"
-description: "本页记录了 Industrial CG Platform 对 Cycles 渲染引擎进行的 C++ 内核级添加。"
+description: "本文档介绍 Industrial CG Platform 在 Cycles C++ 内核层面为 Deep EXR、实时大气灯光雾 Atmosphere Volume、灯光运动模糊、阴影颜色与材质通道灯光 AOV 所做的扩展。"
 ---
 # Cycles 内核扩展
 
-本页记录了 Industrial CG Platform 对 Cycles 渲染引擎进行的 C++ 内核级添加。
+本文档介绍 Industrial CG Platform 在 Cycles 渲染引擎 C++ 内核层面所做的扩展。
 
 ## Deep EXR 内核扩展
-
-### 通道类型
-
-```cpp
-// intern/cycles/kernel/types.h
-PASS_DEEP_COMBINED   // Deep 结合 RGBA 通道
-PASS_DEEP_POSITION   // Deep 逐采样位置数据
-```
-
-这些通道类型在 Cycles film 中注册，并启用渲染管线中的逐采样深度数据输出。
 
 ### KernelFilm 字段
 
 ```cpp
-// intern/cycles/kernel/types.h (KernelFilm 结构体)
-int pass_deep_combined;     // Deep 结合通道的 film 偏移量
-int pass_deep_position;     // Deep 位置通道的 film 偏移量
-int deep_tile_budget;       // 逐 tile 存储 deep 采样的内存预算
+// intern/cycles/kernel/data_template.h (KernelFilm)
+int use_deep_output;
+int deep_simple_mode;
+int deep_optical_only_kernel;
+int deep_max_samples;
+int deep_width;
+int deep_height;
+uint64_t deep_samples_ptr;
+uint64_t deep_sample_counts_ptr;
 ```
 
 ### Deep 输出管线
 
-Deep 输出管线扩展了标准的 Cycles film 写入路径：
-1. 在路径追踪（Path Tracing）过程中，每个采样记录其颜色数据的同时记录其深度信息。
-2. Film 负责按 tile 累积 deep 采样数据，累积深度受 `deep_tile_budget` 参数控制。
-3. 在最终输出时，使用 OpenEXR 的 deep 图像 API 将 deep 数据写入文件。
+1. 当场景输出或合成器 `File Output` 节点目标为 `Deep EXR` 时按需启用 Deep 采集。
+2. **Simple 模式**（`deep_simple_mode = 1`，默认）在追踪期间记录深度与不透明度区间，再由未降噪 Beauty 分配色彩；**Physical 模式**（`deep_simple_mode = 0`）在各深度区间直接记录原生辐射度。
+3. 表面几何体、物体体积、原生 World Volume 与 `Atmosphere Volume` 在 **CPU** 与 **NVIDIA RTX OptiX** 上共用统一 Deep 采集路径。
+
+## 实时大气灯光雾 (Atmosphere Volume) 内核扩展
+
+### KernelAtmosphereVolume 结构体
+
+```cpp
+// intern/cycles/kernel/data_template.h
+KERNEL_STRUCT_BEGIN(KernelAtmosphereVolume, atmosphere_volume)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float4, color)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float4, attenuation_color)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float, density)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float, attenuation)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float, anisotropy)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, float, camera_visibility)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, int, enabled)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, int, samples_per_light)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, int, density_program_shader)
+KERNEL_STRUCT_MEMBER(atmosphere_volume, int, color_program_shader)
+KERNEL_STRUCT_END(KernelAtmosphereVolume)
+```
+
+### 积分器与 Film 集成
+
+- `intern/cycles/kernel/integrator/atmosphere_volume*.h` 实现面向 Point、Spot、Area 与 Sun 光源的相机射线体积散射与吸收，结合保守光源包围盒（`atmosphere_bounds_offset`）以及程序化 `Density`/`Color` 着色器求值。
+- `intern/cycles/kernel/film/atmosphere_passes.h` 将雾散射辐射度累积写入 `Combined`、`PASS_ATMOSPHERE`（`film.pass_atmosphere`），以及逐灯光组的 `Combined_<lg>`、`volume_<lg>` 与 `volume_direct_<lg>` 通道。
+- `intern/cycles/kernel/integrator/atmosphere_volume_deep.h` 将大气深度段接入 Deep EXR 缓冲（支持 Alpha-only、Simple 与 Physical）。
+
+## 灯光运动模糊内核扩展
+
+### 积分器标志与动态光源采样
+
+```cpp
+// intern/cycles/kernel/types.h
+KERNEL_INTEGRATOR_LIGHT_MOTION = (1 << 2)
+```
+
+- 解析光源（**Point**、**Spot**、**Area**、**Sun**）在 sample、intersect、eval、UV、MNEE、volume 及 Atmosphere Volume 路径中统一按当前 `ray.time` 插值世界变换、Radius/Size/Scale 以及受支持的材质输入。
+- **Light Tree**：动态光源在现有单棵 Light Tree 中发布全快门保守包围盒、光锥与峰值能量，无需额外建第二棵树或关闭 Light Tree。
+- **Constant 快门**：均匀平坦的 Constant 快门曲线跳过反 CDF 查表构建，直接进行均匀时间采样（`time = u`）。
 
 ## 阴影颜色内核扩展
 
-### KernelBackground 字段
-
 ```cpp
-// intern/cycles/kernel/types.h (KernelBackground 结构体)
-float3 shadow_color;        // 世界阴影颜色 (RGB)
+// intern/cycles/kernel/types.h
+KERNEL_INTEGRATOR_SHADOW_COLOR = (1 << 1)
+// KernelBackground & KernelLight
+float shadow_color[3];
 ```
 
-### KernelLight 字段
+阴影颜色在积分器的阴影求值路径中生效，仅对遮挡阴影区域着色，不影响非遮挡区域的正常受光。
 
-```cpp
-// intern/cycles/kernel/types.h (KernelLight 结构体)
-float3 shadow_color;        // 逐灯光阴影颜色 (RGB)
-```
-
-阴影颜色应用于积分器的阴影评估路径中，使用指定的颜色对阴影贡献进行着色。
-
-## 灯光组分量通道 (Lightgroup Lobe Passes)
+## 材质通道灯光 AOV
 
 ### 拆分分量索引系统
 
 ```cpp
-// intern/cycles/kernel/types.h
-int lightgroup_split_index[];   // 逐灯光组从拆分分量到 film 偏移量的重新映射
+// intern/cycles/kernel/data_template.h
+int lightgroup_split_index_count;
+// 在内核中通过 kernel_data_fetch(lightgroup_split_index, index) 访问
 ```
 
-灯光组拆分索引是一个数据数组（通过 `kernel_data_fetch` 访问），将每个灯光组的拆分分量通道映射到其 film 缓冲区偏移量。这取代了此前使用的原生设备指针方案。
+将每个可拆分灯光组启用的分量通道（`diffuse`、`glossy`、`transmission`、`volume` × `combined`/`direct`/`indirect`）映射至其 Cycles Film 缓冲区偏移。
 
-### Film 写入扩展
+### 环境光与有限光源修复
 
-以下 film 写入函数已扩展，以支持逐灯光组的拆分分量通道输出：
+- 世界/环境灯光组分通道采用显式贡献类型判断，避免在关闭 `Background` 与 `Emission` 通道时发生 `PASS_UNUSED` 偏移冲突（`shade_surface.h`）。
+- 有限光源直接命中（`PRIMITIVE_LAMP`）写入对应分量通道族，自发光网格保持仅合并模式（`shade_light.h`）。
 
-```cpp
-// intern/cycles/kernel/film/write.h
-film_write_lightgroup_split_pass()  // 写入特定的灯光组分量通道
-```
-
-### 环境灯光组正确性修正 (Environment Lightgroup Fix)
-
-一项关键的正确性修复确保了即使在视图层（View Layer）中禁用了 `Background pass`（背景通道）和 `Emission pass`（发射通道）时，世界/环境灯光组的分量通道也能正确写入：
-
-```cpp
-// intern/cycles/kernel/integrator/shade_surface.h
-// 使用显式贡献类别（Contribution Kind）代替通道偏移量比较，
-// 以避免在两个通道均被禁用时因 PASS_UNUSED 产生别名/混淆问题
-```
-
-### 属性灯光灯泡命中修正 (Finite Light Lamp-Hit Fix)
-
-普通灯泡命中路径（`PRIMITIVE_LAMP` 前向碰撞命中）现在可为属性灯光（区域光、点光源、聚光灯、日光）正确写入灯光组分量通道，而发射网格（Emissive Mesh）路径则保持设计上的合并输出（Combined-Only）：
-
-```cpp
-// intern/cycles/kernel/integrator/shade_light.h
-// 属性灯光前向命中发射写入现有的分量族中
-```
-
-## 实时世界灯光雾 (Atmosphere Volume - 开发中)
-
-::: warning
-实时世界灯光雾（`Atmosphere Volume`）内核扩展目前处于活跃开发阶段，尚未正式发布。此特性发布后，本节内容将会予以填充。
-:::
-
-## 源文件
+## 相关源码文件
 
 | 文件 | 用途 |
 | --- | --- |
-| `intern/cycles/kernel/types.h` | 内核数据结构、通道枚举值、film 字段定义 |
-| `intern/cycles/kernel/film/write.h` | 包含拆分灯光组通道的 film 写入函数 |
-| `intern/cycles/kernel/integrator/shade_surface.h` | 表面着色逻辑，包含环境灯光组修复 |
-| `intern/cycles/kernel/integrator/shade_light.h` | 灯光着色逻辑，包含灯泡命中分量修复 |
-| `intern/cycles/integrator/path_trace_tile.h` | 带有拆分通道标识的 tile 级通道数据回读 |
-| `intern/cycles/scene/film.cpp` | Film 设置与通道注册逻辑 |
-| `intern/cycles/scene/light.cpp` | 灯光阴影颜色同步 |
-| `intern/cycles/scene/background.cpp` | 背景世界阴影颜色同步 |
+| `intern/cycles/kernel/types.h` | Pass 枚举（`PASS_ATMOSPHERE`）、积分器标志（`KERNEL_INTEGRATOR_SHADOW_COLOR`、`KERNEL_INTEGRATOR_LIGHT_MOTION`） |
+| `intern/cycles/kernel/data_template.h` | `KernelAtmosphereVolume`、`KernelFilm` Deep 字段、`atmosphere_bounds_offset` |
+| `intern/cycles/kernel/integrator/atmosphere_volume*.h` | Atmosphere Volume 散射、光源包围盒、可见性与 Deep 集成 |
+| `intern/cycles/kernel/film/atmosphere_passes.h` | Atmosphere RGBA 通道与按灯光组写入体积通道 |
+| `intern/cycles/kernel/film/write.h` | 含灯光组拆分通道的 Film 写入函数 |
+| `intern/cycles/kernel/integrator/shade_surface.h` | 含环境光灯光组修复的表面着色 |
+| `intern/cycles/kernel/integrator/shade_light.h` | 含直接命中分量与灯光运动支持的光源着色 |
+| `intern/cycles/integrator/path_trace_tile.h` | 保持通道身份的图块级 Pass 回读 |

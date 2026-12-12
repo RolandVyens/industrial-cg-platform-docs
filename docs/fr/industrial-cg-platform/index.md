@@ -38,6 +38,18 @@ cover: /splash.webp
       <p>Sortie de compositing profond native pour Cycles — écrit des données de profondeur par échantillon pour des fusions profondes sans perte dans Nuke et d'autres outils de compositing.</p>
     </div>
   </a>
+  <a href="/fr/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
+    <div class="feature-bg-overlay">
+      <h3>Brouillard lumineux atmosphérique (Atmosphere Volume)</h3>
+      <p>Diffusion atmosphérique rapide et faisceaux volumétriques pour lumières Point, Spot, Area et Sun — avec Density/Color procéduraux, passes Volume par lightgroup et Deep EXR natif.</p>
+    </div>
+  </a>
+  <a href="/fr/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
+    <div class="feature-bg-overlay">
+      <h3>Flou de mouvement des lumières</h3>
+      <p>Échantillonnage temporel des lumières Point, Spot, Area et Sun animées durant l'obturation — compatible Light Tree et courbe d'obturateur Constant.</p>
+    </div>
+  </a>
   <a href="/fr/industrial-cg-platform/features/exr-overscan" class="feature-bg-card" style="background-image: url('/features/overscan.webp')">
     <div class="feature-bg-overlay">
       <h3>Overscan EXR</h3>
@@ -60,6 +72,12 @@ cover: /splash.webp
     <div class="feature-bg-overlay">
       <h3>Gestionnaire de ViewLayer</h3>
       <p>Outil de gestion des calques de vue basé sur Qt avec système de préréglages, regroupement de passes et opérations par lots — le tout depuis une fenêtre de gestion dédiée.</p>
+    </div>
+  </a>
+  <a href="/fr/industrial-cg-platform/features/mcp-server" class="feature-bg-card" style="background-image: url('/features/mcp-server.webp')">
+    <div class="feature-bg-overlay">
+      <h3>Serveur MCP (icp-blender-mcp)</h3>
+      <p>Serveur MCP léger dédié à Industrial CG Platform — documentation API Python ICP intégrée, diagnostics, contrôle TCP en direct et outils CLI en arrière-plan.</p>
     </div>
   </a>
 </div>

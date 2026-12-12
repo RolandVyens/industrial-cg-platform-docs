@@ -24,7 +24,7 @@ EXR Overscan（溢画幅）是 Industrial CG Platform 中的一项渲染功能�
 
 1. 将 **渲染引擎 (Render Engine)** 设置为 `Cycles`。
 2. 禁用 Format 面板下的 **Render Region**（当渲染区域处于激活状态时，溢画幅会被禁用）。
-3. 将活动的文件格式设置为 `OpenEXR`、`OpenEXR Multilayer` 或 `Deep OpenEXR`。
+3. 将活动的文件格式设置为 `OpenEXR`、`OpenEXR Multilayer` 或 `Deep EXR`。
 4. 在 **Overscan** 面板中配置您的溢画幅边缘大小。
 
 <figure class="doc-screenshot doc-screenshot--wide">
@@ -43,7 +43,7 @@ EXR Overscan（溢画幅）是 Industrial CG Platform 中的一项渲染功能�
 | 参数 | 尺寸模式 | 默认值 | 描述 |
 | --- | --- | --- | --- |
 | **Mode** | 枚举 | `PERCENTAGE` | 尺寸计算方式：`PERCENTAGE`（百分比）或 `PIXELS`（像素）。 |
-| **Amount / Size** | 百分比 | `0.0` | 溢画幅扩展百分比（例如输入 `10.0` 代表四周各扩展 10%）。 |
+| **Amount** | 百分比 | `0.0` | 四周统一的溢画幅扩展百分比，按画幅长边 `max(width, height)` 计算（RNA 属性：`overscan_size`）。 |
 | **Left / Right / Bottom / Top** | 像素 | `0` | 四个边缘各自的具体扩展像素（仅在 `PIXELS` 模式下可用）。 |
 
 ## EXR 窗口语义
@@ -51,7 +51,7 @@ EXR Overscan（溢画幅）是 Industrial CG Platform 中的一项渲染功能�
 为了确保下游合成软件（如 Foundry Nuke 或 Blackmagic Fusion）正确解析带有溢画幅的 EXR 文件，Industrial CG Platform 遵循官方 OpenEXR 窗口标准：
 
 - **显示窗口 (`displayWindow`)**：定义交付的图像格式大小（例如 `1920x1080`，原点为 `(0, 0)`）。这决定了合成工具中项目的分辨率。
-- **数据窗口 (`dataWindow`)**：定义文件实际存储像素的包围盒。对于 `1920x1080` 画幅四周增加 10% 的溢画幅，数据窗口会扩展为 `2304x1464`，其偏移原点为 `(-192, -192)`。
+- **数据窗口 (`dataWindow`)**：定义文件实际存储像素的包围盒。由于 Percentage 模式按画幅长边统一计算四周扩展（`ceil(percentage / 100 × max(width, height))`），因此 `1920x1080` 画幅设置 10% 会在四边各增加 `192 px`，数据窗口扩展为 `2304x1464`，偏移原点为 `(-192, -192)`。
 
 ```
                     数据窗口 (溢画幅实际存储边界: 2304 x 1464)

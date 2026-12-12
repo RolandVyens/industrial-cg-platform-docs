@@ -56,6 +56,7 @@ Start with subtle, desaturated shadow colors. A little tint goes a long way. The
 
 - Shadow color affects the shadow contribution of the specific light only. It does not alter the shadow behavior of other lights in the scene.
 - The effect is purely additive color in the shadow region — it does not simulate colored translucent shadow casters.
+- Area lights with **Portal** enabled do not cast shadows and disable **Shadow Color**; World **Shadow Color** requires **Cast Shadow** to be enabled under **World Properties > Settings > Surface**.
 
 ## See Also
 

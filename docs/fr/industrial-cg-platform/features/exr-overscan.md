@@ -24,7 +24,7 @@ Les paramètres d'overscan sont situés dans l'onglet **Propriétés de sortie (
 
 1. Définissez le moteur de rendu (**Render Engine**) sur `Cycles`.
 2. Désactivez l'option **Render Region** dans le panneau Format (l'overscan est désactivé lorsque la région de rendu est active).
-3. Définissez le format de fichier sur `OpenEXR`, `OpenEXR Multilayer`, ou `Deep OpenEXR`.
+3. Définissez le format de fichier sur `OpenEXR`, `OpenEXR Multilayer`, ou `Deep EXR`.
 4. Configurez vos marges d'overscan dans le panneau **Overscan**.
 
 <figure class="doc-screenshot doc-screenshot--wide">
@@ -43,7 +43,7 @@ Le panneau Overscan est grisé si :
 | Paramètre | Mode de dimensionnement | Par défaut | Description |
 | --- | --- | --- | --- |
 | **Mode** | Enum | `PERCENTAGE` | Méthode de calcul des marges : `PERCENTAGE` ou `PIXELS`. |
-| **Amount / Size** | Pourcentage | `0.0` | Pourcentage de marge (ex. `10.0` pour 10% sur tous les côtés). |
+| **Amount** | Pourcentage | `0.0` | Pourcentage de marge uniforme sur les quatre côtés, calculé à partir du plus grand côté `max(width, height)` (RNA : `overscan_size`). |
 | **Left / Right / Bottom / Top** | Pixels | `0` | Marges individuelles en pixels (disponibles uniquement en mode `PIXELS`). |
 
 ## Sémantique des fenêtres EXR
@@ -51,7 +51,7 @@ Le panneau Overscan est grisé si :
 Pour que les logiciels de compositing en aval (tels que Foundry Nuke ou Blackmagic Fusion) lisent correctement les fichiers d'overscan, Industrial CG Platform respecte la norme OpenEXR concernant les attributs de fenêtre :
 
 - **Fenêtre d'affichage (`displayWindow`)** : Définit la résolution de livraison standard (ex. `1920x1080` avec l'origine à `(0, 0)`). Cela détermine la résolution du projet dans le logiciel de compositing.
-- **Fenêtre de données (`dataWindow`)** : Définit la boîte englobante réelle des pixels stockés dans le fichier. Pour un overscan de 10% sur une image de `1920x1080`, la fenêtre de données s'étend à `2304x1464` avec une origine décalée à `(-192, -192)`.
+- **Fenêtre de données (`dataWindow`)** : Définit la boîte englobante réelle des pixels stockés dans le fichier. Le mode Percentage calculant une marge uniforme sur le bord le plus long (`ceil(percentage / 100 × max(width, height))`), un overscan de 10 % sur `1920x1080` ajoute `192 px` sur les quatre côtés, étendant la fenêtre de données à `2304x1464` avec une origine à `(-192, -192)`.
 
 ```
                     dataWindow (Limites réelles stockées : 2304 x 1464)

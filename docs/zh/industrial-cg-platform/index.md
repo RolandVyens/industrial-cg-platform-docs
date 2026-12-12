@@ -37,6 +37,18 @@ cover: /splash.webp
       <p>Cycles 原生深度合成输出 — 写入逐采样三维深度数据，支持在 Nuke 等合成工具中进行无损深度合并。</p>
     </div>
   </a>
+  <a href="/zh/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
+    <div class="feature-bg-overlay">
+      <h3>实时大气灯光雾 (Atmosphere Volume)</h3>
+      <p>支持 Point、Spot、Area 与 Sun 光源的快速大气散射与体积光束，原生支持程序化 Density/Color、灯光组体积通道与 Deep EXR 输出。</p>
+    </div>
+  </a>
+  <a href="/zh/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
+    <div class="feature-bg-overlay">
+      <h3>灯光运动模糊</h3>
+      <p>在快门时间内对动态 Point、Spot、Area 与 Sun 光源进行运动采样，消除载具与相机随动灯光拖影，支持 Light Tree 与 Constant 快门。</p>
+    </div>
+  </a>
   <a href="/zh/industrial-cg-platform/features/exr-overscan" class="feature-bg-card" style="background-image: url('/features/overscan.webp')">
     <div class="feature-bg-overlay">
       <h3>EXR Overscan</h3>
@@ -59,6 +71,12 @@ cover: /splash.webp
     <div class="feature-bg-overlay">
       <h3>ViewLayer 管理器</h3>
       <p>独立的多 ViewLayer 批量管理窗口，集中管理渲染通道、Shader AOV、灯光组与批量预设。</p>
+    </div>
+  </a>
+  <a href="/zh/industrial-cg-platform/features/mcp-server" class="feature-bg-card" style="background-image: url('/features/mcp-server.webp')">
+    <div class="feature-bg-overlay">
+      <h3>专属 MCP 服务 (icp-blender-mcp)</h3>
+      <p>面向 Industrial CG Platform 定制的轻量级 MCP 服务端，内置 ICP 全套 Python API 文档、环境诊断、实时 TCP 交互与后台 CLI 工具。</p>
     </div>
   </a>
 </div>

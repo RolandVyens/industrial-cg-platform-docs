@@ -37,6 +37,18 @@ cover: /splash.webp
       <p>Native deep compositing output for Cycles — write per-sample depth data for lossless deep merges in Nuke and other compositing tools.</p>
     </div>
   </a>
+  <a href="/en/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
+    <div class="feature-bg-overlay">
+      <h3>Real-Time Atmosphere Light Fog (Atmosphere Volume)</h3>
+      <p>Fast atmospheric scattering and volumetric light beams for Point, Spot, Area, and Sun lights — with procedural Density/Color, lightgroup Volume passes, and native Deep EXR output.</p>
+    </div>
+  </a>
+  <a href="/en/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
+    <div class="feature-bg-overlay">
+      <h3>Light Motion Blur</h3>
+      <p>Shutter-time sampling for animated Point, Spot, Area, and Sun lights — accurate moving-light trails and vehicle/camera rig reflections with Light Tree and Constant shutter support.</p>
+    </div>
+  </a>
   <a href="/en/industrial-cg-platform/features/exr-overscan" class="feature-bg-card" style="background-image: url('/features/overscan.webp')">
     <div class="feature-bg-overlay">
       <h3>EXR Overscan</h3>
@@ -59,6 +71,12 @@ cover: /splash.webp
     <div class="feature-bg-overlay">
       <h3>ViewLayer Manager</h3>
       <p>Qt-based ViewLayer management tool with preset system, pass grouping, and batch ViewLayer operations — all from a dedicated manager window.</p>
+    </div>
+  </a>
+  <a href="/en/industrial-cg-platform/features/mcp-server" class="feature-bg-card" style="background-image: url('/features/mcp-server.webp')">
+    <div class="feature-bg-overlay">
+      <h3>MCP Server (icp-blender-mcp)</h3>
+      <p>Lightweight MCP server dedicated to Industrial CG Platform — bundled ICP Python API docs, capability diagnostics, live TCP control, and background CLI tools.</p>
     </div>
   </a>
 </div>

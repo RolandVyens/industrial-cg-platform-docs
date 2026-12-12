@@ -12,11 +12,11 @@ API 参考涵盖五个领域的扩展：
 
 | 领域 | 描述 | 页面 |
 | --- | --- | --- |
-| **Cycles 内核** | 新的内核胶片字段、通道类型、积分器扩展 | [Cycles 内核扩展](/zh/industrial-cg-platform/api/cycles-kernel) |
-| **RNA 属性** | 暴露给 UI 和 Python 的新 ViewLayer、Light 和 World 属性 | [RNA 属性](/zh/industrial-cg-platform/api/rna-properties) |
-| **Python 操作器** | 新的 Blender 操作器和共享的 Qt 运行时 API | [Python 操作器](/zh/industrial-cg-platform/api/python-operators) |
+| **Cycles 内核** | KernelFilm Deep 字段、`KernelAtmosphereVolume`、`KERNEL_INTEGRATOR_LIGHT_MOTION`、Shadow Color 与拆分灯光组扩展 | [Cycles 内核扩展](/zh/industrial-cg-platform/api/cycles-kernel) |
+| **RNA 属性** | `ShaderNodeAtmosphereVolume`、灯光运动模糊、Deep EXR、Overscan、阴影颜色、`use_pass_atmosphere` 与 Light Pass AOV | [RNA 属性](/zh/industrial-cg-platform/api/rna-properties) |
+| **Python 操作器** | 平台自定义 Blender 操作器和共享 Qt 运行时 API（`blender_vfx_qt`） | [Python 操作器](/zh/industrial-cg-platform/api/python-operators) |
 | **bQt 集成** | 底层集成架构、系统扩展打包规范与高级 Qt-Blender 设计模式 | [bQt 使用指南](/zh/industrial-cg-platform/api/bqt-usage) |
-| **Pass 与 AOV 系统** | 新通道类型注册、命名约定和回读架构 | [Pass 与 AOV 系统](/zh/industrial-cg-platform/api/pass-system) |
+| **Pass 与 AOV 系统** | `PASS_ATMOSPHERE`、小写灯光组分通道注册、身份保持回读与 Deep EXR 输出管线 | [Pass 与 AOV 系统](/zh/industrial-cg-platform/api/pass-system) |
 
 ## 约定
 

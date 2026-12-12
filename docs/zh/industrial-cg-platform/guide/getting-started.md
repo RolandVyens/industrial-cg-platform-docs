@@ -30,10 +30,13 @@ Industrial CG Platform 专为以下人群设计：
 | 功能 | 说明 |
 | --- | --- |
 | [Deep EXR](/zh/industrial-cg-platform/features/deep-exr) | Cycles 原生深度合成输出 |
+| [实时大气灯光雾 (Atmosphere Volume)](/zh/industrial-cg-platform/features/atmosphere-volume) | 快速体积光束与大气散射，原生支持 Deep EXR 与灯光组体积通道 |
+| [灯光运动模糊](/zh/industrial-cg-platform/features/light-motion-blur) | 动态 Point / Spot / Area / Sun 光源快门运动采样，支持 Light Tree 与 Constant 快门 |
 | [EXR Overscan](/zh/industrial-cg-platform/features/exr-overscan) | 在保持成片裁切框不变的前提下向外多渲染边缘画面，适配 Nuke 镜头畸变与稳像 |
 | [材质通道灯光 AOV](/zh/industrial-cg-platform/features/lightgroup-lobe-passes) | 按灯光组拆分 Direct/Indirect 漫反射、高光、透射与体积 AOV |
 | [Shadow Color](/zh/industrial-cg-platform/features/shadow-color) | 单灯与世界环境的艺术阴影染色 |
 | [ViewLayer 管理器](/zh/industrial-cg-platform/features/viewlayer-manager) | 独立多 ViewLayer 批量管理工具，支持预设系统 |
+| [专属 MCP 服务 (`icp-blender-mcp`)](/zh/industrial-cg-platform/features/mcp-server) | 分支专属 MCP 服务端，内置 ICP Python API 文档、能力诊断与实时/CLI 控制 |
 
 ## 与原版 Blender 的区别
 

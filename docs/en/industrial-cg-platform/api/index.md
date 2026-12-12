@@ -12,11 +12,11 @@ The API reference covers extensions in five areas:
 
 | Area | Description | Page |
 | --- | --- | --- |
-| **Cycles Kernel** | New kernel film fields, pass types, integrator extensions | [Cycles Kernel Extensions](/en/industrial-cg-platform/api/cycles-kernel) |
-| **RNA Properties** | New ViewLayer, Light, and World properties exposed to the UI and Python | [RNA Properties](/en/industrial-cg-platform/api/rna-properties) |
-| **Python Operators** | New Blender operators and the shared Qt runtime API | [Python Operators](/en/industrial-cg-platform/api/python-operators) |
+| **Cycles Kernel** | Kernel film/Deep fields, `KernelAtmosphereVolume`, `KERNEL_INTEGRATOR_LIGHT_MOTION`, Shadow Color, and split lightgroup extensions | [Cycles Kernel Extensions](/en/industrial-cg-platform/api/cycles-kernel) |
+| **RNA Properties** | `ShaderNodeAtmosphereVolume`, Light Motion Blur, Deep EXR, Overscan, Shadow Color, `use_pass_atmosphere`, and Light Pass AOVs | [RNA Properties](/en/industrial-cg-platform/api/rna-properties) |
+| **Python Operators** | Blender operators and the shared Qt runtime API (`blender_vfx_qt`) | [Python Operators](/en/industrial-cg-platform/api/python-operators) |
 | **bQt Integration** | Integration architecture, packaging layout rules, and advanced Qt-Blender design patterns | [bQt Usage Guide](/en/industrial-cg-platform/api/bqt-usage) |
-| **Pass & AOV System** | New pass type registration, naming conventions, and readback architecture | [Pass & AOV System](/en/industrial-cg-platform/api/pass-system) |
+| **Pass & AOV System** | `PASS_ATMOSPHERE`, lowercase Lightgroup Lobe Pass registration, readback identity, and Deep EXR output pipeline | [Pass & AOV System](/en/industrial-cg-platform/api/pass-system) |
 
 ## Conventions
 
