@@ -41,3 +41,8 @@ H. SEO, AI Discovery & Root Routing (`docs/index.md`, `docs/public/`, `docs/.vit
 I. `docs/[en|zh|fr]/[blender-to-nuke-workflow|blender-vfx-pipeline|vs-stock-blender]/` (Top-Level Pipeline Cases / Pillar Pages)
 - ALLOWED: Top-level directory per pillar/comparison page with a single `index.md` (mirroring `auto-light-shuffle/`), `faq: true` frontmatter for `FAQPage` JSON-LD, dedicated path-prefix sidebar in `docs/.vitepress/config.mts`, and entry under the `Pipeline Cases` (`流程案例` / `Cas de Pipeline`) top nav dropdown.
 - FORBIDDEN: Nesting new pillar/workflow case pages under `industrial-cg-platform/guide/`, adding pillar entry buttons to `industrial-cg-platform/index.md` hero actions (keep them in the top navbar and in-page cross-links only), or omitting `zh`/`fr` mirrors and `llms.txt` / `llms-full.txt` updates.
+
+J. `docs/[en|zh|fr]/tutorials/index.md` (Unified Tutorials Hub)
+- DATA SOURCE: Single source of truth lives in `docs/tutorials.data.json`, loaded by `docs/tutorials.data.js` and rendered by `docs/.vitepress/theme/components/TutorialsHub.vue` (`<TutorialsHub locale="..." />`).
+- ALLOWED: Top-level navbar direct link (`Tutorials` / `教程` / `Tutoriels`) opening a single unified page with **Video Tutorials** (YouTube `@CGWeave` video & playlist cards) on top and **Written Tutorials** (in-site guide cards) below, using borderless dark cards matching `04-ui-styling.md`. Keep `en`, `zh`, and `fr` `.md` wrappers strictly symmetrical.
+- FORBIDDEN: Splitting Video Tutorials and Written Tutorials into separate sub-routes without explicit user approval, or duplicating raw card HTML across `en`/`zh`/`fr` `.md` files.

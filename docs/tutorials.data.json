@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "channel": {
+    "handle": "@CGWeave",
+    "channelId": "UC4MmNJU0wA4mtlSRu6C_7PQ",
+    "url": "https://www.youtube.com/@CGWeave",
+    "videosUrl": "https://www.youtube.com/@CGWeave/videos",
+    "playlistsUrl": "https://www.youtube.com/@CGWeave/playlists"
+  },
+  "bilibili": {
+    "uid": "188888992",
+    "url": "https://space.bilibili.com/188888992"
+  },
+  "excludeYoutubeIds": [
+    "yLMve1AEN4c",
+    "s73ScGZlC3k"
+  ],
+  "videos": [
+    {
+      "id": "vfx-blender-branch",
+      "youtubeId": "htgza99rBiU",
+      "bilibiliId": null,
+      "publishedAt": "2026-06-03",
+      "i18n": {
+        "en": {
+          "badge": "Platform Overview",
+          "title": "I Built a Blender Branch for VFX: Deep EXR, Light AOVs & Pipeline Tools",
+          "desc": "Full introduction to Industrial CG Platform—covering native Cycles Deep EXR output, Lightgroup Lobe Passes, EXR Overscan, and Nuke integration."
+        },
+        "zh": {
+          "badge": "平台总览",
+          "title": "我为影视特效打造了一个 Blender 分支：Deep EXR、灯光 AOV 与管线工具",
+          "desc": "完整介绍 Industrial CG Platform——演示原生 Cycles Deep EXR 输出、材质通道灯光 AOV、EXR Overscan 与 Nuke 协同。"
+        },
+        "fr": {
+          "badge": "Aperçu Plateforme",
+          "title": "J'ai créé une branche Blender pour les VFX : Deep EXR, Light AOVs et outils de pipeline",
+          "desc": "Présentation complète d'Industrial CG Platform : Deep EXR natif dans Cycles, passes de lobe par Lightgroup, Overscan EXR et Nuke."
+        }
+      }
+    },
+    {
+      "id": "ultimate-light-group-nuke",
+      "youtubeId": "_Efmbz3vcRg",
+      "bilibiliId": null,
+      "publishedAt": "2025-02-06",
+      "i18n": {
+        "en": {
+          "badge": "Lighting & Nuke",
+          "title": "Ultimate Light Group Solution in Blender with Nuke Auto-Shuffle",
+          "desc": "End-to-end Blender Lightgroup workflow paired with Nuke Auto Light Shuffle for fast, non-destructive relighting."
+        },
+        "zh": {
+          "badge": "灯光与 Nuke",
+          "title": "Blender 终极灯光组方案与 Nuke 自动拆层（Auto-Shuffle）",
+          "desc": "演示 Blender 灯光组拆层与 Nuke Auto Light Shuffle 一键重构重打光节点图的完整工作流。"
+        },
+        "fr": {
+          "badge": "Éclairage & Nuke",
+          "title": "Solution complète de Light Groups dans Blender avec Auto-Shuffle Nuke",
+          "desc": "Workflow complet de Lightgroups Blender associé à Nuke Auto Light Shuffle pour un ré-éclairage rapide et non destructif."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep01",
+      "youtubeId": "HuyOjY5of7Q",
+      "bilibiliId": "BV1MdDuBeE7R",
+      "publishedAt": "2026-04-18",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP1",
+          "title": "Blender Production Pipeline MasterClass EP1",
+          "desc": "Series kickoff introducing how to structure a scalable, studio-grade VFX production pipeline around Blender."
+        },
+        "zh": {
+          "badge": "系列课 · EP1",
+          "title": "Blender 流程实操指南 — 概览（EP1）",
+          "desc": "系列开篇：介绍如何围绕 Blender 搭建可扩展的工作室级团队协作与影视生产管线。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP1",
+          "title": "Blender Production Pipeline MasterClass EP1",
+          "desc": "Introduction de la série : structurer un pipeline de production VFX de niveau studio autour de Blender."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep02",
+      "youtubeId": "Y6vd4Pk94tk",
+      "bilibiliId": "BV1KfDuBaEaY",
+      "publishedAt": "2026-04-18",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP2",
+          "title": "Blender Production Pipeline MasterClass EP2 — Technique Basics",
+          "desc": "Core technical foundations, data organization, and naming conventions required before scaling to multi-shot work."
+        },
+        "zh": {
+          "badge": "系列课 · EP2",
+          "title": "Blender 流程实操指南 — 技术基础（EP2）",
+          "desc": "讲解多镜头协作前的核心技术基础、数据组织方式与命名规范。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP2",
+          "title": "Blender Production Pipeline MasterClass EP2 — Bases techniques",
+          "desc": "Fondations techniques, organisation des données et conventions de nommage avant de passer en multi-plans."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep03",
+      "youtubeId": "c7zpYHzaTJY",
+      "bilibiliId": "BV1k8DpBZEN2",
+      "publishedAt": "2026-04-21",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP3",
+          "title": "Blender Production Pipeline MasterClass EP3 — Pipeline Overview",
+          "desc": "Full map of asset-to-shot handoffs across departments, linking, overrides, and version management."
+        },
+        "zh": {
+          "badge": "系列课 · EP3",
+          "title": "Blender 流程实操指南 — HADY 项目全览（EP3）",
+          "desc": "梳理从资产到镜头的跨部门交接全景，涵盖关联引用、覆盖机制与版本管理。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP3",
+          "title": "Blender Production Pipeline MasterClass EP3 — Vue d'ensemble du pipeline",
+          "desc": "Cartographie complète des échanges assets-plans entre départements, liens, surcharges et gestion des versions."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep04",
+      "youtubeId": "_UH9kRQV5Bo",
+      "bilibiliId": "BV1tfDCB8EAm",
+      "publishedAt": "2026-04-25",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP4",
+          "title": "Blender Production Pipeline MasterClass EP4 — Create Hero Asset",
+          "desc": "Building, lookdeving, and publishing a production-ready hero asset cleanly for downstream departments."
+        },
+        "zh": {
+          "badge": "系列课 · EP4",
+          "title": "Blender 流程实操指南 — 制作核心资产（EP4）",
+          "desc": "演示核心角色资产的制作、材质 LookDev 与规范化发布流程。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP4",
+          "title": "Blender Production Pipeline MasterClass EP4 — Créer un Hero Asset",
+          "desc": "Création, lookdev et publication propre d'un asset principal prêt pour les départements en aval."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep05",
+      "youtubeId": "B6WBr81b2zE",
+      "bilibiliId": "BV1UwQnBAEYh",
+      "publishedAt": "2026-05-10",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP5",
+          "title": "Blender Production Pipeline MasterClass EP5 — Create Other Assets",
+          "desc": "Scaling the same asset-publishing standards across supporting props and environment elements."
+        },
+        "zh": {
+          "badge": "系列课 · EP5",
+          "title": "Blender 流程实操指南 — 制作场景与配套资产（EP5）",
+          "desc": "将统一的资产发布标准扩展到场景与配套道具元素。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP5",
+          "title": "Blender Production Pipeline MasterClass EP5 — Créer les autres assets",
+          "desc": "Application des mêmes standards de publication aux accessoires et éléments d'environnement."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep06",
+      "youtubeId": "Yg2bSunKadM",
+      "bilibiliId": "BV1i2dWBeEns",
+      "publishedAt": "2026-06-05",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP6",
+          "title": "Blender Production Pipeline MasterClass EP6 — Shot Pipeline",
+          "desc": "Setting up shot directories, camera linking, and department handoffs for multi-shot assembly."
+        },
+        "zh": {
+          "badge": "系列课 · EP6",
+          "title": "Blender 流程实操指南 — 镜头制作总览（EP6）",
+          "desc": "搭建镜头目录结构、相机引用与多镜头装配交接流程。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP6",
+          "title": "Blender Production Pipeline MasterClass EP6 — Pipeline de plan",
+          "desc": "Mise en place de l'arborescence de plans, des liens caméra et des passages entre départements."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep07",
+      "youtubeId": "QC-SGQshdK4",
+      "bilibiliId": "BV1MtoeBHEmh",
+      "publishedAt": "2026-07-05",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP7",
+          "title": "Blender Production Pipeline MasterClass EP7 — Layout Make",
+          "desc": "Assembling sets, blocking camera staging, and publishing layout scenes for animation."
+        },
+        "zh": {
+          "badge": "系列课 · EP7",
+          "title": "Blender 流程实操指南 — 镜头制作 Layout（EP7）",
+          "desc": "完成场景装配、镜头调度预演，并向下游动画环节发布 Layout 文件。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP7",
+          "title": "Blender Production Pipeline MasterClass EP7 — Création du Layout",
+          "desc": "Assemblage des décors, mise en scène caméra et publication du layout pour l'animation."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep08",
+      "youtubeId": "WtL4lOJU4q0",
+      "bilibiliId": "BV1jrZFBBEnD",
+      "publishedAt": "2026-08-30",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP8",
+          "title": "Blender Production Pipeline MasterClass EP8 — Animation",
+          "desc": "Working cleanly on linked rigs and publishing animation caches downstream without breaking shot files."
+        },
+        "zh": {
+          "badge": "系列课 · EP8",
+          "title": "Blender 流程实操指南 — 动画制作（EP8）",
+          "desc": "在引用绑定上规范制作动画，并向下游安全发布动画缓存。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP8",
+          "title": "Blender Production Pipeline MasterClass EP8 — Animation",
+          "desc": "Travailler proprement sur des rigs liés et publier les caches d'animation sans casser la scène."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep09",
+      "youtubeId": "i11IZAVxBe8",
+      "bilibiliId": "BV1fgRdBsEuz",
+      "publishedAt": "2026-09-06",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP9",
+          "title": "Blender Production Pipeline MasterClass EP9 — CFX Sim",
+          "desc": "Running character FX / cloth / simulation passes cleanly on top of published animation caches."
+        },
+        "zh": {
+          "badge": "系列课 · EP9",
+          "title": "Blender 流程实操指南 — 角色特效制作（EP9）",
+          "desc": "基于已发布的动画缓存进行角色特效、布料与物理模拟解算。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP9",
+          "title": "Blender Production Pipeline MasterClass EP9 — Simulation CFX",
+          "desc": "Exécution des simulations CFX / tissus au-dessus des caches d'animation publiés."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep10",
+      "youtubeId": "IEYqf1RMk0U",
+      "bilibiliId": "BV172726uELD",
+      "publishedAt": "2026-09-13",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP10",
+          "title": "Blender Production Pipeline MasterClass EP10 — Lighting",
+          "desc": "Production shot lighting, ViewLayer organization, AOV passes, and render output setup for compositing."
+        },
+        "zh": {
+          "badge": "系列课 · EP10",
+          "title": "Blender 流程实操指南 — 灯光渲染（EP10）",
+          "desc": "镜头级打光、ViewLayer 组织、多通道 AOV 配置与合成输出准备。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP10",
+          "title": "Blender Production Pipeline MasterClass EP10 — Éclairage",
+          "desc": "Éclairage de plan, organisation des ViewLayers, passes AOV et préparation du rendu pour le compositing."
+        }
+      }
+    },
+    {
+      "id": "masterclass-ep11",
+      "youtubeId": "UDq7gXyNrP8",
+      "bilibiliId": "BV1pbKK6uEEM",
+      "publishedAt": "2026-09-20",
+      "i18n": {
+        "en": {
+          "badge": "MasterClass · EP11",
+          "title": "Blender Production Pipeline MasterClass EP11 — Composite in Nuke",
+          "desc": "Bringing rendered Blender passes into Nuke for final multi-channel lookfinishing and compositing."
+        },
+        "zh": {
+          "badge": "系列课 · EP11",
+          "title": "Blender 流程实操指南 — Nuke 中合成（EP11）",
+          "desc": "将 Blender 渲染输出的多通道素材导入 Nuke，完成最终镜头合成与调色。"
+        },
+        "fr": {
+          "badge": "MasterClass · EP11",
+          "title": "Blender Production Pipeline MasterClass EP11 — Compositing dans Nuke",
+          "desc": "Import des passes rendues depuis Blender dans Nuke pour le compositing final."
+        }
+      }
+    }
+  ],
+  "guides": []
+}

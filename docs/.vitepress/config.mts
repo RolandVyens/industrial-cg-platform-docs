@@ -179,6 +179,7 @@ export default defineConfig({
               { text: 'vs Stock Blender', link: '/en/vs-stock-blender/' }
             ]
           },
+          { text: 'Tutorials', link: '/en/tutorials/', activeMatch: '/en/tutorials/' },
           { text: 'Blog', link: '/blog/' },
           { text: 'Donate', link: '/en/donate' },
           { text: 'About', link: '/en/industrial-cg-platform/about/' }
@@ -408,6 +409,7 @@ export default defineConfig({
               { text: '对比原版 Blender', link: '/zh/vs-stock-blender/' }
             ]
           },
+          { text: '教程', link: '/zh/tutorials/', activeMatch: '/zh/tutorials/' },
           { text: '博客', link: '/blog/' },
           { text: '赞助', link: '/zh/donate' },
           { text: '关于', link: '/zh/industrial-cg-platform/about/' }
@@ -643,6 +645,7 @@ export default defineConfig({
               { text: 'vs Blender officiel', link: '/fr/vs-stock-blender/' }
             ]
           },
+          { text: 'Tutoriels', link: '/fr/tutorials/', activeMatch: '/fr/tutorials/' },
           { text: 'Blog', link: '/blog/' },
           { text: 'Faire un don', link: '/fr/donate' },
           { text: 'À Propos', link: '/fr/industrial-cg-platform/about/' }
@@ -891,6 +894,7 @@ export default defineConfig({
           { text: 'vs Stock Blender', link: '/en/vs-stock-blender/' }
         ]
       },
+      { text: 'Tutorials', link: '/en/tutorials/', activeMatch: '/en/tutorials/' },
       { text: 'Blog', link: '/blog/' },
       { text: 'Donate', link: '/en/donate' },
     ],
