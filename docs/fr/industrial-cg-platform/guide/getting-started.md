@@ -30,8 +30,8 @@ Industrial CG Platform est destiné aux :
 | Fonctionnalité | Description |
 | --- | --- |
 | [Sortie Deep EXR](/fr/industrial-cg-platform/features/deep-exr) | Sortie de compositing profond native pour Cycles |
-| [Brouillard lumineux atmosphérique (Atmosphere Volume)](/fr/industrial-cg-platform/features/atmosphere-volume) | Diffusion atmosphérique rapide et faisceaux volumétriques avec Deep EXR et passes Volume par lightgroup |
-| [Flou de mouvement des lumières](/fr/industrial-cg-platform/features/light-motion-blur) | Échantillonnage temporel des lumières Point, Spot, Area et Sun animées avec support Light Tree |
+| [Brouillard lumineux atmosphérique](/fr/industrial-cg-platform/features/atmosphere-volume) | Diffusion atmosphérique rapide et faisceaux volumétriques avec Deep EXR et passes Volume par lightgroup |
+| [Correctif Light Motion Blur](/fr/industrial-cg-platform/features/light-motion-blur) | Corrige l'absence de flou de mouvement des lumières dans Blender officiel (Point, Spot, Area, Sun) |
 | [EXR Overscan](/fr/industrial-cg-platform/features/exr-overscan) | Préserve la displayWindow et étend la dataWindow pour le padding VFX en aval |
 | [Passes par lobe de lightgroup](/fr/industrial-cg-platform/features/lightgroup-lobe-passes) | Passes divisées par lightgroup (diffus/glossy/transmission/volume) |
 | [Couleur d'ombre](/fr/industrial-cg-platform/features/shadow-color) | Teinture artistique des ombres par lumière et par monde |

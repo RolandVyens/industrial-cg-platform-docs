@@ -1,9 +1,9 @@
 ---
-title: Flou de mouvement des lumières (Light Motion Blur) dans Blender Cycles
-description: "Découvrez comment activer le flou de mouvement des lumières dans Blender Cycles pour les lumières Point, Spot, Area et Sun animées, avec prise en charge Light Tree et obturateur Constant."
+title: Correctif Light Motion Blur dans Blender Cycles
+description: "Corrige l'absence de flou de mouvement des lumières dans Blender officiel en activant l'échantillonnage temporel pour les lumières Point, Spot, Area et Sun, avec Light Tree et obturateur Constant."
 cover: "/features/light-motion-blur.webp"
 ---
-# Flou de mouvement des lumières (Light Motion Blur)
+# Correctif Light Motion Blur
 
 <Badge type="tip" text="Publié" />
 

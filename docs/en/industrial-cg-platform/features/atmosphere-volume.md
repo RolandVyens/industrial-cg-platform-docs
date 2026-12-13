@@ -1,9 +1,9 @@
 ---
-title: Real-Time Atmosphere Light Fog (Atmosphere Volume) in Blender Cycles
+title: Real-Time Atmosphere Light Fog in Blender Cycles
 description: "Learn how to create fast volumetric light beams and atmospheric scattering in Blender Cycles using the Atmosphere Volume World node with native Deep EXR and Lightgroup Volume pass output."
 cover: "/features/atmosphere-volume.webp"
 ---
-# Real-Time Atmosphere Light Fog (Atmosphere Volume)
+# Real-Time Atmosphere Light Fog
 
 <Badge type="tip" text="Shipped" />
 

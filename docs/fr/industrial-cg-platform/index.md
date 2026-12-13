@@ -40,14 +40,8 @@ cover: /splash.webp
   </a>
   <a href="/fr/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
     <div class="feature-bg-overlay">
-      <h3>Brouillard lumineux atmosphérique (Atmosphere Volume)</h3>
+      <h3>Brouillard lumineux atmosphérique</h3>
       <p>Diffusion atmosphérique rapide et faisceaux volumétriques pour lumières Point, Spot, Area et Sun — avec Density/Color procéduraux, passes Volume par lightgroup et Deep EXR natif.</p>
-    </div>
-  </a>
-  <a href="/fr/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
-    <div class="feature-bg-overlay">
-      <h3>Flou de mouvement des lumières</h3>
-      <p>Échantillonnage temporel des lumières Point, Spot, Area et Sun animées durant l'obturation — compatible Light Tree et courbe d'obturateur Constant.</p>
     </div>
   </a>
   <a href="/fr/industrial-cg-platform/features/exr-overscan" class="feature-bg-card" style="background-image: url('/features/overscan.webp')">
@@ -56,16 +50,22 @@ cover: /splash.webp
       <p>Support natif de l'overscan EXR dans Cycles — rend des pixels supplémentaires en dehors du cadre de la caméra pour ajuster la distorsion de l'objectif, le tremblement de la caméra et les transformations.</p>
     </div>
   </a>
-  <a href="/fr/industrial-cg-platform/features/lightgroup-lobe-passes" class="feature-bg-card" style="background-image: url('/features/lightgroups.webp')">
+  <a href="/fr/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
     <div class="feature-bg-overlay">
-      <h3>Passes de Lobe de Lightgroup</h3>
-      <p>Passes séparées par groupe de lumières (diffus/brillant/transmission/volume) avec séparation directe et indirecte pour un contrôle fin du rééclairage.</p>
+      <h3>Correctif Light Motion Blur</h3>
+      <p>Corrige l'absence de flou de mouvement des lumières dans Blender officiel — échantillonnage temporel des lumières Point, Spot, Area et Sun avec Light Tree et obturateur Constant.</p>
     </div>
   </a>
   <a href="/fr/industrial-cg-platform/features/shadow-color" class="feature-bg-card" style="background-image: url('/features/shadow-color.webp'); background-position: 15% center;">
     <div class="feature-bg-overlay">
       <h3>Couleur d'Ombre</h3>
       <p>Contrôle artistique de la couleur d'ombre par lumière et par environnement — teintez les ombres sans affecter le reste de l'éclairage.</p>
+    </div>
+  </a>
+  <a href="/fr/industrial-cg-platform/features/lightgroup-lobe-passes" class="feature-bg-card" style="background-image: url('/features/lightgroups.webp')">
+    <div class="feature-bg-overlay">
+      <h3>Passes de Lobe de Lightgroup</h3>
+      <p>Passes séparées par groupe de lumières (diffus/brillant/transmission/volume) avec séparation directe et indirecte pour un contrôle fin du rééclairage.</p>
     </div>
   </a>
   <a href="/fr/industrial-cg-platform/features/viewlayer-manager" class="feature-bg-card" style="background-image: url('/features/viewlayer.webp')">

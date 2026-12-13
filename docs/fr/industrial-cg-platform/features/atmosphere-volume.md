@@ -1,9 +1,9 @@
 ---
-title: Brouillard lumineux atmosphérique en temps réel (Atmosphere Volume) dans Blender Cycles
+title: Brouillard lumineux atmosphérique en temps réel dans Blender Cycles
 description: "Découvrez comment créer des faisceaux lumineux volumétriques rapides dans Blender Cycles avec le nœud mondial Atmosphere Volume, la sortie Deep EXR native et les passes Volume par Lightgroup."
 cover: "/features/atmosphere-volume.webp"
 ---
-# Brouillard lumineux atmosphérique (Atmosphere Volume)
+# Brouillard lumineux atmosphérique
 
 <Badge type="tip" text="Publié" />
 

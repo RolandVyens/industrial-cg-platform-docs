@@ -1,9 +1,9 @@
 ---
-title: Light Motion Blur in Blender Cycles
-description: "Learn how to render accurate shutter-time light motion blur in Blender Cycles for moving Point, Spot, Area, and Sun lights, including vehicle-mounted lights, Light Tree support, and Constant shutter sampling."
+title: Light Motion Blur Fix in Blender Cycles
+description: "Fixes stock Blender's missing light motion blur by enabling shutter-time sampling for animated Point, Spot, Area, and Sun lights, with Light Tree and Constant shutter support."
 cover: "/features/light-motion-blur.webp"
 ---
-# Light Motion Blur
+# Light Motion Blur Fix
 
 <Badge type="tip" text="Shipped" />
 

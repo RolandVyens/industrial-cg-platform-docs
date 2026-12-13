@@ -1,9 +1,9 @@
 ---
-title: Blender Cycles 灯光运动模糊 (Light Motion Blur) 使用指南
-description: "了解如何在 Blender Cycles 中为运动的点光源、聚光灯、面光源与太阳光开启快门时间灯光运动模糊，解决载具与相机随动灯光的错误拖影，并支持 Light Tree 与 Constant 快门。"
+title: Blender Cycles 灯光运动模糊 Fix (Light Motion Blur Fix)
+description: "修复了原版 Blender 官方不支持的灯光运动模糊，在快门时间内支持 Point、Spot、Area 与 Sun 动态光源运动采样，兼容 Light Tree 与 Constant 快门。"
 cover: "/features/light-motion-blur.webp"
 ---
-# 灯光运动模糊 (Light Motion Blur)
+# 灯光运动模糊 Fix (Light Motion Blur Fix)
 
 <Badge type="tip" text="已发布" />
 

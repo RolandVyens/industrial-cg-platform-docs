@@ -14,8 +14,8 @@ import {
 const enFeatures = [
   { text: 'Deep EXR', link: '/en/industrial-cg-platform/features/deep-exr' },
   { text: 'Atmosphere Light Fog', link: '/en/industrial-cg-platform/features/atmosphere-volume' },
-  { text: 'Light Motion Blur', link: '/en/industrial-cg-platform/features/light-motion-blur' },
   { text: 'EXR Overscan', link: '/en/industrial-cg-platform/features/exr-overscan' },
+  { text: 'Light Motion Blur Fix', link: '/en/industrial-cg-platform/features/light-motion-blur' },
   { text: 'Shadow Color', link: '/en/industrial-cg-platform/features/shadow-color' },
   { text: 'Lightgroup Lobe Passes', link: '/en/industrial-cg-platform/features/lightgroup-lobe-passes' },
   { text: 'ViewLayer Manager', link: '/en/industrial-cg-platform/features/viewlayer-manager' },
@@ -25,8 +25,8 @@ const enFeatures = [
 const zhFeatures = [
   { text: 'Deep EXR', link: '/zh/industrial-cg-platform/features/deep-exr' },
   { text: '实时大气灯光雾', link: '/zh/industrial-cg-platform/features/atmosphere-volume' },
-  { text: '灯光运动模糊', link: '/zh/industrial-cg-platform/features/light-motion-blur' },
   { text: 'EXR Overscan', link: '/zh/industrial-cg-platform/features/exr-overscan' },
+  { text: '灯光运动模糊 Fix', link: '/zh/industrial-cg-platform/features/light-motion-blur' },
   { text: '阴影颜色', link: '/zh/industrial-cg-platform/features/shadow-color' },
   { text: '材质通道灯光 AOV', link: '/zh/industrial-cg-platform/features/lightgroup-lobe-passes' },
   { text: 'ViewLayer 管理器', link: '/zh/industrial-cg-platform/features/viewlayer-manager' },
@@ -36,8 +36,8 @@ const zhFeatures = [
 const frFeatures = [
   { text: 'Deep EXR', link: '/fr/industrial-cg-platform/features/deep-exr' },
   { text: 'Brouillard lumineux atmosphérique', link: '/fr/industrial-cg-platform/features/atmosphere-volume' },
-  { text: 'Flou de mouvement des lumières', link: '/fr/industrial-cg-platform/features/light-motion-blur' },
   { text: 'Overscan EXR', link: '/fr/industrial-cg-platform/features/exr-overscan' },
+  { text: 'Correctif Light Motion Blur', link: '/fr/industrial-cg-platform/features/light-motion-blur' },
   { text: 'Couleur d\'ombre', link: '/fr/industrial-cg-platform/features/shadow-color' },
   { text: 'Passes par lobe de lightgroup', link: '/fr/industrial-cg-platform/features/lightgroup-lobe-passes' },
   { text: 'Gestionnaire de ViewLayer', link: '/fr/industrial-cg-platform/features/viewlayer-manager' },

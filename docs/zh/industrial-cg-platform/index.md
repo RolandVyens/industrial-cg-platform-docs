@@ -39,14 +39,8 @@ cover: /splash.webp
   </a>
   <a href="/zh/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
     <div class="feature-bg-overlay">
-      <h3>实时大气灯光雾 (Atmosphere Volume)</h3>
+      <h3>实时大气灯光雾</h3>
       <p>支持 Point、Spot、Area 与 Sun 光源的快速大气散射与体积光束，原生支持程序化 Density/Color、灯光组体积通道与 Deep EXR 输出。</p>
-    </div>
-  </a>
-  <a href="/zh/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
-    <div class="feature-bg-overlay">
-      <h3>灯光运动模糊</h3>
-      <p>在快门时间内对动态 Point、Spot、Area 与 Sun 光源进行运动采样，消除载具与相机随动灯光拖影，支持 Light Tree 与 Constant 快门。</p>
     </div>
   </a>
   <a href="/zh/industrial-cg-platform/features/exr-overscan" class="feature-bg-card" style="background-image: url('/features/overscan.webp')">
@@ -55,16 +49,22 @@ cover: /splash.webp
       <p>Cycles 原生 EXR Overscan — 在相机交付画幅外额外渲染边缘像素，为后期镜头防抖、去畸变和图像变形留出安全边。</p>
     </div>
   </a>
-  <a href="/zh/industrial-cg-platform/features/lightgroup-lobe-passes" class="feature-bg-card" style="background-image: url('/features/lightgroups.webp')">
+  <a href="/zh/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
     <div class="feature-bg-overlay">
-      <h3>材质通道灯光 AOV</h3>
-      <p>按灯光组拆分的漫反射/高光/透射/体积 AOV，支持 Direct 与 Indirect 分离，实现后期精细重打光。</p>
+      <h3>灯光运动模糊 Fix</h3>
+      <p>修复了官方不支持的灯光运动模糊 — 在快门时间内支持 Point、Spot、Area 与 Sun 光源运动采样，兼容 Light Tree 与 Constant 快门。</p>
     </div>
   </a>
   <a href="/zh/industrial-cg-platform/features/shadow-color" class="feature-bg-card" style="background-image: url('/features/shadow-color.webp'); background-position: 15% center;">
     <div class="feature-bg-overlay">
       <h3>Shadow Color</h3>
       <p>单灯与世界环境的艺术级阴影染色 — 独立调整阴影色彩而不影响受光面照明。</p>
+    </div>
+  </a>
+  <a href="/zh/industrial-cg-platform/features/lightgroup-lobe-passes" class="feature-bg-card" style="background-image: url('/features/lightgroups.webp')">
+    <div class="feature-bg-overlay">
+      <h3>材质通道灯光 AOV</h3>
+      <p>按灯光组拆分的漫反射/高光/透射/体积 AOV，支持 Direct 与 Indirect 分离，实现后期精细重打光。</p>
     </div>
   </a>
   <a href="/zh/industrial-cg-platform/features/viewlayer-manager" class="feature-bg-card" style="background-image: url('/features/viewlayer.webp')">

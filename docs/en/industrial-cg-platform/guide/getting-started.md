@@ -30,8 +30,8 @@ Industrial CG Platform is intended for:
 | Feature | What It Does |
 | --- | --- |
 | [Deep EXR](/en/industrial-cg-platform/features/deep-exr) | Native deep compositing output for Cycles |
-| [Real-Time Atmosphere Light Fog (Atmosphere Volume)](/en/industrial-cg-platform/features/atmosphere-volume) | Fast atmospheric scattering and volumetric light beams with Deep EXR and Lightgroup Volume passes |
-| [Light Motion Blur](/en/industrial-cg-platform/features/light-motion-blur) | Shutter-time sampling for animated Point, Spot, Area, and Sun lights with Light Tree support |
+| [Real-Time Atmosphere Light Fog](/en/industrial-cg-platform/features/atmosphere-volume) | Fast atmospheric scattering and volumetric light beams with Deep EXR and Lightgroup Volume passes |
+| [Light Motion Blur Fix](/en/industrial-cg-platform/features/light-motion-blur) | Fixes stock Blender's missing light motion blur for animated Point, Spot, Area, and Sun lights |
 | [EXR Overscan](/en/industrial-cg-platform/features/exr-overscan) | Preserves displayWindow and expands dataWindow for downstream VFX padding |
 | [Lightgroup Lobe Passes](/en/industrial-cg-platform/features/lightgroup-lobe-passes) | Per-lightgroup diffuse/glossy/transmission/volume split passes |
 | [Shadow Color](/en/industrial-cg-platform/features/shadow-color) | Per-light and per-world artistic shadow tinting |

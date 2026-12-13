@@ -1,9 +1,9 @@
 ---
-title: Blender Cycles 实时大气灯光雾 (Atmosphere Volume) 使用指南
+title: Blender Cycles 实时大气灯光雾使用指南
 description: "了解如何在 Blender Cycles 中使用 Atmosphere Volume 世界着色器节点生成快速体积光束与大气散射，并原生输出 Deep EXR 与灯光组体积通道。"
 cover: "/features/atmosphere-volume.webp"
 ---
-# 实时大气灯光雾 (Atmosphere Volume)
+# 实时大气灯光雾
 
 <Badge type="tip" text="已发布" />
 

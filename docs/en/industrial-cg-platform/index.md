@@ -39,14 +39,8 @@ cover: /splash.webp
   </a>
   <a href="/en/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
     <div class="feature-bg-overlay">
-      <h3>Real-Time Atmosphere Light Fog (Atmosphere Volume)</h3>
+      <h3>Real-Time Atmosphere Light Fog</h3>
       <p>Fast atmospheric scattering and volumetric light beams for Point, Spot, Area, and Sun lights — with procedural Density/Color, lightgroup Volume passes, and native Deep EXR output.</p>
-    </div>
-  </a>
-  <a href="/en/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
-    <div class="feature-bg-overlay">
-      <h3>Light Motion Blur</h3>
-      <p>Shutter-time sampling for animated Point, Spot, Area, and Sun lights — accurate moving-light trails and vehicle/camera rig reflections with Light Tree and Constant shutter support.</p>
     </div>
   </a>
   <a href="/en/industrial-cg-platform/features/exr-overscan" class="feature-bg-card" style="background-image: url('/features/overscan.webp')">
@@ -55,16 +49,22 @@ cover: /splash.webp
       <p>Native EXR overscan support in Cycles — render extra pixels outside the camera frame to pad lens distortion, camera shake, and transformations.</p>
     </div>
   </a>
-  <a href="/en/industrial-cg-platform/features/lightgroup-lobe-passes" class="feature-bg-card" style="background-image: url('/features/lightgroups.webp')">
+  <a href="/en/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
     <div class="feature-bg-overlay">
-      <h3>Lightgroup Lobe Passes</h3>
-      <p>Per-lightgroup split diffuse/glossy/transmission/volume passes with direct and indirect separation for fine-grained relighting control.</p>
+      <h3>Light Motion Blur Fix</h3>
+      <p>Fixes stock Blender's missing light motion blur — enables shutter-time sampling for animated Point, Spot, Area, and Sun lights with Light Tree and Constant shutter support.</p>
     </div>
   </a>
   <a href="/en/industrial-cg-platform/features/shadow-color" class="feature-bg-card" style="background-image: url('/features/shadow-color.webp'); background-position: 15% center;">
     <div class="feature-bg-overlay">
       <h3>Shadow Color</h3>
       <p>Artistic per-light and per-world shadow color control — tint shadows without affecting the rest of the lighting.</p>
+    </div>
+  </a>
+  <a href="/en/industrial-cg-platform/features/lightgroup-lobe-passes" class="feature-bg-card" style="background-image: url('/features/lightgroups.webp')">
+    <div class="feature-bg-overlay">
+      <h3>Lightgroup Lobe Passes</h3>
+      <p>Per-lightgroup split diffuse/glossy/transmission/volume passes with direct and indirect separation for fine-grained relighting control.</p>
     </div>
   </a>
   <a href="/en/industrial-cg-platform/features/viewlayer-manager" class="feature-bg-card" style="background-image: url('/features/viewlayer.webp')">
