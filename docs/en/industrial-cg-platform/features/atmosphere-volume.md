@@ -5,7 +5,7 @@ cover: "/features/atmosphere-volume.webp"
 ---
 # Real-Time Atmosphere Light Fog
 
-<Badge type="tip" text="Shipped" />
+<Badge type="warning" text="Release candidate" />
 
 ## What Is It
 
@@ -19,10 +19,10 @@ cover: "/features/atmosphere-volume.webp"
 ## Why Use It
 
 - **Fast volumetric beams at scale** — Designed for multi-light VFX environments (from single window shafts to hundreds or thousands of spotlights) with per-light sampling directly coupled to camera samples.
-- **Four analytical light types** — Supports **Point**, **Spot**, **Area**, and **Sun** lights with shadows and attenuation.
+- **Light types** — Point, Spot and Area lights produce local beams. Sun contributes directional scattering and shadows. Absorption applies along the view ray without an extra absorption segment toward the Sun.
 - **Procedural density and color** — Connect procedural shader trees (such as Noise, Gradient, or height falloff driven by `Geometry > Position`) into `Density` and `Color`.
 - **Dedicated `Atmosphere` pass & Lightgroup integration** — Output the camera-visible fog and its opacity matte as a dedicated `Atmosphere` render pass, and automatically route per-lightgroup fog contributions into existing `volume_<lg>` / `volume_direct_<lg>` and `Combined_<lg>` passes.
-- **Native Deep EXR output** — Supports **Alpha-only**, **Simple**, and **Physical** Deep EXR output on both **CPU** and **NVIDIA RTX OptiX** for lossless Nuke `DeepMerge` compositing.
+- **Deep EXR** — On CPU and NVIDIA RTX OptiX, choose Alpha-only for mattes or Simple and Physical for color.
 
 ## How To Enable
 
@@ -74,14 +74,14 @@ When **View Layer Properties > Passes > Light > Atmosphere** is enabled, Cycles 
 
 ### Per-Lightgroup Volume Routing
 
-When **Light Pass AOVs** are enabled for your Lightgroups, `Atmosphere Volume` automatically routes each light's volumetric fog contribution into its Lightgroup's existing **`Combined_<lg>`**, **`volume_<lg>`**, and **`volume_direct_<lg>`** passes. No separate atmosphere lightgroup pass is required, so existing Nuke relighting trees and [Auto Light Shuffle](/en/auto-light-shuffle/) work seamlessly.
+For grouped lights, fog contributes to `Combined_<lg>`. In **Light Pass AOVs > Volume**, enable **Combined** for `volume_<lg>` and **Direct** for `volume_direct_<lg>`. Both include the same direct fog contribution. Add it only once.
 
 ### Native Deep EXR Support
 
 `Atmosphere Volume` integrates directly with [Deep EXR Output](/en/industrial-cg-platform/features/deep-exr) on **CPU** and **NVIDIA RTX OptiX**:
 
 - Supports **Alpha-only**, **Simple**, and **Physical** Deep EXR modes.
-- Preserves continuous atmospheric depth intervals alongside surface geometry, colored transparency, and local object volumes for lossless foreground/background insertion in Nuke `DeepMerge`.
+- Check an insert at the intended depth in Nuke. Sampling and compression can affect the opacity of dense fog.
 
 ## Known Limitations
 

@@ -70,6 +70,7 @@ crl.use_lightgroup_light_pass_aov_volume_indirect = True
 | `camera_visibility` | `FloatProperty` (`FACTOR`) | `1.0` | `0.0` – `1.0` | 相机可见的大气贡献比例 |
 
 ```python
+import bpy
 world = bpy.context.scene.world
 nt = world.node_tree
 atmo = nt.nodes.new("ShaderNodeAtmosphereVolume")
@@ -79,6 +80,9 @@ atmo.attenuation = 0.01
 atmo.anisotropy = 0.35
 atmo.samples_per_light = 8
 atmo.camera_visibility = 1.0
+output = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD" and n.is_active_output)
+if not output.inputs["Volume"].is_linked:
+    nt.links.new(atmo.outputs["Atmosphere"], output.inputs["Volume"])
 ```
 
 ## 灯光属性与灯光运动模糊
@@ -185,7 +189,9 @@ scene.cycles.overscan_size = 10.0
 
 ## Deep EXR 属性
 
-当场景输出或合成器 `File Output` 节点将 `file_format` 设为 `'DEEP_EXR'` 时，Deep EXR 渲染按需自动启用。
+每个 ViewLayer 用一个启用的 `File Output` 节点，格式选 `Deep EXR`，只从 `Render Layers` 直连一条线。接 `Image` 输出 RGBA、Z 和 ZBack，接 `Alpha` 输出 A、Z 和 ZBack。两者都要时请分开节点和路径。降噪、调色放在单独的平面输出分支。
+
+`ViewLayer.use_deep` 默认值为 `False`，供 Industrial AOV Connector 标记需创建节点的层。实际捕获由 Deep EXR 输出配置触发。
 
 ### `ImageFormatSettings.deep_merge_tolerance` 与 `deep_alpha_merge_tolerance`
 
@@ -204,9 +210,14 @@ scene.cycles.overscan_size = 10.0
 | **UI 位置** | Properties > Render > Performance > Deep > Simple Mode |
 
 ```python
+import bpy
 scene = bpy.context.scene
+scene.render.engine = "CYCLES"
+scene.render.save_output = True
+scene.render.image_settings.media_type = "IMAGE"
+scene.render.image_settings.file_format = "DEEP_EXR"
 scene.cycles.deep_simple_mode = True   # Simple 模式（默认）
-scene.cycles.deep_simple_mode = False  # Physical 模式（原生深度色彩）
+# scene.cycles.deep_simple_mode = False  # Physical
 ```
 
 ### `CyclesRenderSettings.deep_tile_budget_mb`

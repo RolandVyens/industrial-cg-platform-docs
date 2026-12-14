@@ -16,17 +16,32 @@ description: "在 Windows 上按最新 Release 构建流程编译 Industrial CG 
 | **Ninja** | 1.11+ | 推荐且已验证的默认构建工具 |
 | **Git** | 2.30+ | 需启用 Git LFS |
 | **OptiX SDK + NVIDIA 编译工具链** | 遵循原版 Blender 官方构建要求 | 仅在启用 Cycles OptiX GPU 渲染时需要（用于编译 OptiX PTX 内核） |
-| **Python** | 3.13 | 由 Blender 预编译依赖自动提供，无需手动配置 |
+| **Python** | 3.13 | 构建前用本机 Python 恢复依赖。Blender 运行时另带解释器。 |
 
 ## 克隆仓库与获取依赖
 
+以下命令使用保留完整历史的候选分支。切换分支时请核对相应的[源码恢复说明](https://github.com/RolandVyens/industrial-cg-platform/blob/history/5.3.1/doc/readme/source-history.md)。源码 ZIP 缺少这套流程需要的 Git 历史。
+
 ```powershell
-git clone https://github.com/RolandVyens/industrial-cg-platform.git
-cd industrial-cg-platform
-make update
+$previousSmudge = $env:GIT_LFS_SKIP_SMUDGE
+try {
+    $env:GIT_LFS_SKIP_SMUDGE = '1'
+    git clone --branch history/5.3.1 https://github.com/RolandVyens/industrial-cg-platform.git
+    if ($LASTEXITCODE) { throw 'git clone failed' }
+} finally {
+    $env:GIT_LFS_SKIP_SMUDGE = $previousSmudge
+}
+Set-Location industrial-cg-platform
+git lfs install --local
+python build_files/utils/icp_restore_wheels.py
+if ($LASTEXITCODE) { throw 'Wheel restore failed' }
+git -c lfs.url=https://projects.blender.org/blender/blender.git/info/lfs lfs fetch --exclude="tests/**,release/extensions/system/blender_vfx_qt_runtime/wheels/**" https://projects.blender.org/blender/blender.git HEAD
+if ($LASTEXITCODE) { throw 'LFS fetch failed' }
+git lfs checkout
+.\make.bat update
 ```
 
-`make update` 会从 Blender 官方依赖仓库拉取 `lib/windows_x64` 预编译库。
+恢复脚本会校验从 PyPI 获取的固定版本 Qt 依赖。上面的 LFS 命令从 Blender 官方仓库恢复资源，跳过可选的测试数据。`make.bat update` 准备匹配的 `lib/windows_x64` 依赖。请勿直接向 GitHub 源执行 `git lfs pull`。
 
 ::: warning Git LFS 资源检查（首次克隆或同步上游后）
 首次克隆或执行上游同步后，请确认以下目录中的内置资源已完成 LFS 还原，而非仅包含指针文本：
@@ -63,6 +78,12 @@ make update
 ::: warning 为什么必须运行 `ninja install`
 仅构建 `blender` 目标会跳过 Cycles GPU 内核与完整运行时打包依赖。直接运行 `ninja -C build_release install` 会按完整依赖图同时生成内嵌启动画面（`splash.png.c`）、构建信息（`buildinfo`）、Cycles OptiX 内核，并将完整可运行的绿色版输出到 `install_release/`。
 :::
+
+如需[内置 MCP Server](/zh/industrial-cg-platform/features/mcp-server)，请安装 `uv`，在 `install` 完成后用 Python 3.13 执行打包脚本。目标目录必须尚不存在。重新打包时请换用新的安装目录，保留已有包。
+
+```powershell
+python build_files/utils/make_icp_mcp_bundle.py --output install_release/mcp
+```
 
 ## 安装后完整性校验
 

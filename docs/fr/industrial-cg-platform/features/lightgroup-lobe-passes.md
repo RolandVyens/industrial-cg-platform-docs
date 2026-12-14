@@ -17,7 +17,7 @@ Cela donne aux artistes lumière et aux compositeurs le même niveau de contrôl
 
 - **Rééclairage précis** — Ajustez les contributions lumineuses individuelles par type de composant lors du compositing, et non plus seulement par intensité globale.
 - **Répartition par lightgroup** — Voyez précisément comment chaque lightgroup contribue de manière indépendante à la diffusion, la brillance, la transmission et au volume.
-- **Équilibre global** — La somme de toutes les passes par lobe de lightgroup se reconstruit parfaitement dans la passe de beauté combinée, permettant des allers-retours de compositing hautement fiables.
+- **Contrôle** — Comparez la somme des composantes avec la contribution combinée du même groupe.
 - **Éprouvé en production** — Validé sur des scènes de production réelles avec des types de lumière de zone (Area), de point, de spot et de soleil (Sun).
 
 ## Comment l'activer
@@ -74,9 +74,9 @@ Combined_<lg> ≈ Σ (Lobe_Direct_<lg> + Lobe_Indirect_<lg>)
 Pour chaque groupe de lumières, cela signifie :
 
 - **Les groupes de maillages émissifs** sont uniquement combinés par conception (pas de décomposition par lobe).
-- **Les lumières finies** (zone, point, spot, soleil) sont entièrement reconstruites via leurs passes de lobe.
+- **Sources analytiques** — Vérifiez les contributions Area, Point, Spot et Sun avant débruitage ou étalonnage.
 - **Les groupes de monde/environnement** écrivent correctement les passes de lobe même si `Background pass` et `Emission pass` sont désactivés dans le view layer.
-- **Le brouillard environnemental (`Atmosphere Volume`)** route automatiquement la contribution atmosphérique de chaque lumière vers les passes `Combined_<lg>`, `volume_<lg>` et `volume_direct_<lg>` de son lightgroup.
+- **Atmosphere Volume** — Dans la version candidate, le brouillard contribue à Combined et aux passes Volume Combined et Volume Direct activées.
 
 ## Flux de travail Compositeur & Nuke
 
@@ -98,7 +98,7 @@ Connecter manuellement des arbres `Shuffle` et `Merge` pour des dizaines de pass
 :::
 
 ::: tip
-Un contrôle de compositing utile : la somme de toutes les passes par lobe de lightgroup (plus les passes émissives combinées `Combined_<lg>`) doit correspondre de très près à la passe de beauté globale `rgba`.
+Pour chaque composante, choisissez Combined ou Direct + Indirect. Additionner les deux compte deux fois la lumière. Comparez au `Combined_<lg>` du groupe avant étalonnage. Pour vérifier la Beauty, tenez aussi compte des maillages émissifs et des contributions hors groupe.
 :::
 
 ## Limites connues

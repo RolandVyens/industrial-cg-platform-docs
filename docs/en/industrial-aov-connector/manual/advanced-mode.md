@@ -21,12 +21,14 @@ Controls the compression codec used for each output class.
 | **Codec** | **Description** |
 | :--- | :--- |
 | **ZIP** | Lossless. Provides a good compression rate and decent read performance. The standard balanced choice. |
-| **PIZ** | Lossless. Highest compression rate for grainy or noisy images, but slower to read/write. |
-| **RLE** | Lossless. Fastest for read & write operations, but results in significantly larger files. |
-| **ZIPS** | Lossless. Matches the compression rate of ZIP, but playbacks up to 40% faster in Nuke due to single-scanline data structures. Highly recommended. |
-| **PXR24** | Lossy. Compresses 32-bit floats to 24-bit. Not suitable for Cryptomatte passes, but great for utility data channels to reduce size. |
-| **DWAA / B** | Lossy. Extremely high compression rates for beauty renders. DWAA works on block groups; DWAB is optimized for scanline packages. |
+| **PIZ** | Lossless wavelet compression. Often effective for grainy images, depending on tile size. |
+| **RLE** | Lossless run-length coding. Works well on large areas of flat color. |
+| **ZIPS** | Lossless. Compresses one scanline at a time. ZIP groups 16 scanlines. Test read speed on the actual sequence. |
+| **PXR24** | Rounds FLOAT to 24 bits. HALF and UINT are preserved. Avoid it for Cryptomatte IDs. |
+| **DWAA / DWAB** | Lossy RGB compression in blocks of 32 or 256 scanlines respectively. |
 | **NONE** | Uncompressed. |
+
+[OpenEXR — Technical Introduction](https://openexr.com/en/latest/TechnicalIntroduction.html)
 
 > ⚠️ **Note:** Cryptomatte EXR files must use **lossless** compression methods (such as ZIP, ZIPS, or PIZ) to avoid data corruption.
 

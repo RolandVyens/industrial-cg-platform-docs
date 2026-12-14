@@ -24,14 +24,16 @@ Chaque ligne résume ce que chaque version fait réellement en sortie d'installa
 | **[Gestionnaire de ViewLayer](/fr/industrial-cg-platform/features/viewlayer-manager)** | Activation manuelle des passes couche par couche dans l'éditeur de propriétés, sans gestionnaire de préréglages par lots intégré (le traitement par lots doit être scripté en Python). | Fenêtre Qt autonome centralisant les ViewLayers, passes de rendu, Shader AOV, lightgroups et préréglages appliqués en un clic sur plusieurs couches. |
 | **[Runtime Qt intégré (bQt)](/fr/industrial-cg-platform/api/bqt-usage)** | Aucune intégration Qt fournie dans Blender officiel (nécessite une installation manuelle de paquets Python tiers et de la boucle d'événements). | Qt 6 intégré directement au runtime Blender via l'extension système bQt — alimente le gestionnaire de ViewLayer et les outils Qt studio prêts à l'emploi. |
 
+Les versions candidates ajoutent [Atmosphere Volume](/fr/industrial-cg-platform/features/atmosphere-volume), [Light Motion Blur](/fr/industrial-cg-platform/features/light-motion-blur) et le [serveur MCP intégré](/fr/industrial-cg-platform/features/mcp-server). Consultez les [notes de version](/fr/industrial-cg-platform/releases/) du paquet téléchargé.
+
 ## 2. Pourquoi un fork plutôt qu'une simple extension ?
 
 L'API Python de Blender convient très bien à la mise en scène, aux panneaux UI et au câblage du compositeur, mais elle ne peut pas modifier la façon dont Cycles lance les rayons, accumule les passes de film, écrit les métadonnées OpenEXR profondes ou hors-champ, ni embarquer un runtime Qt géré. Chaque ajout d'Industrial CG Platform se situe au niveau du fork pour une raison technique précise :
 
 - **Noyau Cycles et système de passes** :
-  - Le **Deep EXR natif** impose la capture de profondeur par échantillon pendant le path tracing, des budgets mémoire par tuile dans `KernelFilm` et l'écriture directe via l'API Deep d'OpenEXR (`PASS_DEEP_COMBINED`, `PASS_DEEP_POSITION`).
+  - **Deep EXR** enregistre les intervalles de profondeur pendant le tracé et les écrit en lignes Deep. Le format de sortie active la capture.
   - Les **passes par lobe de lightgroup** accumulent les contributions directes et indirectes (diffus, spéculaire, transmission, volume) par lightgroup directement dans l'intégrateur Cycles (`lightgroup_split_index`, `film_write_lightgroup_split_pass`) tout en préservant l'équilibre énergétique avec la passe Beauty.
-  - **Shadow Color** évalue la teinte par lumière et par monde dans le chemin d'ombre de l'intégrateur via les champs `KernelLight.shadow_color` et `KernelBackground.shadow_color`.
+  - **Shadow Color** utilise `KernelLight.shadow_color` pour les sources et la lumière de fond du World pendant le calcul des ombres.
   - **EXR Overscan** rend des marges caméra étendues dans Cycles et écrit des en-têtes OpenEXR standard `displayWindow` et `dataWindow` sans modifier la focale ni le cadrage.
 - **Runtime Qt intégré (bQt)** :
   - Embarquer **Qt 6** (`PySide6` + `bqt`) en extension système avec activation par session et mode autonome sécurisé garantit que des outils comme le **gestionnaire de ViewLayer** fonctionnent immédiatement sans installation manuelle de wheels Python par les artistes.
@@ -42,9 +44,9 @@ Aucun de ces comportements moteur ou runtime ne peut être ajouté proprement pa
 
 Industrial CG Platform reste proche de Blender officiel en amont afin que les studios puissent l'évaluer ou le déployer sans casser leurs assets existants :
 
-- **Compatibilité des fichiers `.blend`** : Bidirectionnelle avec Blender officiel. Les fichiers enregistrés dans Industrial CG Platform s'ouvrent proprement dans Blender officiel — les propriétés spécifiques (Deep EXR, overscan, Shadow Color, passes par lobe) sont conservées dans le fichier et ignorées sans erreur par Blender officiel.
-- **Coexistence côte à côte** : Distribué sous forme d'archive ZIP portable utilisant le nom d'exécutable standard `blender.exe` et un titre de fenêtre dédié (`Blender <version> Industrial CG Platform`). Son cache de shaders OptiX par défaut est isolé automatiquement (`%USERPROFILE%\AppData\Local\IndustrialCGPlatform\Cache\OptiX\optix7cache.db`). Par défaut, il partage le répertoire de préférences standard de Blender, mais vous pouvez isoler totalement les préférences via `BLENDER_USER_RESOURCES` ou `--factory-startup`.
-- **Versions stables et OS** : **Windows 10/11 x64** (archive ZIP portable, ~1 Go extrait). Voir [Installation](/fr/industrial-cg-platform/guide/installation) et [Notes de version](/fr/industrial-cg-platform/releases/) pour les versions stables et LTS actuelles.
+- Travaillez sur une copie du `.blend` entre versions compatibles. Blender officiel ne dispose pas de certains nœuds ICP comme `Atmosphere Volume`. Le rendu peut changer et un nouvel enregistrement peut perdre des données. Conservez l’original ICP.
+- Décompressez le ZIP Windows dans un dossier distinct. Le cache OptiX est séparé par défaut. Pour isoler aussi les préférences, définissez `BLENDER_USER_RESOURCES` avant le lancement.
+- **Versions stables** — Windows 10/11 x64. Voir [Installation](/fr/industrial-cg-platform/guide/installation) et [Versions](/fr/industrial-cg-platform/releases/).
 - **Backends de rendu** : **NVIDIA RTX OptiX** (recommandé) et **CPU** uniquement. Les fonctions ajoutées (Deep EXR, passes par lobe de lightgroup, Shadow Color, EXR Overscan) fonctionnent sur OptiX comme sur CPU.
 - **Mémoire requise** : **16 Go de RAM minimum, 32 Go recommandés** (vérifié sur le [Guide d'installation](/fr/industrial-cg-platform/guide/installation)).
 - **Statut Linux** : Une **préversion publique Linux Bêta** (compilée sur base Rocky Linux 8.10 / EL8, glibc 2.28+) est disponible pour tests et retours. Elle n'est **pas encore qualifiée comme version stable** — la qualification native Linux GPU/OptiX, HIP/ROCm et Wayland reste en cours. Suivez l'avancement sur [Suivi du développement](/fr/feature-tracking).
@@ -65,7 +67,7 @@ Si votre pipeline s'appuie en revanche sur le rendu VFX de studio et le composit
 
 ### Puis-je ouvrir mes fichiers `.blend` aussi bien dans Industrial CG Platform que dans Blender officiel ?
 
-Oui. Les fichiers `.blend` créés dans Industrial CG Platform s'ouvrent proprement dans Blender officiel, et inversement. Les propriétés spécifiques au fork (Deep EXR, EXR Overscan, Shadow Color, options de passes par lobe) sont préservées dans le fichier et ignorées sans erreur par Blender officiel.
+Travaillez sur une copie du `.blend` entre versions compatibles. Blender officiel ne dispose pas de certains nœuds ICP comme `Atmosphere Volume`. Le rendu peut changer et un nouvel enregistrement peut perdre des données. Conservez l’original ICP.
 
 ### S'agit-il d'une installation séparée, utilisable en parallèle de Blender officiel ?
 

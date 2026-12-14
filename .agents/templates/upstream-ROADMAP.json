@@ -9,7 +9,7 @@
       "module": "World Shader · Cycles Volume",
       "releaseTag": null,
       "title": "实时世界灯光雾 (Atmosphere Volume)",
-      "summary": "对标 Arnold atmosphere_volume 的实时世界灯光雾节点与独立 Atmosphere 渲染通道，以近实时速度实现全场景灯光体积光束与空气感。",
+      "summary": "Cycles 世界着色器中的 Atmosphere Volume 节点与独立 Atmosphere 渲染通道，用于体积光束和大气散射。",
       "progressNote": "核心节点与画面效果已就绪，正在攻坚实时级性能优化",
       "milestones": [
         { "done": true, "text": "Atmosphere Volume 世界节点与独立 Atmosphere 渲染通道" },

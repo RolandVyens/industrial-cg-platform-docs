@@ -24,7 +24,7 @@ Overscan settings are located in the **Output Properties** tab, under the **Over
 
 1. Set your **Render Engine** to `Cycles`.
 2. Disable **Render Region** under the Format panel (Overscan is gated off when Render Region is active).
-3. Set your active file format to `OpenEXR`, `OpenEXR Multilayer`, or `Deep EXR`.
+3. For a single image, select **Media Type > Image** and choose `OpenEXR` or `Deep EXR` as the format. For a layered file, select **Media Type > Multi-Layer EXR**.
 4. Configure your overscan margins in the **Overscan** panel.
 
 <figure class="doc-screenshot doc-screenshot--wide">
@@ -65,10 +65,10 @@ To ensure downstream software parses overscanned EXR files correctly, Industrial
     │         │                                              │         │
     │         │                                              │         │
     │         │                                              │         │
-    │         │                                  (1920, 1080)│         │
+    │         │                                  (1919, 1079)│         │
     │         └──────────────────────────────────────────────┘         │
     │                                                                  │
-    │                                                      (2112, 1272)│
+    │                                                      (2111, 1271)│
     └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -79,7 +79,7 @@ When imported into compositors, the file will automatically align to the project
 - **No Viewport Render Preview** — There is no true live overscanned rendered image viewport preview outside the camera frame. The viewport behavior is limited to displaying an outward safety-frame guide overlay.
 - **Render Region Mutex** — Overscan output and viewport guides are disabled when Render Region is active.
 - **Cycles Only** — Non-Cycles renderers do not support overscan.
-- **Single Scene per Overscan Render** — Overscan supports multiple View Layers within a single Scene, but compositing graphs that schedule another Scene with Overscan enabled will report a render error before rendering starts.
+- **One Scene** — Multiple ViewLayers in one Scene are supported. If the compositor schedules a second Scene and either Scene uses Overscan, rendering stops before the first sample.
 
 ## See Also
 

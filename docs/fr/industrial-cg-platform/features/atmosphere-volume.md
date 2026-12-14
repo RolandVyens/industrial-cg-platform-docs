@@ -5,7 +5,7 @@ cover: "/features/atmosphere-volume.webp"
 ---
 # Brouillard lumineux atmosphérique
 
-<Badge type="tip" text="Publié" />
+<Badge type="warning" text="Version candidate" />
 
 ## Qu'est-ce que c'est
 
@@ -19,10 +19,10 @@ cover: "/features/atmosphere-volume.webp"
 ## Pourquoi l'utiliser
 
 - **Faisceaux volumétriques rapides à grande échelle** — Conçu pour les scènes VFX multi-lumières (d'un simple rayon de fenêtre à des centaines ou milliers de projecteurs) grâce à un échantillonnage par lumière couplé à l'échantillonnage caméra.
-- **Quatre types de lumières analytiques** — Prend en charge les lumières **Point**, **Spot**, **Area** et **Sun** avec ombres et atténuation.
+- **Sources lumineuses** — Point, Spot et Area produisent des faisceaux locaux. Sun contribue à la diffusion directionnelle et aux ombres. L’absorption sur le trajet vers la caméra reste active, sans segment supplémentaire vers le soleil.
 - **Densité et couleur procédurales** — Connectez des graphes procéduraux (Noise, Gradient ou atténuation en hauteur via `Geometry > Position`) aux entrées `Density` et `Color`.
 - **Passe dédiée `Atmosphere` et intégration Lightgroup** — Extrayez le brouillard visible par la caméra et son masque d'opacité dans une passe `Atmosphere` dédiée, tout en routant automatiquement la contribution atmosphérique de chaque groupe de lumières vers les passes `volume_<lg>` / `volume_direct_<lg>` et `Combined_<lg>` existantes.
-- **Sortie Deep EXR native** — Prend en charge les modes Deep EXR **Alpha-only**, **Simple** et **Physical** sur **CPU** et **NVIDIA RTX OptiX** pour le compositing sans perte dans Nuke (`DeepMerge`).
+- **Deep EXR** — Sur CPU et NVIDIA RTX OptiX, utilisez Alpha-only pour les masques ou Simple et Physical pour la couleur.
 
 ## Comment l'activer
 
@@ -74,14 +74,14 @@ Lorsque **View Layer Properties > Passes > Light > Atmosphere** est activée, Cy
 
 ### Routage par Lightgroup vers les passes Volume
 
-Lorsque **Light Pass AOVs** est activé pour vos Lightgroups, `Atmosphere Volume` route automatiquement la contribution de chaque lumière vers les passes **`Combined_<lg>`**, **`volume_<lg>`** et **`volume_direct_<lg>`** existantes. Aucune passe dédiée supplémentaire n'est nécessaire, assurant une compatibilité directe avec vos arbres Nuke et [Auto Light Shuffle](/fr/auto-light-shuffle/).
+Le brouillard contribue à `Combined_<lg>`. Dans **Light Pass AOVs > Volume**, activez **Combined** pour `volume_<lg>` et **Direct** pour `volume_direct_<lg>`. Les deux incluent la même diffusion directe. Ne la comptez qu’une fois.
 
 ### Prise en charge Deep EXR native
 
 `Atmosphere Volume` s'intègre directement avec la [sortie Deep EXR](/fr/industrial-cg-platform/features/deep-exr) sur **CPU** et **NVIDIA RTX OptiX** :
 
 - Prend en charge les modes Deep EXR **Alpha-only**, **Simple** et **Physical**.
-- Préserve les intervalles de profondeur atmosphérique aux côtés de la géométrie, des surfaces transparentes colorées et des volumes locaux pour des insertions avant-plan/arrière-plan sans perte dans Nuke `DeepMerge`.
+- Testez une insertion à la profondeur visée dans Nuke. L’échantillonnage et la compression peuvent influer sur l’opacité du brouillard dense.
 
 ## Limitations connues
 

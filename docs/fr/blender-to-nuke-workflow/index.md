@@ -52,10 +52,10 @@ Verrouillez vos couches de rendu et votre configuration couleur avant d'activer 
 Le Deep EXR natif enregistre plusieurs échantillons de profondeur 3D et de transparence (`Z`, `ZBack`, `RGBA`) par pixel directement depuis Cycles — couvrant les surfaces, les volumes d'objets et les shaders World Volume natifs — permettant à Nuke de fusionner personnages, fourrure, fumée et brouillard atmosphérique dans l'espace 3D sans masques manuels.
 
 1. **Choisir la sortie Deep EXR** :
-   - **Sortie rapide monocouche** : dans **Output Properties > Output**, réglez **File Format** sur `Deep EXR` (`RGBA`, `16-bit` demi-flottant ou `32-bit` flottant complet, compression sans perte `ZIPS`).
-   - **Sortie multicouche par compositeur (recommandé en production)** : ajoutez un nœud `File Output` (ou laissez Industrial AOV Connector le générer), choisissez **Node Format** → `Image` → `Deep EXR` et connectez la sortie `Image` de chaque couche.
-2. **Choisir le mode couleur Deep** : dans **Render Properties > Performance > Deep**, laissez activé le **Mode léger (`Simple Mode`)** par défaut pour répartir la couleur Beauty non débruitée sur les échantillons profonds avec un poids mémoire et disque réduit. Décochez-le pour passer en **Mode physique (`Physical Mode`)** uniquement lorsque des volumes semi-transparents complexes exigent la radiance brute à chaque tranche de profondeur.
-3. **Plafonner la mémoire vidéo** : dans **Render Properties > Performance > Memory**, ajustez la **Limite VRAM Deep (`Deep Tile Budget`)** (par défaut `1024 Mo`, ou `0` pour illimité). Sur les plans haute résolution, Cycles réduit automatiquement la taille des tuiles pour respecter la VRAM sans diminuer la précision de profondeur.
+   - **Sortie de scène** — Activez **Save Output** dans **Output Properties > Output**. Choisissez **Media Type > Image** puis **File Format > Deep EXR**. Utilisez RGBA en 16 ou 32 bits avec ZIPS.
+   - Pour chaque ViewLayer, reliez directement une seule sortie de `Render Layers` à un nœud `File Output` actif au format `Deep EXR`. Choisissez `Image` pour RGBA, Z et ZBack ou `Alpha` pour A, Z et ZBack. Pour les deux, séparez les nœuds et les chemins. Réservez le débruitage et l’étalonnage à une branche 2D distincte.
+2. **Render Properties > Performance > Deep** — Gardez **Simple Mode** pour répartir la Beauty avant débruitage sur les échantillons. Désactivez-le pour passer en **Physical** si chaque contribution doit garder sa couleur à sa profondeur d’origine. Alpha-only ne contient pas de RVB.
+3. Dans **Render Properties > Performance > Memory**, réglez **Deep Tile Budget** (`1024 MiB` par périphérique par défaut). Un budget réduit peut diminuer la taille des tuiles. La valeur `0` supprime uniquement ce quota.
 
 Consultez le [Manuel Deep EXR](/fr/industrial-cg-platform/features/deep-exr) et l'article [Blender Deep EXR in Nuke](/blog/posts/2026-07-22-deep-exr-compositing) pour tous les paramètres.
 
@@ -64,7 +64,7 @@ Consultez le [Manuel Deep EXR](/fr/industrial-cg-platform/features/deep-exr) et 
 Lorsque Nuke applique une distorsion d'objectif, un tremblement caméra ou une stabilisation 2D, un cadrage standard fait apparaître des bordures noires. Le **rendu hors-champ (EXR Overscan)** calcule une marge supplémentaire tout autour de l'image sans modifier le cadrage final, en inscrivant le cadre de livraison (`displayWindow`) et les limites étendues (`dataWindow`) dans les métadonnées OpenEXR standards.
 
 1. Vérifiez que **Render Engine** est réglé sur `Cycles` et que **Render Region** est décoché dans **Output Properties > Format** (l'overscan est automatiquement désactivé lorsque Render Region est actif).
-2. Réglez le format de sortie sur `OpenEXR`, `OpenEXR Multilayer` ou `Deep EXR`.
+2. Pour une image simple, choisissez **Media Type > Image** puis `OpenEXR` ou `Deep EXR`. Pour un fichier multicouche, sélectionnez **Media Type > Multi-Layer EXR**.
 3. Ouvrez **Output Properties > Overscan** (juste sous **Format**) et saisissez une marge en pourcentage ou en pixels (par exemple `15%` pour absorber la distorsion d'objectif).
 
 <figure class="doc-screenshot doc-screenshot--wide">
@@ -78,9 +78,9 @@ Dans Nuke, `Read` et `DeepRead` reconnaissent automatiquement le cadre final et 
 
 Pour rééquilibrer les reflets, les rebonds indirects ou le volume d'une seule lumière dans Nuke sans relancer de rendu, activez les **passes d'éclairage détaillées par groupe (Lightgroup Lobe Passes)** :
 
-1. Dans **View Layer Properties > Passes > Light**, créez vos groupes de lumières (par exemple `env`, `key`, `fill01`, `fill02`) et activez **Light Pass AOVs**.
+1. Dans **View Layer Properties > Passes > Light Groups**, créez des groupes tels que `key` et `fill`, affectez les sources et activez **Light Pass AOVs**.
 2. Cochez les composantes **Direct** et **Indirect** souhaitées (diffus, spéculaire, transmission, volume) pour chaque groupe.
-3. Vérifiez l'équilibre énergétique au compositing : la somme de toutes les passes par lumière (plus les passes `Combined_<lg>` des surfaces émissives) restitue exactement l'image Beauty. Voir le [Manuel Lightgroup Lobe Passes](/fr/industrial-cg-platform/features/lightgroup-lobe-passes).
+3. Pour chaque composante, choisissez Combined ou Direct + Indirect. Additionner les deux compte deux fois la lumière. Comparez au `Combined_<lg>` du groupe avant étalonnage. Pour vérifier la Beauty, tenez aussi compte des maillages émissifs et des contributions hors groupe.
 
 ### Passes natives par lumière vs. Séparateur pour Blender officiel
 
@@ -143,7 +143,7 @@ Volume_Direct_<lg>  / Volume_Indirect_<lg>
 **Liste de contrôle avant passation au compositing :**
 
 1. Vérifier que la résolution du cadre de livraison est exacte et que la marge hors-champ correspond au cahier des charges.
-2. Vérifier que chaque séquence Deep EXR inclut un canal Alpha (`RGBA`, indispensable pour `DeepMerge`) et utilise une compression sans perte `ZIPS` ou `RLE`.
+2. Vérifiez `Z`, `ZBack` et `A` dans chaque séquence Deep. Seules les sorties couleur nécessitent aussi RVB.
 3. Contrôler que la somme de toutes les passes par lumière (y compris les `Combined_<lg>` émissives) reconstitue fidèlement la Beauty.
 4. Transmettre la version exacte de la configuration **AIO-OCIO** ainsi que l'espace couleur de rendu (`ACEScg` ou `Linear Rec.709`).
 5. Conserver les masques Cryptomatte et les passes géométriques (`Z`, `P`, `Normale`) en `32-bit float` sans débruitage.
@@ -159,7 +159,7 @@ DeepRead -> DeepSample (inspecter Z / ZBack / Alpha par pixel)
 ```
 
 - **Bords mous ou franges dans les volumes avec `DeepMerge`** : inspectez les échantillons avec `DeepSample` dans Nuke. Si des échantillons proches fusionnent trop fort, réduisez la **Tolérance de fusion de profondeur (`Deep Merge Tolerance`)** et la **Tolérance alpha (`Alpha Merge Tolerance`)** (par défaut `0.010`) dans les réglages Deep EXR de Blender. Pour une radiance physique stricte dans des volumes semi-transparents imbriqués, décochez **Simple Mode** dans **Render Properties > Performance > Deep** pour passer en **Physical Mode**.
-- **Saturation mémoire GPU en rendu Deep haute résolution** : abaissez la **Limite VRAM Deep (`Deep Tile Budget`)** dans **Render Properties > Performance > Memory** (par défaut `1024 Mo`). Cycles réduit automatiquement la taille des tuiles pour respecter la VRAM sans perte de précision.
+- **Mémoire insuffisante** — Réduisez **Deep Tile Budget** ou la taille des tuiles. La scène et les autres tampons occupent aussi de la mémoire. En cas d’échec, testez une résolution plus basse ou moins de ViewLayers.
 - **Panneau Overscan grisé** : vérifiez que **Render Engine** est sur `Cycles` et décochez **Render Region** dans **Output Properties > Format**.
 - **Limitations actuelles connues** : la **conservation complète des métadonnées Deep personnalisées** relève d'évolutions futures hors base actuelle.
 
@@ -179,7 +179,7 @@ Utilisez le **Deep EXR natif** dès que des éléments s'entrecroisent dans l'es
 
 ### Faut-il rendre le Deep EXR en Simple Mode ou en Physical Mode ?
 
-Commencez avec le **Simple Mode** activé par défaut : il consomme moins de mémoire, produit des fichiers plus légers et rend plus vite sur la majorité des plans. Passez en **Physical Mode** (en décochant **Simple Mode**) uniquement lorsque des volumes semi-transparents imbriqués exigent la radiance brute à chaque tranche de profondeur.
+Gardez **Simple Mode** pour répartir la Beauty avant débruitage sur les échantillons. Désactivez-le pour passer en **Physical** si chaque contribution doit garder sa couleur à sa profondeur d’origine. Alpha-only ne contient pas de RVB.
 
 ### Ce workflow fonctionne-t-il sous Linux ?
 

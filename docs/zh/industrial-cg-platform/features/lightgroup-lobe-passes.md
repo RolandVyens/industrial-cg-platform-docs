@@ -17,7 +17,7 @@ cover: "/features/lightgroups.webp"
 
 - **精细重打光** — 在合成中按分量类型调整各个灯光组的照明贡献，而不仅仅是整体强度。
 - **逐灯光组分解** — 独立地精确查看每个灯光组如何对漫反射、光泽、透射和体积做出贡献。
-- **聚合平衡** — 所有逐灯光组分量通道的总和可完美还原重建回合并的 Beauty 通道，实现高度可靠的合成往返。
+- **合成检查** — 将分量之和与同一灯光组的合并贡献对照。
 - **生产验证** — 已在真实生产场景中，对区域光 (Area)、点光 (Point)、聚光灯 (Spot) 和日光 (Sun) 等灯光类型进行了全面验证。
 
 ## 如何启用？
@@ -74,9 +74,9 @@ Combined_<lg> ≈ Σ (Lobe_Direct_<lg> + Lobe_Indirect_<lg>)
 对于每个灯光组，这意味着：
 
 - **自发光网格灯光组 (Emissive mesh lightgroups)** 在设计上为仅合并模式（不进行分量拆分）。
-- **有限光源 (Finite lights)**（区域光、点光、聚光灯、日光）可通过其分量通道完全重建。
+- **解析灯光** — 在降噪、调色前核对 Area、Point、Spot 和 Sun 的贡献。
 - **世界/环境灯光组 (World/environment lightgroups)** 即使在视图层中禁用了 `Background pass` 和 `Emission pass`，也能正确写入分量通道。
-- **实时大气灯光雾（`Atmosphere Volume`）**会自动将每盏灯的大气散射贡献路由至所属灯光组现有的 `Combined_<lg>`、`volume_<lg>` 与 `volume_direct_<lg>` 通道。
+- **Atmosphere Volume** — 候选版将雾光计入组内 Combined，以及已启用的 Volume Combined 和 Volume Direct 通道。
 
 ## 合成器与 Nuke 工作流程
 
@@ -98,7 +98,7 @@ Combined_<lg> ≈ Σ (Lobe_Direct_<lg> + Lobe_Indirect_<lg>)
 :::
 
 ::: tip
-一个实用的合成检查方法：所有灯光组分量通道（加上自发光 `Combined_<lg>` 通道）的总和应与整体的 `rgba` Beauty 通道几乎完全一致。
+每种分量选 Combined 或 Direct + Indirect 中的一种，相加会重复计光。调色前先与该组 `Combined_<lg>` 对照。核对 Beauty 时还要单独考虑网格自发光和未分组贡献。
 :::
 
 ## 已知限制

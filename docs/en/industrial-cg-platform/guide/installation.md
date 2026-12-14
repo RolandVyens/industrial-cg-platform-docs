@@ -12,22 +12,22 @@ description: "System requirements and Windows x64 ZIP installation guide for Ind
 | **GPU** | NVIDIA RTX GPU with OptiX support (recommended) |
 | **GPU Driver** | Latest NVIDIA Game Ready or Studio driver |
 | **RAM** | 16 GB minimum, 32 GB recommended |
-| **Disk** | ~1 GB for the release package |
+| **Disk** | Allow 3 GB for the ZIP and extracted files, plus space for caches and renders. |
 
 ## Download
 
 1. Go to the [GitHub Releases](https://github.com/RolandVyens/industrial-cg-platform/releases) page.
 2. Download the latest `industrial-cg-platform-X.X.X.zip` file.
-3. Verify the download integrity by checking the SHA256 hash listed in the release notes.
+3. Run `Get-FileHash -Algorithm SHA256 .\package.zip` in PowerShell with your actual filename. Compare with the SHA-256 digest for that exact asset on GitHub when available.
 
 ## Install
 
-1. Extract the ZIP file to your preferred location (e.g., `C:\Program Files\IndustrialCGPlatform\`).
+1. Extract the entire ZIP into a writable folder such as `D:\Tools\IndustrialCGPlatform`.
 2. Run `blender.exe` from the extracted folder.
 3. On first launch, you should see the branded splash screen showing **Industrial CG Platform**.
 
 ::: warning
-Do not extract into a path that requires administrator permissions if you want to avoid UAC prompts on every launch. A user-writable location like `D:\Tools\` works well.
+Keep the package directory structure intact. In integrated builds, the `mcp` folder must stay next to `blender.exe`.
 :::
 
 ## Verify Installation
@@ -51,21 +51,21 @@ For Cycles GPU rendering with NVIDIA:
 1. Open **Edit > Preferences > System**.
 2. Under **Cycles Render Devices**, select:
    - **OptiX** — Hardware-accelerated ray tracing on NVIDIA RTX GPUs (recommended).
-3. Check your GPU in the device list.
+3. Check your GPU, then choose **Cycles > Device > GPU Compute** in Render Properties for the scene.
 
 ## Coexistence with Stock Blender
 
 Industrial CG Platform uses the same Blender config directory (`%APPDATA%\Blender Foundation\Blender\<major.minor>\`). If you want to keep completely separate user preferences:
 
-- Use the `--factory-startup` flag for a clean session.
-- Or set `BLENDER_USER_RESOURCES` to a custom path before launching.
+- Use `--factory-startup` for a temporary session with factory settings.
+- For persistent separation, launch with a dedicated `BLENDER_USER_RESOURCES` directory.
 
 ## OptiX Shader Cache Isolation
 
 To prevent conflicts and stale shader compile states between Industrial CG Platform and official Blender installations, the product isolates its default Nvidia OptiX cache directory from standard Blender.
 
 - **Default Cache Location**:
-  `%USERPROFILE%\AppData\Local\IndustrialCGPlatform\Cache\OptiX\optix7cache.db`
+  `%LOCALAPPDATA%\IndustrialCGPlatform\Cache\OptiX`
 - **Environment Override**: If you define the system environment variable `OPTIX_CACHE_PATH`, it will override the default product cache location and take precedence.
 
 ## See Also

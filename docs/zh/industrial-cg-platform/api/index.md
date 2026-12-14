@@ -22,11 +22,11 @@ API 参考涵盖五个领域的扩展：
 
 - C++ API 参考包含发生更改的源文件路径。
 - Python API 参考同时显示 `bpy` 访问路径和操作器 ID。
-- 此分支中的所有 API 表面都添加了前缀或命名空间，以避免与上游 Blender 的更改发生冲突。
+- 使用分支专有属性前请检查实际构建，例如 `hasattr(bpy.types, "ShaderNodeAtmosphereVolume")`。
 
 ## 上游兼容性
 
 这些添加的 API 旨在与 Blender 上游保持向前兼容：
 - 新的 RNA 属性使用标准的 Blender 属性注册模式。
 - 新的通道类型扩展了现有的 Cycles 通道枚举，而不会破坏现有通道。
-- `PROP_SEARCH_KEEP_ORDER` 标志是最小的 Blender 核心扩展，不影响现有的搜索行为。
+- `PROP_SEARCH_KEEP_ORDER` 使原生选择器保持 `Scene.view_layers` 的实际顺序。

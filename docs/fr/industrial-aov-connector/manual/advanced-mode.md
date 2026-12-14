@@ -21,12 +21,14 @@ Contrôle le codec de compression utilisé pour chaque classe de sortie.
 | **Codec** | **Description** |
 | :--- | :--- |
 | **ZIP** | Sans perte. Offre un bon taux de compression et des performances de lecture décentes. Le choix équilibré standard. |
-| **PIZ** | Sans perte. Taux de compression le plus élevé pour les images avec du grain ou du bruit, mais plus lent à lire/écrire. |
-| **RLE** | Sans perte. Le plus rapide pour les opérations de lecture et d'écriture, mais produit des fichiers nettement plus volumineux. |
-| **ZIPS** | Sans perte. Correspond au taux de compression de ZIP, mais permet une lecture jusqu'à 40 % plus rapide dans Nuke grâce à des structures de données à une seule ligne de balayage (scanline). Fortement recommandé. |
-| **PXR24** | Avec perte. Compresse les nombres flottants 32 bits en 24 bits. Non adapté pour les passes Cryptomatte, mais idéal pour réduire la taille des canaux de données utilitaires. |
-| **DWAA / B** | Avec perte. Taux de compression extrêmement élevés pour les rendus Beauty. DWAA fonctionne sur des groupes de blocs ; DWAB est optimisé pour les paquets de lignes de balayage (scanline). |
+| **PIZ** | Compression sans perte par ondelettes, souvent efficace sur le grain selon la taille des tuiles. |
+| **RLE** | Codage sans perte par répétitions, efficace sur les grands aplats. |
+| **ZIPS** | Sans perte, une ligne à la fois. ZIP regroupe 16 lignes. Mesurez la lecture sur la séquence réelle. |
+| **PXR24** | Arrondit les FLOAT à 24 bits et conserve les HALF et UINT. À éviter pour les identifiants Cryptomatte. |
+| **DWAA / DWAB** | Compression RVB avec perte par blocs de 32 ou 256 lignes respectivement. |
 | **NONE** | Non compressé. |
+
+[OpenEXR — Technical Introduction](https://openexr.com/en/latest/TechnicalIntroduction.html)
 
 > ⚠️ **Note :** Les fichiers EXR de Cryptomatte doivent utiliser des méthodes de compression **sans perte** (telles que ZIP, ZIPS ou PIZ) pour éviter la corruption des données.
 

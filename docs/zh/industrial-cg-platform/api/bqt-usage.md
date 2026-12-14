@@ -4,7 +4,7 @@ description: "Industrial CG Platform 将完整的生产级 PyQt/PySide6 运行�
 ---
 # bQt 集成与使用指南
 
-Industrial CG Platform 将完整的生产级 PyQt/PySide6 运行环境 (**bQt**) 直接作为系统扩展（System Extension）打包内置。这使得开发者能够在 Blender 内部编写丰富的基于 Qt 的高性能 UI 工具，而无需强迫艺术家手动安装 Python 包。
+Industrial CG Platform 通过系统扩展内置 bQt 和 PySide6。开发者可用它们编写 Qt 工具，艺术家无需自行安装 Python 包。
 
 本指南详细说明了在此 Blender 分支（Fork）中集成的底层架构、打包布局规则、独立安全环境配置，以及内置的 **ViewLayer 管理器** 插件中使用的各种高级软件工程设计模式。
 
@@ -50,35 +50,16 @@ graph TD
 
 ## 2. 基于会话的动态启用机制 (Session-Based Enablement)
 
-为了避免减慢 Blender 的开机启动速度，或在用户配置中写入过多持久设置，BQt 采用了**基于会话的动态启用**设计模式：
+内置扩展可以按会话启用。Windows 图形界面启动后，定时器可在首次点击前加载管理器扩展并初始化 bQt。Linux 与后台模式跳过这一步预加载。
 
 1. 运行时扩展在用户偏好设置（Preferences）中**默认不启用**。
 2. 在启动脚本中注册一个极轻量的桥接操作器（Bridge Operator）：`scripts/startup/bl_operators/blender_vfx_viewlayer_manager.py`。
-3. 当艺术家点击菜单栏按钮或通过空格键搜索启动工具时，该操作器会动态调用 `blender_vfx_qt.ensure_runtime()`，仅在**本次 Blender 会话生命周期内**动态启用系统扩展并拉起窗口，从而实现零开机开销。
+3. 在 Blender 图形界面调用已注册的操作器。它会定位系统扩展，打开或唤回管理器窗口。
 
-### 桥接操作器模板代码：
+### 从 Python 启动
 ```python
 import bpy
-
-class VFX_OT_show_viewlayer_manager(bpy.types.Operator):
-    """启动独立的 Qt ViewLayer 管理器"""
-    bl_idname = "wm.blender_vfx_viewlayer_manager_show"
-    bl_label = "ViewLayer Manager"
-    
-    def execute(self, context):
-        # 1. 导入 Fork 共享包装模块
-        from blender_vfx_qt import ensure_runtime
-        try:
-            # 2. 动态启用运行时扩展并获取 bQt 环境
-            bqt = ensure_runtime()
-            
-            # 3. 调用具体业务扩展的 manager 接口渲染窗口
-            from bl_ext.system.blender_vfx_viewlayer_manager.manager import show_manager
-            show_manager()
-            return {'FINISHED'}
-        except Exception as e:
-            self.report({'ERROR'}, f"无法启动 ViewLayer 管理器: {str(e)}")
-            return {'CANCELLED'}
+bpy.ops.wm.blender_vfx_viewlayer_manager_show()
 ```
 
 ---
@@ -121,7 +102,7 @@ def show_manager():
 本分支中默认以**安全独立窗口模式**启动 Qt 运行环境。该模式在 UI 响应度、键盘焦点捕获（Focus Integrity）上最为稳健，完全规避了将原生 Win32 视口句柄强制嵌入 Qt 窗口容器中时可能引发的随机崩溃。
 
 ### 核心环境变量设置
-在拉起 Qt 环境前，`blender_vfx_qt` 模块会默认配置以下环境变量：
+共享模块仅在环境变量未设置时写入以下默认值。
 
 * **`BQT_DISABLE_WRAP="1"`**：禁用将 Blender 视口嵌入到 Qt 布局框架中的行为。Qt 窗口将以完全独立的操作系统级原生窗口形式运行。
 * **`BQT_AUTO_ADD="0"`**：禁用 bQt 自动捕获并托管孤立的顶级 Qt 弹窗的行为，确保窗口父子级关系完全由开发者定义。
@@ -137,9 +118,9 @@ def show_manager():
 
 | 环境变量 | 默认值 | 允许的值 | 详细说明 |
 | :--- | :--- | :--- | :--- |
-| **`BQT_DISABLE_WRAP`** | `0` (未设置) | `1`, `0` | 设为 `1` 启用安全独立窗口模式，跳过复杂的视口容器嵌入。 |
-| **`BQT_AUTO_ADD`** | `1` (未设置) | `1`, `0` | 在共享包装器中被强制设为 `0`，防止误捕获其他原生悬浮窗。 |
-| **`BQT_DOCKABLE_WRAP`** | `1` (未设置) | `1`, `0` | 设为 `0` 保持 Widget 为干净的浮动小工具，而不是嵌入式面板。 |
+| **`BQT_DISABLE_WRAP`** | `1` | `1`, `0` | 设为 `1` 启用安全独立窗口模式，跳过复杂的视口容器嵌入。 |
+| **`BQT_AUTO_ADD`** | `0` | `1`, `0` | 在共享包装器中被强制设为 `0`，防止误捕获其他原生悬浮窗。 |
+| **`BQT_DOCKABLE_WRAP`** | `0` | `1`, `0` | 设为 `0` 保持 Widget 为干净的浮动小工具，而不是嵌入式面板。 |
 | **`BQT_MANAGE_FOREGROUND`** | `1` | `1`, `0` | 在 `BQT_DISABLE_WRAP="1"` 时生效。启用前后台可见性自动同步。 |
 | **`BQT_NO_STYLESHEET`** | `0` (未设置) | `1`, `0` | 设为 `1` 禁用内置的深色 Blender 风格样式表。 |
 | **`BQT_DISABLE_CLOSE_DIALOGUE`**| `0` (未设置) | `1`, `0` | 设为 `1` 关闭 Qt 侧自定义的退出确认弹窗，由 Blender 统一处理保存。 |

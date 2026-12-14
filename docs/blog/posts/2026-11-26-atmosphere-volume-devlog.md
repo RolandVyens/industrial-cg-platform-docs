@@ -1,5 +1,5 @@
 ---
-title: "Bringing Arnold-Style Atmosphere Volume to Cycles: 1,000-Light 4K Thin Beams, Interactive Viewport & Deep EXR"
+title: "Atmosphere Volume in Cycles: 1,000-Light 4K Thin Beams, Interactive Viewport & Deep EXR"
 description: "An engineering progress update on Industrial CG Platform's Atmosphere Volume node (90% complete): solving 1-degree spotlight fireflies, cutting 4K 1,000-light OptiX render times by 34–38%, measuring ~10–12 updates/s interactive viewport speed, and passing Nuke 14.1 Deep EXR acceptance."
 date: 2026-11-26
 category: engineering
@@ -12,7 +12,7 @@ editLink: false
 cover: "/blog/atmosphere-volume-4k-hero.webp"
 ---
 
-# Bringing Arnold-Style Atmosphere Volume to Cycles: 1,000-Light 4K Thin Beams, Interactive Viewport & Deep EXR
+# Atmosphere Volume in Cycles: 1,000-Light 4K Thin Beams, Interactive Viewport & Deep EXR
 
 ![4K 1,000-Light City Rendered with Atmosphere Volume on OptiX](/blog/atmosphere-volume-4k-hero.webp)
 
@@ -20,13 +20,13 @@ cover: "/blog/atmosphere-volume-4k-hero.webp"
 `Atmosphere Volume` is currently in **candidate verification** (not yet shipped in a public stable release). Track live milestone status on our [Feature Tracking Board](/en/feature-tracking).
 :::
 
-Lighting artists coming from Arnold to Blender Cycles often miss one deceptively simple tool: **`atmosphere_volume`**.
+How do you keep a one-degree spotlight beam visible across a city shot while moving lights in the viewport?
 
 In stock Blender, adding volumetric light beams ("God Rays") across an entire city or concert stage usually means plugging a `Volume Scatter` shader into the World output. That forces full-scene volumetric path tracing—expensive to evaluate, noisy on narrow spotlights, and painful to control in compositing.
 
-Over the past few months, we have been building an Arnold-style **`Atmosphere Volume`** World shader node and dedicated **`Atmosphere`** render pass directly inside Cycles. Today, the feature has reached **90% completion** after clearing three major engineering milestones:
+We built an **`Atmosphere Volume`** World shader node and a dedicated **`Atmosphere`** render pass in Cycles. At the time of this update, development had reached **90%**. Three tests shaped the design.
 
-1. **4K 1,000-Light Thin-Beam Quality & Speed**: On our 4K city benchmark (500 spotlights + 500 disk area lights), our OptiX prototype matched—and in seed stability outperformed—our local Arnold 7.2.4.1 AA 8 reference on razor-thin **1° spotlight beams**, while portable GPU culling cut 4K render time by **33.8%–37.8%**.
+1. **4K thin beams** — In our city scene with 500 spotlights and 500 disk area lights, the OptiX prototype kept two **1° beams** continuous across 200 rows. GPU culling reduced render time by **33.8%–37.8%** in this test.
 2. **Atmosphere Deep EXR Acceptance**: Across both our **5.2.5** and **5.3.1 pre-acceptance** release candidates, Atmosphere Deep passed Windows CPU/OptiX verification, 4K 1,000-light same-frame parity, and **Nuke 14.1v1** flattening and `DeepMerge` insertion checks.
 3. **Interactive Viewport Benchmark on 1,000 Lights**: On Windows OptiX, interactive viewport fog-toggle testing on the full 1,000-light city scene measured **~10–12 viewport updates per second** while orbiting/dragging with fog active.
 
@@ -36,7 +36,7 @@ Here is how the architecture works, the mathematical bug behind thin-beam firefl
 
 ## 1. First Principles: Why a Dedicated Camera-Primary Estimator
 
-Rather than treating full-scene `Volume Scatter` as something to brute-force with higher sample counts, `Atmosphere Volume` is built around the same pragmatic scope that makes Arnold's `atmosphere_volume` fast in production:
+The prototype concentrates its sampling on light scattered toward the camera. Three design choices keep the work manageable.
 
 * **Camera-Primary Single Scattering**: Each camera segment evaluates direct single scattering (`camera ray → atmosphere segment → local light`) with zero hidden multi-bounce volume explosion.
 * **Explicit Local Light Scope**: The estimator focuses strictly on lights with well-defined local geometry—**Point**, **Spot**, and **Area** lights—preserving Cycles' native light energy evaluation, inverse-square falloff, spot cone softening, area spread, and native camera pixel filters (such as Blackman-Harris).
@@ -77,9 +77,8 @@ Comparing the maximum pairwise relative RMS difference across three random seeds
 | Previous Cycles Prototype (512 spp) | 7.16% | 10.50% | — |
 | **New Cycles Sampling (128 spp)** | **1.41%** | **1.50%** | 1.01% / 0.93% |
 | **New Cycles Sampling (512 spp)** | **1.37%** | **1.46%** | 0.95% / 0.97% |
-| Local Arnold 7.2.4.1 AA 8 (64 camera spp) | 8.05% | 2.61% | 3.21% / 1.71% |
 
-Both beams stayed continuous across all `200 / 200` rows (~`1.20 px` width vs. Arnold's `~1.11 px`), and whole-frame 128-vs-512 spp linear Atmosphere RMS error dropped from **8.34% down to 3.86%**. *(Note: A high-sample Arnold AA 16 single-seed reference reaches `0.25% / 0.25%` along-beam fluctuation; Cycles and Arnold keep their own light scales and filters, so this comparison measures beam continuity, width, and seed stability.)*
+Both beams stayed continuous across all `200 / 200` rows at a width of about `1.20 px`. Across the whole frame, the linear Atmosphere RMS difference between 128 and 512 spp fell from **8.34% to 3.86%**.
 
 ---
 
@@ -152,7 +151,7 @@ flowchart LR
 Because `Atmosphere Volume` is still **in progress**, we want the remaining work and known boundaries to be completely transparent:
 
 * **Heterogeneous Local-Volume Pressure**: On an extreme 4096 spp local heterogeneous volume + fog insertion stress test, bounded K32 approximation showed a **`0.01131`** max transmittance error—documented as an expected K32 capacity tradeoff rather than hidden.
-* **Adaptive Sampling & Default Budget**: In early adaptive stress tests (`threshold = 0.1`, stopping at `32 spp`), thin-beam fluctuation rose above the Arnold AA 8 bar (`2.35% vs. 1.71%`). Finalizing the default `Samples per Light` budget and validating adaptive stopping in fog-dominated shots remain on our checklist.
+* **Adaptive sampling** — In an early stress test with `threshold = 0.1`, sampling stopped at `32 spp` and thin-beam fluctuation reached `2.35%`. We still needed to check the default `Samples per Light` budget and adaptive stopping on fog-heavy shots.
 * **Remaining GPU Backends, Denoising & Public Release**: While Windows OptiX interactive viewport fog toggling is verified (~10–12 updates/s on 1,000 lights), interactive/render performance on other supported GPU backends, large multi-light/area-light denoising and convergence qualification, 5.2.5 / 5.3.1 production branch merge, and final public release packaging are still pending.
 
 We will share a follow-up announcement as soon as `Atmosphere Volume` graduates from candidate verification into a public Industrial CG Platform release. Until then, you can follow live progress on the [Feature Tracking Board](/en/feature-tracking).

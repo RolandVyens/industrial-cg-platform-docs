@@ -16,17 +16,32 @@ This guide follows the current **Industrial CG Platform** Windows x64 Release bu
 | **Ninja** | 1.11+ | Validated default build generator |
 | **Git** | 2.30+ | With Git LFS enabled |
 | **OptiX SDK + NVIDIA Compiler Toolchain** | Per stock Blender build requirements | Required only when building Cycles OptiX GPU support (for OptiX PTX kernels) |
-| **Python** | 3.13 | Bundled automatically by Blender's precompiled dependencies |
+| **Python** | 3.13 | Install locally to restore dependencies before building. The Blender runtime has its own interpreter. |
 
 ## Clone & Fetch Dependencies
 
+The commands below use the full-history candidate branch. Check its [checkout notes](https://github.com/RolandVyens/industrial-cg-platform/blob/history/5.3.1/doc/readme/source-history.md) when changing branches. A source ZIP omits the Git history needed here.
+
 ```powershell
-git clone https://github.com/RolandVyens/industrial-cg-platform.git
-cd industrial-cg-platform
-make update
+$previousSmudge = $env:GIT_LFS_SKIP_SMUDGE
+try {
+    $env:GIT_LFS_SKIP_SMUDGE = '1'
+    git clone --branch history/5.3.1 https://github.com/RolandVyens/industrial-cg-platform.git
+    if ($LASTEXITCODE) { throw 'git clone failed' }
+} finally {
+    $env:GIT_LFS_SKIP_SMUDGE = $previousSmudge
+}
+Set-Location industrial-cg-platform
+git lfs install --local
+python build_files/utils/icp_restore_wheels.py
+if ($LASTEXITCODE) { throw 'Wheel restore failed' }
+git -c lfs.url=https://projects.blender.org/blender/blender.git/info/lfs lfs fetch --exclude="tests/**,release/extensions/system/blender_vfx_qt_runtime/wheels/**" https://projects.blender.org/blender/blender.git HEAD
+if ($LASTEXITCODE) { throw 'LFS fetch failed' }
+git lfs checkout
+.\make.bat update
 ```
 
-`make update` fetches the `lib/windows_x64` precompiled libraries from Blender's official dependency repository.
+The helper verifies the pinned Qt wheels from PyPI. The explicit LFS fetch restores Blender assets from upstream, excluding optional test data. `make.bat update` prepares matching `lib/windows_x64` dependencies. Avoid a plain `git lfs pull` against GitHub.
 
 ::: warning Git LFS Asset Check (Fresh Clone or Upstream Sync)
 After a fresh clone or upstream sync, verify that shipped assets are hydrated rather than Git LFS pointer stubs:
@@ -63,6 +78,12 @@ Build the **`install`** target directly rather than building only `blender`:
 ::: warning Why `ninja install` Matters
 Building only the `blender` target skips Cycles GPU kernel generation and full runtime packaging dependencies. Running `ninja -C build_release install` builds the entire dependency graph—including embedded splash assets (`splash.png.c`), `buildinfo`, and Cycles OptiX kernels—and installs the ready-to-run portable runtime into `install_release/`.
 :::
+
+For the [integrated MCP server](/en/industrial-cg-platform/features/mcp-server), install `uv` and run the packaging helper with Python 3.13 after `install`. The destination must be new. Keep an existing bundle intact and use a fresh install prefix for a rebuild.
+
+```powershell
+python build_files/utils/make_icp_mcp_bundle.py --output install_release/mcp
+```
 
 ## Post-Install Verification
 

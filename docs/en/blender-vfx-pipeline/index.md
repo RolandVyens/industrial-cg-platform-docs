@@ -17,7 +17,7 @@ A studio shot pipeline moves through six connected stages: **Plates & Camera Tra
 
 Where **Industrial CG Platform** fits—and what it does not try to replace:
 
-- **Versus stock Blender**: Stock Blender provides strong modeling, animation, and Cycles path-tracing foundations, but lacks native Deep EXR output, standard camera overscan rendering, per-light direct/indirect passes, and a multi-layer batch pass manager. Industrial CG Platform adds these directly at the renderer level while keeping full `.blend` compatibility.
+- **Compared with stock Blender** — ICP adds Deep EXR, EXR Overscan and per-lightgroup lobe passes in Cycles, plus a separate ViewLayer Manager.
 - **Versus shot, version, and asset managers (such as Blender_Plumber, Kitsu, or ShotGrid)**: Pipeline trackers manage tasks, file versions, and plate ingestion. Industrial CG Platform focuses on **rendering, pass organization, EXR data handoff, and color consistency**—complementing existing studio trackers rather than replacing them.
 
 ## 2. Platform Architecture: What Each Module Solves
@@ -60,14 +60,14 @@ You can pilot **Industrial CG Platform** on a single real shot without touching 
 1. **Verify workstation baseline** (see [Installation](/en/industrial-cg-platform/guide/installation)):
    - **OS**: Windows 10/11 x64 portable ZIP for stable releases. (A public **Linux Beta pre-release** built on Rocky Linux 8.10 is available for testing and feedback, not yet qualified as stable.)
    - **GPU**: NVIDIA RTX GPU with OptiX (recommended); CPU rendering is always available.
-   - **Memory & Storage**: 16 GB RAM minimum (32 GB+ recommended for multi-layer Deep EXR), ~1 GB extracted disk space.
+   - **Memory and disk** — Allow 16 GB of RAM, preferably 32 GB or more for multi-layer Deep shots, and 3 GB for the ZIP and extraction. Budget separately for renders.
 2. **Deploy side-by-side with stock Blender**: Extract the portable ZIP to any writable folder (e.g., `D:\Tools\IndustrialCGPlatform\`). The window title clearly displays `Blender <version> Industrial CG Platform`, and the default OptiX shader cache is isolated automatically so existing installs stay untouched.
-3. **Validate `.blend` interoperability**: Open an existing stock Blender production file, turn on Deep EXR, Overscan, and per-light passes on a test shot, save, and verify the file still opens cleanly in stock Blender (extra properties are preserved and safely ignored).
+3. Use a copy when exchanging `.blend` files between compatible Blender versions. Stock Blender lacks ICP nodes such as `Atmosphere Volume`. Rendering may differ, and saving in stock Blender can lose unsupported data. Keep the original ICP file.
 4. **Test the full Nuke round-trip**: Verify overscan framing in Nuke `Read`, 3D depth merging via `DeepRead` → `DeepMerge`, and one-click light reconstruction via Auto Light Shuffle.
 
 <figure class="doc-screenshot doc-screenshot--wide">
 <a href="/splash.webp" target="_blank" rel="noopener"><img src="/splash.webp" alt="Industrial CG Platform custom Blender VFX branch splash screen" loading="lazy"></a>
-<figcaption>Industrial CG Platform ships as a portable side-by-side distribution with clear branch branding and full .blend compatibility with stock Blender.</figcaption>
+<figcaption>Check the build name before opening a production file.</figcaption>
 </figure>
 
 ## 5. One Shot from Plates to Final Composite (High-Level Walkthrough)
@@ -93,7 +93,7 @@ For a full side-by-side feature table, fork rationale, compatibility boundaries,
 
 ### Can a studio test Industrial CG Platform alongside stock Blender?
 
-Yes. Industrial CG Platform distributes as a portable Windows x64 ZIP package with an isolated default OptiX cache path and full `.blend` compatibility with stock Blender. Set `BLENDER_USER_RESOURCES` before launch if you also want completely separate user preferences during evaluation.
+Extract the Windows ZIP into its own folder. The default OptiX cache is separate. To isolate preferences as well, set `BLENDER_USER_RESOURCES` to a dedicated directory before launch.
 
 ### What license is Industrial CG Platform released under?
 

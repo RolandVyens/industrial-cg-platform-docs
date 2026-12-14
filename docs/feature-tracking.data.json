@@ -33,8 +33,8 @@
         "en": {
           "titleHtml": "Real-Time World Light Fog (<code>Atmosphere Volume</code>)",
           "badge": "In Progress · Viewport & Deep Verified",
-          "descHtml": "An Arnold-style <code>Atmosphere Volume</code> World shader node and dedicated <code>Atmosphere</code> render pass for Cycles—generating volumetric light beams (God Rays) for point, spot, and area lights with native <strong>Deep EXR output</strong>, per-lightgroup routing into existing <code>Volume</code> / <code>Volume Direct</code> passes (wired in candidate), and intuitive density, scatter tint, attenuation, anisotropy, and per-light sampling controls.",
-          "progressLabel": "Development Progress (5.2.5 & 5.3 Combined Candidates Integrate Light Motion Blur, Constant Shutter & Light Tree with Atmosphere Volume/Deep — Passing 33 Native Tests & 183 CPU/OptiX Flat & Deep Checks; 5.2.5 Sun Fog Scattering Passed Build, 39 Native Tests, CPU/OptiX Flat & Deep, Nuke Deep Insert & 4K 1,000-Light+Sun Preview — ~0.6% No-Sun Overhead, ~5.59% Cost for Adding 1 Sun, Emissive Meshes Excluded; Code Reliability Improved & Preparing for Release; Final 5.3.1 Base, Mainline Merge & Public Release Pending)",
+          "descHtml": "The Cycles <code>Atmosphere Volume</code> World shader adds light beams and distance absorption. The candidate supports Point, Spot, Area and Sun lights, procedural Density and Color, a separate <code>Atmosphere</code> pass, lightgroup volume passes and Deep EXR.",
+          "progressLabel": "The 5.2.5 and 5.3.1 candidates include Sun lighting, moving lights and Deep output. Windows CPU and OptiX checks include Nuke flattening and depth insertion. Weak, heavily occluded lights may require more samples. Public release is pending.",
           "milestones": [
             {
               "done": true,
@@ -50,7 +50,7 @@
             },
             {
               "done": true,
-              "html": "Original 4K 1,000-Light Scene Passed 128/512 spp OptiX Prototype Quality Acceptance (Thin-Beam Stability Matching Arnold AA 8 Reference)"
+              "html": "Tested thin-beam stability at 128 and 512 spp in the original 4K scene with 1,000 lights on OptiX"
             },
             {
               "done": true,
@@ -81,8 +81,8 @@
         "zh": {
           "titleHtml": "实时世界灯光雾 (<code>Atmosphere Volume</code>)",
           "badge": "视口与 Deep 已验证 · In Progress",
-          "descHtml": "Cycles 世界着色器中的实时灯光雾（<code>Atmosphere Volume</code>）节点与独立 <code>Atmosphere</code> 渲染通道：点光源、聚光灯与面光源均可生成体积光束（丁达尔光 / God Rays），原生支持 <strong>Deep EXR 深度输出</strong>（候选版已接通雾光按灯组输出至现有 <code>Volume</code> / <code>Volume Direct</code> 通道），并提供直观的浓度、散射染色、吸收衰减、各向异性与逐灯采样控制。",
-          "progressLabel": "当前研发进度（5.2.5 与 5.3 双线组合候选已接入灯光运动模糊、Constant 快门与 Light Tree 并各通过 33 项原生测试与 183 份 CPU / OptiX 平面及 Deep 验证；5.2.5 Sun 太阳光雾散射已完成构建、39 项原生测试、CPU / OptiX 平面与 Deep、Nuke 插片及原始千灯 4K 加 Sun 实图验证——无 Sun 计时净增约 0.6%，增加 1 盏 Sun 成本约 5.59%，强遮挡场景仍存在弱灯组噪声权衡且不含发光网格；已进一步提升代码可靠性，准备发布；正式 5.3.1 基底、主线合入与公开发布仍待完成）",
+          "descHtml": "Cycles 世界着色器节点 <code>Atmosphere Volume</code> 可生成体积光束与距离吸收效果。候选版支持 Point、Spot、Area 和 Sun，支持程序化 Density 与 Color、独立 <code>Atmosphere</code> 通道、灯光组体积通道及 Deep EXR。",
+          "progressLabel": "5.2.5 与 5.3.1 候选版已接入 Sun、运动灯光与 Deep 输出。Windows CPU 和 OptiX 样例已做 Nuke 展平和插片检查。强遮挡下的弱光可能需要更高采样。尚待公开发布。",
           "milestones": [
             {
               "done": true,
@@ -98,7 +98,7 @@
             },
             {
               "done": true,
-              "html": "原始 4K 千灯场景通过 128/512 spp OptiX 原型画质验收，细光束稳定性达到 Arnold AA 8 对照水平"
+              "html": "在原始 4K 千灯场景中用 OptiX 验证 128 和 512 spp 下的细光束稳定性"
             },
             {
               "done": true,
@@ -129,8 +129,8 @@
         "fr": {
           "titleHtml": "Brouillard lumineux mondial en temps réel (<code>Atmosphere Volume</code>)",
           "badge": "En cours · Viewport & Deep validés",
-          "descHtml": "Nœud de shader mondial <code>Atmosphere Volume</code> (inspiré d'Arnold) et passe dédiée <code>Atmosphere</code> pour Cycles : génère des faisceaux volumétriques (God Rays) pour les lumières ponctuelles, spots et zones avec <strong>sortie Deep EXR native</strong>, routage du brouillard par groupe de lumières vers les passes <code>Volume</code> / <code>Volume Direct</code> existantes (intégré au candidat), ainsi que des contrôles intuitifs de densité, teinte de diffusion, atténuation, anisotropie et échantillonnage par lumière.",
-          "progressLabel": "Progression (Les candidats combinés 5.2.5 et 5.3 intègrent le flou de mouvement des lumières, l'obturateur Constant et Light Tree avec Atmosphere Volume/Deep — 33 tests natifs et 183 sorties CPU / OptiX planes et Deep validés ; la diffusion atmosphérique Sun sur 5.2.5 est validée par 39 tests natifs, sorties CPU / OptiX planes et Deep, insertion Nuke et aperçu 4K à 1 000 lumières + Sun — surcoût ~0,6 % sans Sun, ~5,59 % pour 1 Sun, maillages émissifs exclus ; fiabilité du code renforcée en vue de la publication ; base 5.3.1, fusion et publication officielle en attente)",
+          "descHtml": "Le nœud World <code>Atmosphere Volume</code> de Cycles produit des faisceaux et une absorption selon la distance. La version candidate gère Point, Spot, Area et Sun, les entrées procédurales Density et Color, la passe <code>Atmosphere</code>, les passes de volume par groupe et le Deep EXR.",
+          "progressLabel": "Les versions candidates 5.2.5 et 5.3.1 intègrent Sun, les lumières animées et la sortie Deep. Les tests Windows CPU et OptiX incluent la mise à plat et l’insertion dans Nuke. Les sources faibles très occultées peuvent demander plus d’échantillons. Publication en attente.",
           "milestones": [
             {
               "done": true,
@@ -146,7 +146,7 @@
             },
             {
               "done": true,
-              "html": "Validation qualité du prototype OptiX 128/512 spp sur scène 4K à 1 000 lumières (stabilité des faisceaux fins au niveau de référence Arnold AA 8)"
+              "html": "Stabilité des faisceaux fins vérifiée sous OptiX à 128 et 512 spp sur la scène 4K à 1 000 lumières"
             },
             {
               "done": true,
@@ -1205,21 +1205,21 @@
           "titleHtml": "Light Motion Blur",
           "badge": "In Progress · Combined Candidate Verified",
           "descHtml": "Addresses stock Cycles' limitation where lights remain stationary in world coordinates during a frame—enabling world-space light motion interpolation across the shutter interval so moving or camera-attached lights produce accurate motion blur. Ported from <strong>Blender QCycles</strong> (credit: <code>qishao176</code>).",
-          "progressLabel": "Development Progress (Full Light Motion Blur, Constant Shutter, Light Tree & Review Fixes Backported to 5.2.5 and Verified on Both 5.2.5 & 5.3 Combined Candidates — Each Passing Matching Build, 33 Native Tests & 183 Bounded CPU / OptiX Output Checks, Plus Moving-Light-in-Fog & CPU Deep Layout Fixes; Code Reliability Improved & Preparing for Release; Official 5.3.1 Base, Manual UI/Viewport Testing, Final Packaging, Mainline Merge & Release Pending)",
+          "progressLabel": "The 5.2.5 and 5.3.1 candidates include Light Tree, Constant shutter sampling and animated lights in Atmosphere Volume. Public release is pending.",
           "milestones": []
         },
         "zh": {
           "titleHtml": "灯光 Motion Blur (<code>Light Motion Blur</code>)",
           "badge": "双线组合候选已验证 · In Progress",
           "descHtml": "解决原版 Cycles 运动模糊未计算灯光在世界坐标中位移的问题（当前帧渲染期间灯光保持静止，导致随相机或载具同步移动的灯光产生错误拖影），在快门区间内支持灯光世界空间运动插值。移植自 <strong>Blender QCycles</strong>（Credit：<code>qishao176</code>）。",
-          "progressLabel": "当前研发进度（已将完整灯光运动模糊、Constant 快门、Light Tree 及评审修复回移至 5.2.5，并在 5.2.5 与 5.3 两条组合候选上通过匹配构建、33 项原生测试及 183 份 CPU / OptiX 有界输出验收，同时修复雾中运动灯时间/尺寸支持及 CPU Deep 记录布局冲突；已进一步提升代码可靠性，准备发布；官方 5.3.1 基底、人工 UI / 视口测试、最终安装包及主线合入发布仍待完成）",
+          "progressLabel": "5.2.5 与 5.3.1 候选版已接入 Light Tree、Constant 快门采样和 Atmosphere Volume 中的运动灯光，尚待公开发布。",
           "milestones": []
         },
         "fr": {
           "titleHtml": "Flou de mouvement des lumières (<code>Light Motion Blur</code>)",
           "badge": "En cours · Candidats combinés validés",
           "descHtml": "Corrige la limitation de Cycles standard où les lumières restent fixes en coordonnées monde durant l'obturation — prenant en charge l'interpolation du mouvement des lumières dans l'espace monde sur l'intervalle d'obturation pour éviter tout flou erroné lorsque les lumières se déplacent ou suivent la caméra. Porté depuis <strong>Blender QCycles</strong> (crédit : <code>qishao176</code>).",
-          "progressLabel": "Progression (Flou de mouvement des lumières complet, obturateur Constant, Light Tree et correctifs de revue rétroportés sur 5.2.5 et validés sur les candidats combinés 5.2.5 et 5.3 — chacun validé par compilation correspondante, 33 tests natifs et 183 sorties CPU / OptiX bornées, avec correctifs lumières mobiles dans le brouillard et mise en page CPU Deep ; fiabilité du code renforcée en vue de la publication ; base officielle 5.3.1, tests UI/viewport manuels, empaquetage final, fusion et publication en attente)",
+          "progressLabel": "Les versions candidates 5.2.5 et 5.3.1 gèrent Light Tree, l’obturateur Constant et les sources animées dans Atmosphere Volume. Publication en attente.",
           "milestones": []
         }
       }

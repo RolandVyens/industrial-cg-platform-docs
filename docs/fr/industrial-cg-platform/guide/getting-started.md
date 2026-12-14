@@ -13,7 +13,7 @@ description: "Démarrez avec Industrial CG Platform, un fork VFX de Blender offi
 
 Il ne s'agit pas d'un fork Blender généraliste avec des ajouts aléatoires. C'est une plateforme Blender orientée production pour les studios VFX, les artistes, les directeurs techniques (TD), les développeurs de pipeline et les petites équipes qui ont besoin d'un comportement de rendu de style VFX directement dans une chaîne d'outils basée sur Blender.
 
-Industrial CG Platform est basé sur **Blender officiel** et la branche est nommée `industrial-cg-platform`.
+Les versions candidates ajoutent [Atmosphere Volume](/fr/industrial-cg-platform/features/atmosphere-volume), [Light Motion Blur](/fr/industrial-cg-platform/features/light-motion-blur) et le [serveur MCP intégré](/fr/industrial-cg-platform/features/mcp-server). Consultez les [notes de version](/fr/industrial-cg-platform/releases/) du paquet téléchargé.
 
 ## À qui s'adresse-t-il ?
 
@@ -40,7 +40,7 @@ Industrial CG Platform est destiné aux :
 
 ## Comment diffère-t-il de Blender standard ?
 
-- **Compatibilité totale** — Les fichiers `.blend` créés dans Industrial CG Platform sont compatibles avec Blender officiel. Les fonctionnalités personnalisées ne seront tout simplement pas disponibles lorsqu'elles sont ouvertes dans Blender officiel.
+- Travaillez sur une copie du `.blend` entre versions compatibles. Blender officiel ne dispose pas de certains nœuds ICP comme `Atmosphere Volume`. Le rendu peut changer et un nouvel enregistrement peut perdre des données. Conservez l’original ICP.
 - **Mêmes noms d'exécutables** — L'exécutable s'appelle toujours `blender.exe` et utilise la même structure de répertoire de configuration.
 - **Suffixe de branche** — Le titre de la fenêtre affiche `Blender <version> Industrial CG Platform` pour le distinguer de Blender standard.
 - **Windows x64 stable + Linux Bêta** — Les versions stables actuelles sont distribuées en archives ZIP Windows x64. Une préversion publique Linux Bêta (base Rocky Linux 8.10 / EL8) est disponible pour tests et retours.

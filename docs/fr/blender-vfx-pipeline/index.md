@@ -17,7 +17,7 @@ Un pipeline de plan VFX en studio s'articule autour de six étapes liées : **To
 
 Le rôle précis d'**Industrial CG Platform** — et ce qu'il ne cherche pas à remplacer :
 
-- **Par rapport à Blender officiel** : Blender officiel offre une base solide de modélisation, d'animation et de rendu Cycles, mais ne dispose ni de sortie Deep EXR native, ni de rendu hors-champ standard, ni de passes directes/indirectes par lumière, ni d'un gestionnaire multicouche par lots. Industrial CG Platform ajoute ces fonctions directement au cœur du moteur tout en conservant une compatibilité `.blend` totale.
+- **Par rapport à Blender officiel** — ICP ajoute Deep EXR, EXR Overscan et les passes par groupe de lumières à Cycles, ainsi qu’un gestionnaire de ViewLayers.
 - **Par rapport aux outils de suivi de plans et d'assets (Blender_Plumber, Kitsu, ShotGrid)** : les gestionnaires de production pilotent les tâches, les versions et l'ingestion des plans. Industrial CG Platform agit sur la **couche rendu, passes, passation EXR et cohérence couleur** — il complète donc les outils de suivi existants sans les remplacer.
 
 ## 2. Architecture de la plateforme : ce que résout chaque module
@@ -60,14 +60,14 @@ Vous pouvez tester **Industrial CG Platform** sur un seul plan réel sans pertur
 1. **Vérifier le socle matériel et système** (voir [Installation](/fr/industrial-cg-platform/guide/installation)) :
    - **OS** : archive ZIP portable Windows 10/11 x64 pour les versions stables. (Une **préversion publique Linux Bêta** compilée sur Rocky Linux 8.10 est disponible pour tests et retours, non encore qualifiée stable.)
    - **GPU** : carte NVIDIA RTX avec OptiX recommandée ; le rendu CPU reste toujours disponible.
-   - **Mémoire et disque** : 16 Go de RAM minimum (32 Go+ recommandés pour le Deep EXR multicouche), environ 1 Go d'espace disque extrait.
+   - **Mémoire et disque** — Prévoyez 16 Go de RAM, de préférence 32 Go ou plus en Deep multicouche, et 3 Go pour le ZIP et son extraction. Ajoutez la place des rendus.
 2. **Déployer côte à côte avec Blender officiel** : extrayez le ZIP portable dans un dossier accessible en écriture (ex. `D:\Tools\IndustrialCGPlatform\`). Le titre de fenêtre indique clairement `Blender <version> Industrial CG Platform` et le cache OptiX par défaut est isolé automatiquement.
-3. **Valider l'interopérabilité `.blend`** : ouvrez un fichier de production Blender officiel existant, activez Deep EXR, Overscan et les passes par lumière sur un plan test, enregistrez et vérifiez que le fichier s'ouvre toujours proprement dans Blender officiel (les propriétés étendues sont conservées et ignorées sans erreur).
+3. Travaillez sur une copie du `.blend` entre versions compatibles. Blender officiel ne dispose pas de certains nœuds ICP comme `Atmosphere Volume`. Le rendu peut changer et un nouvel enregistrement peut perdre des données. Conservez l’original ICP.
 4. **Tester l'aller-retour complet avec Nuke** : vérifiez le cadrage hors-champ dans `Read`, la fusion 3D via `DeepRead` → `DeepMerge` et la reconstruction lumineuse via Auto Light Shuffle.
 
 <figure class="doc-screenshot doc-screenshot--wide">
 <a href="/splash.webp" target="_blank" rel="noopener"><img src="/splash.webp" alt="Écran de démarrage personnalisé de la branche VFX Blender Industrial CG Platform" loading="lazy"></a>
-<figcaption>Industrial CG Platform est livré en archive portable côte à côte, avec une identification claire et une compatibilité .blend complète avec Blender officiel.</figcaption>
+<figcaption>Vérifiez le nom de la version avant d’ouvrir un fichier de production.</figcaption>
 </figure>
 
 ## 5. Un plan du tournage au compositing final (vue d'ensemble)
@@ -93,7 +93,7 @@ Pour le tableau comparatif complet, les raisons du fork, les limites de compatib
 
 ### Un studio peut-il tester Industrial CG Platform en parallèle de Blender officiel ?
 
-Oui. Industrial CG Platform est distribué sous forme d'archive ZIP portable Windows x64 dotée d'un cache OptiX isolé par défaut et d'une compatibilité `.blend` complète avec Blender officiel. Définissez `BLENDER_USER_RESOURCES` avant le lancement si vous souhaitez également isoler entièrement les préférences utilisateur.
+Décompressez le ZIP Windows dans un dossier distinct. Le cache OptiX est séparé par défaut. Pour isoler aussi les préférences, définissez `BLENDER_USER_RESOURCES` avant le lancement.
 
 ### Sous quelle licence est distribué Industrial CG Platform ?
 

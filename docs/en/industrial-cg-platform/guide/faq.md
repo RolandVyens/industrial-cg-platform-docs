@@ -12,11 +12,11 @@ No. Industrial CG Platform is a community-maintained fork of Blender. It is not 
 
 ### Are `.blend` files compatible with stock Blender?
 
-Yes. Files created in Industrial CG Platform can be opened in stock Blender. Custom features (Deep EXR, lightgroup lobe passes, etc.) will simply not be available — the data is preserved but ignored. For a complete feature-by-feature comparison and boundaries, see [Industrial CG Platform vs Stock Blender](/en/vs-stock-blender/).
+Use a copy when exchanging `.blend` files between compatible Blender versions. Stock Blender lacks ICP nodes such as `Atmosphere Volume`. Rendering may differ, and saving in stock Blender can lose unsupported data. Keep the original ICP file.
 
 ### How often do you merge upstream Blender changes?
 
-The `vfx-rendering-branch` staging branch regularly intakes changes from Blender `origin/main`. Merges are validated before being synchronized into the `industrial-cg-platform` mainline.
+There is no fixed public merge schedule. Check the [release notes](/en/industrial-cg-platform/releases/) and run `blender.exe --version` to identify the Blender version and build hash for a shot.
 
 ### Can I use my existing Blender add-ons?
 
@@ -35,7 +35,7 @@ Yes. Deep EXR, lightgroup lobe passes, and shadow color all work on CPU and Opti
 
 ### How much overhead do lightgroup lobe passes add?
 
-The lobe passes add minimal render time overhead. The primary cost is increased output file size (more EXR layers). The aggregate balance computation happens during the existing light integration path.
+Additional passes require memory and output bandwidth. Measure the same frame with the same samples and include EXR writing in the comparison. Enable only the groups and components needed in compositing.
 
 ## ViewLayer Manager
 

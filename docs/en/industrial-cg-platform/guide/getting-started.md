@@ -13,7 +13,7 @@ description: "Get started with Industrial CG Platform, a VFX fork of stock Blend
 
 It is not a general Blender fork with random extras. It is a production-oriented Blender platform for VFX studios, artists, TDs, pipeline developers, and small teams who need VFX-style rendering behavior directly inside a Blender-based toolchain.
 
-Industrial CG Platform is built on **stock Blender** and the branch is named `industrial-cg-platform`.
+The candidate builds add [Atmosphere Volume](/en/industrial-cg-platform/features/atmosphere-volume), [Light Motion Blur](/en/industrial-cg-platform/features/light-motion-blur) and the [bundled MCP server](/en/industrial-cg-platform/features/mcp-server). Check [Releases](/en/industrial-cg-platform/releases/) for the features available in your download.
 
 ## Who Is It For?
 
@@ -40,7 +40,7 @@ Industrial CG Platform is intended for:
 
 ## How It Differs from Stock Blender
 
-- **Full compatibility** — `.blend` files created in Industrial CG Platform are compatible with stock Blender. Custom features simply won't be available when opened in stock Blender.
+- Use a copy when exchanging `.blend` files between compatible Blender versions. Stock Blender lacks ICP nodes such as `Atmosphere Volume`. Rendering may differ, and saving in stock Blender can lose unsupported data. Keep the original ICP file.
 - **Same executable names** — The executable is still called `blender.exe` and uses the same config directory structure.
 - **Branch suffix** — The window title shows `Blender <version> Industrial CG Platform` to distinguish it from stock Blender.
 - **Windows x64 stable + Linux Beta** — Current stable releases are Windows x64 ZIP packages. A public Linux Beta pre-release (Rocky Linux 8.10 / EL8 baseline) is available for testing and feedback.

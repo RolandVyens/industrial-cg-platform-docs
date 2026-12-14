@@ -24,14 +24,15 @@ faq: true
 | **[ViewLayer 管理器](/zh/industrial-cg-platform/features/viewlayer-manager)** | 需在属性面板逐层手动勾选通道，无内置批量预设管理器（基础批处理需自行写 Python 脚本）。 | 独立 Qt 窗口集中管理 ViewLayer、渲染通道、Shader AOV 与灯光组，支持多图层一键套用批量预设。 |
 | **[内置 Qt 运行时 (bQt)](/zh/industrial-cg-platform/api/bqt-usage)** | 原版 Blender 未内置 Qt 集成（需手动配置第三方 Python 包与事件循环）。 | 运行时内置 Qt 6（通过 bQt 系统扩展集成），开箱驱动 ViewLayer 管理器及工作室 Qt 工具。 |
 
+候选版新增[实时大气灯光雾](/zh/industrial-cg-platform/features/atmosphere-volume)、[灯光运动模糊修复](/zh/industrial-cg-platform/features/light-motion-blur)和[内置 MCP Server](/zh/industrial-cg-platform/features/mcp-server)。公开下载包的功能请以[发布说明](/zh/industrial-cg-platform/releases/)为准。
 ## 2. 为什么必须做成分支，而不是普通插件？
 
 Blender 的 Python API 很适合搭建界面、场景批处理或合成器连线，但它无法改写 Cycles 追踪光线的方式、积分器累加渲染通道的逻辑、OpenEXR 深度/画幅元数据的写出，也无法自带一套免配置的 Qt 运行时。Industrial CG Platform 的所有扩展都落在分支层面，原因如下：
 
 - **Cycles 内核与通道系统**：
-  - **原生 Deep EXR** 必须在路径追踪阶段记录逐采样深度，在 `KernelFilm` 中管理分块深度采样预算，并通过 OpenEXR 深度接口直接写出（`PASS_DEEP_COMBINED`、`PASS_DEEP_POSITION`）。
+  - **Deep EXR** 在追踪中记录深度区间，按深度扫描线写入。通过输出文件格式启用。
   - **材质通道灯光 AOV** 需要在 Cycles 积分器内部按灯光组实时累加 Direct/Indirect 漫反射、高光、透射与体积贡献（`lightgroup_split_index`、`film_write_lightgroup_split_pass`），同时保证所有分量加回 Beauty 时的能量守恒。
-  - **Shadow Color** 在积分器的阴影求值路径中读取 `KernelLight.shadow_color` 与 `KernelBackground.shadow_color` 字段，实现对单灯和世界阴影的独立着色。
+  - **Shadow Color** 在阴影计算中读取灯光和 World 背景光的 `KernelLight.shadow_color`。
   - **EXR Overscan** 由 Cycles 直接渲染超出标准成片框的边缘像素，并按 OpenEXR 规范写出 `displayWindow` 与扩展后的 `dataWindow`，不改变镜头焦距与构图。
 - **内置 Qt (bQt) 运行时**：
   - 将 **Qt 6**（`PySide6` + `bqt`）作为系统扩展直接打包进发行版，并配合按会话动态启用与独立窗口安全模式，才能让 **ViewLayer 管理器** 等工具零配置稳定运行，无需艺术家手动安装 Python wheel。
@@ -42,9 +43,9 @@ Blender 的 Python API 很适合搭建界面、场景批处理或合成器连线
 
 Industrial CG Platform 紧跟上游原版 Blender，让工作室可以在不破坏既有资产的前提下评估与部署：
 
-- **`.blend` 工程双向兼容**：与原版 Blender 双向兼容。在 Industrial CG Platform 中保存的 `.blend` 文件可以直接在原版 Blender 中正常打开——Deep EXR、EXR Overscan、Shadow Color、材质通道灯光 AOV 等扩展属性会被安全保留并自动忽略。
-- **与原版并行共存**：Windows x64 稳定版以绿色便携 ZIP 包分发，沿用标准 `blender.exe` 可执行文件名，窗口标题明确标识为 `Blender <版本号> Industrial CG Platform`。默认 OptiX 着色器缓存已自动隔离（`%USERPROFILE%\AppData\Local\IndustrialCGPlatform\Cache\OptiX\optix7cache.db`）。用户配置默认与原版 Blender 共用标准配置目录，如需完全隔离，启动前设置 `BLENDER_USER_RESOURCES` 或使用 `--factory-startup` 即可。
-- **稳定版与系统**：支持 **Windows 10/11 x64**（绿色 ZIP 包，解压约占 1 GB）。当前稳定版与 LTS 版本详见 [安装指南](/zh/industrial-cg-platform/guide/installation) 与 [版本发布记录](/zh/industrial-cg-platform/releases/)。
+- 在兼容版本间交换 `.blend` 时请使用副本。原版 Blender 缺少 `Atmosphere Volume` 等 ICP 节点，渲染结果可能不同，回存还可能丢失不支持的数据。请保留 ICP 原工程。
+- 将 Windows ZIP 解压到独立目录。默认 OptiX 缓存已隔离。如需隔离偏好设置，请在启动前将 `BLENDER_USER_RESOURCES` 设为专用目录。
+- **稳定版** — Windows 10/11 x64。详见[安装指南](/zh/industrial-cg-platform/guide/installation)与[版本下载](/zh/industrial-cg-platform/releases/)。
 - **渲染后端**：仅支持 **NVIDIA RTX OptiX**（推荐）与 **CPU** 两种渲染后端。所有扩展功能（Deep EXR、材质通道灯光 AOV、Shadow Color、EXR Overscan）均同时支持 OptiX 与 CPU。
 - **内存要求**：**16 GB 最低，32 GB 推荐**（与 [安装指南](/zh/industrial-cg-platform/guide/installation) 保持一致）。
 - **Linux 支持状态**：已发布基于 Rocky Linux 8.10（EL8 基线，glibc 2.28+）的公开 **Linux Beta 预发布版** 供测试与反馈。它**尚未作为稳定版交付**——原生 Linux GPU/OptiX、HIP/ROCm 及 Wayland 验收仍在进行中，最新进展见 [开发追踪](/zh/feature-tracking)。
@@ -65,7 +66,7 @@ Industrial CG Platform 的定位非常克制。符合以下情况时，直接使
 
 ### 同一个 `.blend` 文件可以在 Industrial CG Platform 和原版 Blender 里两边打开吗？
 
-可以。在 Industrial CG Platform 中创建和保存的 `.blend` 文件可以在原版 Blender 中正常打开，原版 Blender 的工程也能直接在 Industrial CG Platform 中打开。分支新增的属性（如 Deep EXR、EXR Overscan、Shadow Color、材质通道灯光 AOV 开关）会被保留在文件里，在原版中只是被安全忽略。
+在兼容版本间交换 `.blend` 时请使用副本。原版 Blender 缺少 `Atmosphere Volume` 等 ICP 节点，渲染结果可能不同，回存还可能丢失不支持的数据。请保留 ICP 原工程。
 
 ### 它是独立安装的吗？能不能和原版 Blender 并行共存？
 

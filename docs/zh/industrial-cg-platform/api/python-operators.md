@@ -13,7 +13,7 @@ description: "本页记录了 Industrial CG Platform 添加到 Blender 的 Pytho
 | 属性 | 值 |
 | --- | --- |
 | **操作器 ID** | `wm.blender_vfx_viewlayer_manager_show` |
-| **标签** | `ViewLayer Manager` |
+| **标签** | `Open ViewLayer Manager` |
 | **描述** | 打开或将 ViewLayer 管理器窗口置于最前 |
 | **类别** | Window Manager |
 
@@ -39,6 +39,10 @@ scripts/startup/bl_operators/blender_vfx_viewlayer_manager.py
 scripts/startup/bl_ui/space_topbar.py
 ```
 
+### `wm.icp_mcp`
+
+在候选版中，`bpy.ops.wm.icp_mcp(action="CONFIGURE")` 会打开 [MCP 配置窗口](/zh/industrial-cg-platform/features/mcp-server)。其他操作包括 `START`、`STOP`、`CHECK`、`COPY` 和 `INSTALL`。客户端标识为 `claude`、`cursor`、`vscode` 和 `codex`。
+
 ## 共享 Qt 运行时 API
 
 位于 `scripts/modules/blender_vfx_qt` 的共享 Qt 运行时包装器模块提供以下公共 API：
@@ -57,7 +61,7 @@ ensure_runtime()  # 启用运行时扩展并导入 PySide6
 - 如果尚未启用，则启用 `blender_vfx_qt_runtime` 系统扩展。
 - 将捆绑的 wheels（BQt、PySide6 等）安装到会话的 Python 路径中。
 - 设置安全模式环境变量：`BQT_DISABLE_WRAP=1`, `BQT_AUTO_ADD=0` 等。
-- 每个会话只运行一次设置；后续调用为空操作。
+- 后续调用会复用运行时并检查包来源。提前导入外部 PySide6 可能触发 `RuntimeError`。
 
 ### `blender_vfx_qt.present_window(widget)`
 
@@ -84,13 +88,18 @@ present_window(my_window_instance)
 使用字典缓存与工厂函数创建或显示单例 Qt 窗口，以确保在 Blender 运行会话中只有一个窗口实例处于活动状态。
 
 ```python
-from blender_vfx_qt import show_unique_window
-from blender_vfx_viewlayer_manager.window import ViewLayerManagerWindow
+from blender_vfx_qt import ensure_runtime, show_unique_window
+
+bqt = ensure_runtime()
+from PySide6.QtWidgets import QDialog
 
 _window_cache = {"value": None}
 
 def factory():
-    window = ViewLayerManagerWindow()
+    window = QDialog()
+    window.setObjectName("ICPExampleDialog")
+    window.setWindowTitle("ICP Example")
+    bqt.add(window, unique=True)
     return window
 
 show_unique_window(_window_cache, factory)
@@ -128,7 +137,7 @@ if qt_window_is_alive(my_window):
 
 ## 捆绑的运行时栈
 
-Qt 运行时由以下捆绑的 wheels 提供：
+下表列出 Windows 包的依赖。Linux 候选版使用单独的 X11 bQt 构建及 Qt 6.9.3 依赖包。
 
 | 包名 | 版本 | 许可证 |
 | --- | --- | --- |

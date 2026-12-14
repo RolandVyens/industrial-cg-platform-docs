@@ -1,11 +1,11 @@
 ---
 title: Industrial CG Platform 专属 Blender MCP 服务 (icp-blender-mcp)
-description: "了解如何使用 icp-blender-mcp 将 AI 助手直接接入 Blender Industrial CG Platform，内置完整 ICP Python API 文档、平台能力诊断、实时 TCP 交互与后台 CLI 工具。"
+description: "使用 Industrial CG Platform 内置 MCP 菜单连接 AI 客户端，核对实际连接的 Blender 构建，并区分实时操作和后台文件检查。"
 cover: "/features/mcp-server.webp"
 ---
 # 专属 MCP 服务 (`icp-blender-mcp`)
 
-<Badge type="tip" text="已发布" />
+<Badge type="warning" text="候选版" />
 
 ## 功能介绍
 
@@ -19,51 +19,27 @@ MCP Client  <== MCP / stdio ==>  icp-blender-mcp  <== TCP socket ==>  Blender IC
 
 ## 核心优势
 
-- **原生内置 ICP 完整 API 与指令** — 完整打包 Industrial CG Platform 的 Python API 参考文档（涵盖 Deep EXR、EXR Overscan、实时大气灯光雾 `Atmosphere Volume`、灯光运动模糊、Shadow Color、材质通道灯光 AOV）以及面向 ICP 的专用 LLM 提示指令（`prompts.yml`）。
+- **API 检索** — 执行脚本前，可以先查询平台 Python 属性与 Blender 手册。
 - **内置 ICP 环境诊断工具** — 提供 `get_icp_environment_info`（实时）与 `get_icp_environment_info_for_cli`（后台），一键检测当前连接的 Industrial CG Platform 运行时、各 ICP 特性可用状态、bQt 状态及当前场景配置。
 - **同时支持实时窗口与后台 CLI** — 通过本地 TCP Socket 与正在运行的 Blender 窗口实时联动，或通过 `BLENDER_PATH` 调用 `*_for_cli` 工具在后台直接分析或操作 `.blend` 工程。
-- **轻量、可控的双组件架构** — 由独立 MCP Python 包与随分支捆绑的 Blender 扩展插件组成，支持偏好设置内配置监听地址/端口、可选自启动、活跃/空闲轮询频率与超时断连保护。
+- **内置服务端** — 集成包已包含桥接插件、Server 和 Python 依赖，无需单独执行 `pip install`。
 
 ## 安装与配置
 
-### 1. 安装 MCP Server Python 包
+### 连接客户端
 
-需要 Python 3.10 及以上版本：
+1. 在顶栏打开 **MCP > Configure...**。若找不到菜单，先核对当前安装包的[发布说明](/zh/industrial-cg-platform/releases/)。
+2. 在 Blender 偏好设置中允许 **Online Access**，保留本机监听地址，点击 **Start**。更改地址或端口前先点 **Stop**。关闭配置窗口后桥接仍在运行。
+3. 为 Claude Desktop、Cursor、本机 VS Code Copilot 或 Codex 选择 **Add** 或 **Update**。手动配置可用 **MCP > Copy Configuration** 复制本机路径。移动安装目录后再执行一次 **Update**。
+4. 重新加载客户端并检查授权提示。接入的客户端可以执行 Python、访问项目文件，请只连接受信任的客户端。
 
-```sh
-pip install git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git#subdirectory=mcp
-```
+### 确认连接到正确的 Blender
 
-或在克隆 [industrial-cg-platform-mcp](https://github.com/RolandVyens/industrial-cg-platform-mcp) 仓库后本地安装：
+**Check Connection** 检查内置 Server 与 Blender 桥接。配置已写入时，客户端仍可能尚未连接。在客户端调用 `get_icp_environment_info`，核对构建和场景。同时运行多个 Blender 实例时，请为每个桥接分配独立端口并更新客户端配置。
 
-```sh
-pip install ./mcp
-```
+### 后台读取工程
 
-安装完成后会提供 `icp-blender-mcp` 命令行入口。
-
-### 2. 在 Blender 中启用配套插件
-
-1. 打开 Industrial CG Platform（**MCP (Industrial CG Platform)** 插件已随发行版内置，也可从仓库的 `addon/blender_mcp_addon/` 手动安装）。
-2. 在 **Edit > Preferences > Add-ons** 中启用 **MCP (Industrial CG Platform)**（请确保允许 **Online Access**，或启动时附带 `--online-mode`）。
-3. 在插件偏好设置中可按需调整本地 **Host**、**Port**、轮询间隔与 **Auto-Start**，然后点击启动服务。
-
-### 3. 在 MCP 客户端中接入
-
-在 MCP 客户端配置中通过 stdio 启动 `icp-blender-mcp`；如需使用 `*_for_cli` 后台工具，请将 `BLENDER_PATH` 指向 Industrial CG Platform 的 `blender.exe`（或 Linux 版 `blender` 可执行文件）：
-
-```json
-{
-  "mcpServers": {
-    "icp-blender-mcp": {
-      "command": "icp-blender-mcp",
-      "env": {
-        "BLENDER_PATH": "C:/path/to/industrial-cg-platform/blender.exe"
-      }
-    }
-  }
-}
-```
+向 `get_icp_environment_info_for_cli` 提供已保存的 `.blend` 路径。内置启动器会设置 `BLENDER_PATH`。若同一文件已打开且有未保存的改动，后台工具可使用临时快照。Python 修改可能不会设置 `bpy.data.is_dirty`，需要核对这类改动时请先另存副本或直接检查实时场景。
 
 ## 内置 MCP 工具一览
 

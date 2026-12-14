@@ -22,11 +22,11 @@ La référence API couvre des extensions dans cinq domaines :
 
 - Les références de l'API C++ incluent le chemin du fichier source où se trouve la modification.
 - Les références de l'API Python affichent à la fois le chemin d'accès `bpy` et l'ID de l'opérateur.
-- Toute la surface de l'API dans cette branche est préfixée ou a un espace de noms pour éviter les collisions avec les modifications de Blender en amont.
+- Vérifiez les propriétés propres à la version installée, par exemple avec `hasattr(bpy.types, "ShaderNodeAtmosphereVolume")`.
 
 ## Compatibilité en Amont
 
 Ces ajouts d'API sont conçus pour être compatibles avec la version en amont de Blender :
 - Les nouvelles propriétés RNA utilisent les modèles d'enregistrement de propriétés standard de Blender.
 - Les nouveaux types de passes étendent l'énumération des passes Cycles existante sans casser les passes existantes.
-- Le drapeau `PROP_SEARCH_KEEP_ORDER` est une extension minimale du cœur de Blender qui n'affecte pas le comportement de recherche existant.
+- `PROP_SEARCH_KEEP_ORDER` conserve l’ordre de `Scene.view_layers` dans le sélecteur natif.

@@ -4,7 +4,7 @@ description: "Guide d'intégration et d'utilisation de l'extension système PySi
 ---
 # Guide d'Intégration & d'Utilisation de bQt
 
-Industrial CG Platform intègre un environnement d'exécution complet PyQt/PySide6 de qualité production (**bQt**) directement en tant qu'extension système. Cela permet aux développeurs de créer des outils d'interface utilisateur riches basés sur Qt au sein de Blender, sans obliger les artistes à installer manuellement des packages Python.
+Industrial CG Platform fournit bQt et PySide6 dans une extension système. Les artistes peuvent utiliser les outils Qt sans installer de paquets Python.
 
 Ce guide détaille l'architecture d'intégration, les règles de disposition des packages (layout), les configurations d'environnement de sécurité autonome et les modèles avancés d'ingénierie logicielle implémentés dans l'extension intégrée **ViewLayer Manager**.
 
@@ -50,35 +50,16 @@ graph TD
 
 ## 2. Activation Basée sur la Session (Session-Based Enablement)
 
-Afin d'éviter de ralentir le démarrage de Blender ou d'encombrer les préférences de l'utilisateur, BQt utilise un modèle d'**Activation Basée sur la Session** :
+Les extensions intégrées peuvent être activées pour la session. Sous Windows, un minuteur de l’interface peut charger le gestionnaire et initialiser bQt avant le premier clic. Linux et les sessions en arrière-plan ignorent ce préchargement.
 
 1. L'extension d'exécution n'est **pas** activée en permanence dans les préférences de l'utilisateur.
 2. Un opérateur Blender léger (opérateur de pont) est enregistré dans les scripts de démarrage : `scripts/startup/bl_operators/blender_vfx_viewlayer_manager.py`.
-3. Lorsque l'artiste clique sur le point d'entrée (par exemple, un bouton de menu ou via la recherche), l'opérateur appelle dynamiquement `blender_vfx_qt.ensure_runtime()`, activant les extensions système et affichant la fenêtre *uniquement pour la session Blender en cours*.
+3. Appelez l’opérateur enregistré depuis l’interface de Blender. Il localise l’extension système et ouvre ou réactive la fenêtre.
 
-### Plan de l'Opérateur de Pont :
+### Lancement depuis Python
 ```python
 import bpy
-
-class VFX_OT_show_viewlayer_manager(bpy.types.Operator):
-    """Lance le gestionnaire ViewLayer autonome basé sur Qt"""
-    bl_idname = "wm.blender_vfx_viewlayer_manager_show"
-    bl_label = "ViewLayer Manager"
-    
-    def execute(self, context):
-        # 1. Résoudre le module partagé
-        from blender_vfx_qt import ensure_runtime
-        try:
-            # 2. Activer dynamiquement les extensions d'exécution et obtenir le point d'entrée bQt
-            bqt = ensure_runtime()
-            
-            # 3. Appeler le gestionnaire de l'extension de fonctionnalité pour afficher l'interface utilisateur
-            from bl_ext.system.blender_vfx_viewlayer_manager.manager import show_manager
-            show_manager()
-            return {'FINISHED'}
-        except Exception as e:
-            self.report({'ERROR'}, f"Échec du lancement du gestionnaire ViewLayer : {str(e)}")
-            return {'CANCELLED'}
+bpy.ops.wm.blender_vfx_viewlayer_manager_show()
 ```
 
 ---
@@ -121,7 +102,7 @@ def show_manager():
 Par défaut, la plateforme s'exécute en **Mode de Sécurité Autonome** sur ce fork. Ce mode offre une stabilité maximale, assure l'intégrité de la focalisation (focus) du clavier et prévient les plantages aléatoires associés à l'intégration de fenêtres Win32 brutes dans des conteneurs de widgets Qt.
 
 ### Variables d'Environnement par Défaut
-Avant de lancer l'environnement d'exécution, le wrapper `blender_vfx_qt` configure les variables d'environnement suivantes :
+Le module applique ces valeurs par défaut uniquement lorsque les variables sont absentes de l’environnement.
 
 * **`BQT_DISABLE_WRAP="1"`** : Désactive l'intégration de la vue Blender dans un conteneur Qt. La fenêtre Qt s'exécute comme une fenêtre autonome native du système d'exploitation.
 * **`BQT_AUTO_ADD="0"`** : Empêche bQt de capturer et de gérer automatiquement les boîtes de dialogue Qt orphelines de premier niveau, garantissant que la filiation est définie explicitement par le développeur.
@@ -137,9 +118,9 @@ Avant de lancer l'environnement d'exécution, le wrapper `blender_vfx_qt` config
 
 | Variable d'Environnement | Valeur par Défaut | Valeurs Autorisées | Description |
 | :--- | :--- | :--- | :--- |
-| **`BQT_DISABLE_WRAP`** | `0` (Non définie) | `1`, `0` | Définir sur `1` pour activer le Mode de Sécurité Autonome, contournant l'intégration du viewport. |
-| **`BQT_AUTO_ADD`** | `1` (Non définie) | `1`, `0` | Forcée à `0` par le wrapper partagé pour éviter d'accaparer d'autres fenêtres flottantes natives. |
-| **`BQT_DOCKABLE_WRAP`** | `1` (Non définie) | `1`, `0` | Définir sur `0` pour conserver les widgets sous forme de fenêtres flottantes simples. |
+| **`BQT_DISABLE_WRAP`** | `1` | `1`, `0` | Définir sur `1` pour activer le Mode de Sécurité Autonome, contournant l'intégration du viewport. |
+| **`BQT_AUTO_ADD`** | `0` | `1`, `0` | Forcée à `0` par le wrapper partagé pour éviter d'accaparer d'autres fenêtres flottantes natives. |
+| **`BQT_DOCKABLE_WRAP`** | `0` | `1`, `0` | Définir sur `0` pour conserver les widgets sous forme de fenêtres flottantes simples. |
 | **`BQT_MANAGE_FOREGROUND`** | `1` | `1`, `0` | Active lorsque `BQT_DISABLE_WRAP="1"`. Alerte Qt pour masquer/restaurer les fenêtres selon le focus. |
 | **`BQT_NO_STYLESHEET`** | `0` (Non définie) | `1`, `0` | Définir sur `1` pour contourner la feuille de style sombre personnalisée de Blender. |
 | **`BQT_DISABLE_CLOSE_DIALOGUE`**| `0` (Non définie) | `1`, `0` | Définir sur `1` pour désactiver la confirmation de fermeture Qt, déléguant la gestion à Blender. |

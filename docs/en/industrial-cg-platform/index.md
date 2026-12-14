@@ -34,13 +34,13 @@ cover: /splash.webp
   <a href="/en/industrial-cg-platform/features/deep-exr" class="feature-bg-card" style="background-image: url('/features/deep-exr.webp')">
     <div class="feature-bg-overlay">
       <h3>Deep EXR Output</h3>
-      <p>Native deep compositing output for Cycles — write per-sample depth data for lossless deep merges in Nuke and other compositing tools.</p>
+      <p>Render color or opacity with depth intervals for compositing in Nuke.</p>
     </div>
   </a>
   <a href="/en/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
     <div class="feature-bg-overlay">
       <h3>Real-Time Atmosphere Light Fog</h3>
-      <p>Fast atmospheric scattering and volumetric light beams for Point, Spot, Area, and Sun lights — with procedural Density/Color, lightgroup Volume passes, and native Deep EXR output.</p>
+      <p>Candidate build · Fast atmospheric scattering and volumetric light beams for Point, Spot, Area, and Sun lights — with procedural Density/Color, lightgroup Volume passes, and native Deep EXR output.</p>
     </div>
   </a>
   <a href="/en/industrial-cg-platform/features/exr-overscan" class="feature-bg-card" style="background-image: url('/features/overscan.webp')">
@@ -52,7 +52,7 @@ cover: /splash.webp
   <a href="/en/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
     <div class="feature-bg-overlay">
       <h3>Light Motion Blur Fix</h3>
-      <p>Fixes stock Blender's missing light motion blur — enables shutter-time sampling for animated Point, Spot, Area, and Sun lights with Light Tree and Constant shutter support.</p>
+      <p>Candidate build · Fixes stock Blender's missing light motion blur — enables shutter-time sampling for animated Point, Spot, Area, and Sun lights with Light Tree and Constant shutter support.</p>
     </div>
   </a>
   <a href="/en/industrial-cg-platform/features/shadow-color" class="feature-bg-card" style="background-image: url('/features/shadow-color.webp'); background-position: 15% center;">
@@ -76,7 +76,7 @@ cover: /splash.webp
   <a href="/en/industrial-cg-platform/features/mcp-server" class="feature-bg-card" style="background-image: url('/features/mcp-server.webp')">
     <div class="feature-bg-overlay">
       <h3>MCP Server (icp-blender-mcp)</h3>
-      <p>Lightweight MCP server dedicated to Industrial CG Platform — bundled ICP Python API docs, capability diagnostics, live TCP control, and background CLI tools.</p>
+      <p>Candidate build · Connect an AI client from the MCP menu to inspect a live scene or a saved project.</p>
     </div>
   </a>
 </div>

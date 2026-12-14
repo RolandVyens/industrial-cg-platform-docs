@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: 版本发布
-description: "Industrial CG Platform 官方 Windows x64 ZIP 安装包下载、更新日志与 SHA256 校验信息（含 5.2.4 LTS、5.2.2 及历史 5.2.0 版本）。"
+description: "Industrial CG Platform 下载与更新说明，包括 Windows x64 的 5.3.0、5.2.4 LTS 及 Linux Beta 2 预发布包。"
 ---
 # 版本发布
 
@@ -11,7 +11,7 @@ import { data as releases } from '../../../releases.data.js'
 
 <div class="releases-container">
   <p style="color: var(--vp-c-text-3); font-size: 0.9rem; margin-bottom: 1.5rem;">
-    ⚡ 静态编译自官方主仓库。构建时自动同步更新。
+    此处列出公开发布的安装包。5.3.1 候选版文档还包含正在验收的功能。
   </p>
   <div v-for="release in releases" :key="release.tag_name" class="release-card">
     <div class="release-card-content">

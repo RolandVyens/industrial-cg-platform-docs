@@ -12,7 +12,7 @@ description: "本文档介绍 Industrial CG Platform 如何扩展 Blender 的渲
 | --- | --- | --- |
 | `PASS_ATMOSPHERE` | `Atmosphere` | 独立 RGBA 通道，输出相机可见的 `Atmosphere Volume` 大气散射贡献与不透明度遮罩 |
 
-通过 `view_layer.cycles.use_pass_atmosphere` 启用（**View Layer Properties > Passes > Light > Atmosphere**）。开启材质通道灯光 AOV 时，`Atmosphere Volume` 还会将每盏灯的雾散射自动写入所属灯光组的 `Combined_<lg>`、`volume_<lg>` 与 `volume_direct_<lg>` 通道。
+用 `view_layer.cycles.use_pass_atmosphere` 开启独立 RGBA 通道。雾光也计入 `Combined_<lg>`。RGB 通道 `volume_<lg>` 和 `volume_direct_<lg>` 分别需要开启 Light Pass AOVs 下对应的 Volume 选项。
 
 ## 材质通道灯光 AOV 注册
 
@@ -58,11 +58,11 @@ Scene sync → Film setup → 遍历可拆分灯光组：
 Atmosphere 与材质通道灯光 AOV 均作为标准 Blender 渲染通道暴露，可直接出现在：
 - Blender 合成器的 `Render Layers` 节点输出端口。
 - 图像编辑器的通道下拉选择器。
-- 多层 OpenEXR 输出文件的命名图层中。
+- Multi-Layer EXR 中的命名图层。设置 `scene.render.image_settings.media_type = "MULTI_LAYER_IMAGE"`。读取 multipart EXR 时请遍历所有 part。
 
 ## Deep EXR 输出管线
 
-当场景输出或合成器 `File Output` 节点使用 `DEEP_EXR` 格式时，Deep 采集按需自动激活：
+每个 ViewLayer 用一个启用的 `File Output` 节点，格式选 `Deep EXR`，只从 `Render Layers` 直连一条线。接 `Image` 输出 RGBA、Z 和 ZBack，接 `Alpha` 输出 A、Z 和 ZBack。两者都要时请分开节点和路径。降噪、调色放在单独的平面输出分支。
 
 1. Cycles 根据 `KernelFilm.use_deep_output` 与 `deep_simple_mode`（Simple / Physical）或 Alpha-only 策略分配每图块的深度样本缓冲。
 2. 路径追踪期间，表面几何体、物体体积、原生 World Volume 与 `Atmosphere Volume` 的深度区间统一写入 Deep 缓冲。

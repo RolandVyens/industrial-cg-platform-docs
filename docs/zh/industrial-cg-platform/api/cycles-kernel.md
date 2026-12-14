@@ -72,7 +72,7 @@ KERNEL_INTEGRATOR_LIGHT_MOTION = (1 << 2)
 ```cpp
 // intern/cycles/kernel/types.h
 KERNEL_INTEGRATOR_SHADOW_COLOR = (1 << 1)
-// KernelBackground & KernelLight
+// KernelLight, including the World background light
 float shadow_color[3];
 ```
 

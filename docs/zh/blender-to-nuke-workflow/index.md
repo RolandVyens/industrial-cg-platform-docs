@@ -52,10 +52,10 @@ faq: true
 原生 Deep EXR 由 Cycles 直接在每个像素里记录多层三维深度与透明度（`Z` / `ZBack` / `RGBA`），完整覆盖表面、物体体积与原生 World Volume 世界体积。送进 Nuke 后，毛发、烟雾、世界环境雾和前后穿插的角色可以直接按真实空间位置合并，再也不用因为资产微调反复重渲遮罩。
 
 1. **选择输出方式**：
-   - **单层快速输出**：在 **输出属性 > 输出** 中将 **文件格式** 设为 `Deep EXR`（色彩选 `RGBA`，色深选 `16-bit` 半浮点或 `32-bit` 全浮点，压缩选无损 `ZIPS`）。
-   - **多 ViewLayer 合成器输出（生产推荐）**：添加 `File Output` 节点（或让自动分层导出插件直接建好），在 **节点格式** 里选择 `Image` → `Deep EXR`，接上对应 ViewLayer 的 `Image` 接口即可。
-2. **选择 Deep 色彩模式**：在 **渲染属性 > 性能 > Deep** 中，默认开启 **Simple Mode（轻量模式）**，它会把未降噪的 Beauty 颜色按权重分配给深度采样，省显存、文件小、速度快；只有遇到复杂半透明体积嵌套、需要记录每层原始辐射度时，再取消勾选切到 **Physical Mode（物理精确模式）**。
-3. **控制显存上限**：在 **渲染属性 > 性能 > 内存** 里调整 **Deep Tile Budget（显存上限）**（默认 `1024 MB`，填 `0` 为不限）。高分辨率镜头显存紧张时，它会自动缩小分块尺寸保住显存，不会牺牲 Deep 精度。
+   - **场景直出** — 在 **Output Properties > Output** 启用 **Save Output**，选择 **Media Type > Image**，再选择 **File Format > Deep EXR**。建议使用 RGBA、16 位或 32 位色深和 ZIPS 压缩。
+   - 每个 ViewLayer 用一个启用的 `File Output` 节点，格式选 `Deep EXR`，只从 `Render Layers` 直连一条线。接 `Image` 输出 RGBA、Z 和 ZBack，接 `Alpha` 输出 A、Z 和 ZBack。两者都要时请分开节点和路径。降噪、调色放在单独的平面输出分支。
+2. **Render Properties > Performance > Deep** — 默认开启 **Simple Mode**，将未降噪的 Beauty 分配给深度样本。需要按各贡献的原始深度保留颜色时，关闭它切换至 **Physical**。Alpha-only 不含 RGB。
+3. 在 **Render Properties > Performance > Memory** 调整 **Deep Tile Budget**（默认每设备 `1024 MiB`）。降低预算可缩小渲染分块，设为 `0` 只取消这项限额。
 
 完整参数与界面说明可查阅 [Deep EXR 功能手册](/zh/industrial-cg-platform/features/deep-exr) 及博客 [Blender Deep EXR in Nuke](/blog/posts/2026-07-22-deep-exr-compositing)。
 
@@ -64,7 +64,7 @@ faq: true
 当 Nuke 合成需要做镜头去畸变/重畸变、添加画面抖动或二维稳像时，按常规尺寸渲染的画面边缘会被拉伸出黑边。**EXR Overscan** 会在保持最终交付裁切框不变的前提下，向外多渲染一圈真实像素并写入标准 OpenEXR 边界框（`displayWindow` 与 `dataWindow`）。
 
 1. 确认 **渲染引擎** 为 `Cycles`，且 **输出属性 > 格式** 中没有勾选 **渲染区域（Render Region）**（开启局部渲染区域时，Overscan 选项会自动置灰）。
-2. 将输出格式设为 `OpenEXR`、`OpenEXR Multilayer` 或 `Deep EXR`。
+2. 单图输出在 **Media Type > Image** 下选择 `OpenEXR` 或 `Deep EXR` 格式。多层文件直接选择 **Media Type > Multi-Layer EXR**。
 3. 在 **输出属性 > Overscan**（紧挨在格式面板下方）中填入百分比或像素余量（例如 `15%`，为镜头畸变留足安全边）。
 
 <figure class="doc-screenshot doc-screenshot--wide">
@@ -78,9 +78,9 @@ faq: true
 
 如果想在 Nuke 后期单独调亮主光的高光、压低环境光的间接漫反射，而不用退回 Blender 重渲，可以开启 **灯光组细分通道（Lightgroup Lobe Passes）**：
 
-1. 在 **视图层属性 > 通道 > 灯光** 中建好灯光组（例如主光 `key`、环境光 `env`、辅光 `fill01` / `fill02`），并勾选 **Light Pass AOVs**。
+1. 在 **View Layer Properties > Passes > Light Groups** 新建 `key`、`fill` 等灯光组，为灯光指定分组，再开启 **Light Pass AOVs**。
 2. 按需勾选各灯光组的 **Direct（直接光）** 与 **Indirect（间接光）** 细分通道（漫反射、高光、透射、体积）。
-3. 核对还原精度：把所有灯光组的细分通道（加上自发光物体的 `Combined_<lg>` 通道）相加，就能严丝合缝地还原出原始 Beauty 画面。详见 [灯光组细分通道手册](/zh/industrial-cg-platform/features/lightgroup-lobe-passes)。
+3. 每种分量选 Combined 或 Direct + Indirect 中的一种，相加会重复计光。调色前先与该组 `Combined_<lg>` 对照。核对 Beauty 时还要单独考虑网格自发光和未分组贡献。
 
 ### 平台原生灯光细分通道 vs. 官方版灯光拆分插件
 
@@ -143,7 +143,7 @@ Volume_Direct_<lg>  / Volume_Indirect_<lg>
 **交给合成师前，快速核对这 5 件事：**
 
 1. 成片交付画幅分辨率正确，且外扩的 Overscan 余量与前期约定一致。
-2. 所有 Deep EXR 序列均包含 Alpha 通道（`RGBA`，这是 `DeepMerge` 正常工作的前提），并使用无损 `ZIPS` 或 `RLE` 压缩。
+2. 检查每组 Deep 序列的 `Z`、`ZBack` 和 `A`。只有彩色输出还需要 RGB。
 3. 所有灯光组细分通道（含自发光物体的 `Combined_<lg>`）相加后，与 Beauty 画面亮度色彩一致。
 4. 同步交付所用的 **AIO-OCIO** 配置版本号，并注明渲染工作色彩空间（如 `ACEScg` 或 `Linear Rec.709`）。
 5. Cryptomatte 与几何数据通道（`Z`、`P`、`Normal`）保持 `32-bit float` 且未经降噪处理。
@@ -159,7 +159,7 @@ DeepRead -> DeepSample（逐像素查看 Z / ZBack / Alpha 分布）
 ```
 
 - **`DeepMerge` 边缘发虚或体积穿插异常**：先用 Nuke 的 `DeepSample` 节点查看单个像素里的采样分布。如果相近深度的采样被合并得太狠，在 Blender 的 Deep EXR 输出设置里调低 **Deep Merge Tolerance（深度合并容差）** 与 **Alpha Merge Tolerance（透明度合并容差）**（默认 `0.010`）。如果半透明烟雾穿插需要更严格的物理精度，在 **渲染属性 > 性能 > Deep** 中取消勾选 **Simple Mode**，改用 **Physical Mode**。
-- **高分辨率 Deep 渲染爆显存**：在 **渲染属性 > 性能 > 内存** 中调低 **Deep Tile Budget**（默认 `1024 MB`），Cycles 会自动缩小有效分块保住显存，不影响 Deep 精度。
+- **内存不足** — 调低 **Deep Tile Budget** 或分块尺寸。场景数据和其他缓冲区也占用内存，如果仍失败，可先用较低分辨率或更少的 ViewLayer 测试。
 - **Overscan 面板呈灰色点不了**：检查 **渲染引擎** 是否为 `Cycles`，并取消勾选 **输出属性 > 格式** 中的 **渲染区域（Render Region）**。
 - **当前已知限制**：完整的自定义 Deep metadata 透传属于后续开发计划，尚未包含在当前基线中。
 
@@ -179,7 +179,7 @@ DeepRead -> DeepSample（逐像素查看 Z / ZBack / Alpha 分布）
 
 ### Deep EXR 应该选 Simple Mode 还是 Physical Mode？
 
-绝大多数日常镜头直接用默认的 **Simple Mode（轻量模式）** 就够了：它显存占用低、文件更小、渲染更快。只有遇到复杂的半透明体积多层嵌套、要求每个深度切片都独立保留原始物理辐射度时，再取消勾选切到 **Physical Mode（物理精确模式）**。
+默认开启 **Simple Mode**，将未降噪的 Beauty 分配给深度样本。需要按各贡献的原始深度保留颜色时，关闭它切换至 **Physical**。Alpha-only 不含 RGB。
 
 ### 这套流程支持 Linux 吗？
 

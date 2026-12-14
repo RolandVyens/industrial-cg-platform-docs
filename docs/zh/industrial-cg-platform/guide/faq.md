@@ -12,11 +12,11 @@ description: "Industrial CG Platform 常见问题解答：涵盖与原版 Blende
 
 ### 在此平台创建的 `.blend` 文件与原版 Blender 兼容吗？
 
-兼容。在 Industrial CG Platform 中创建和保存的文件可以直接在原版 Blender 中无缝打开。自定义扩展功能（例如 Deep EXR、灯光组分量通道等）在原版中仅仅是不可用 — 这些自定义数据会被原版完整保留，只是被安全地忽略。完整的功能对照与差异边界请参阅 [Industrial CG Platform 对比原版 Blender](/zh/vs-stock-blender/)。
+在兼容版本间交换 `.blend` 时请使用副本。原版 Blender 缺少 `Atmosphere Volume` 等 ICP 节点，渲染结果可能不同，回存还可能丢失不支持的数据。请保留 ICP 原工程。
 
 ### 平台多久合并一次上游 Blender 的更新？
 
-我们的 `vfx-rendering-branch` 暂存分支会定期从 Blender 官方的 `origin/main` 主线拉取并 intake 变更。合并后的代码在进入正式的 `industrial-cg-platform` 生产主线之前，会在多套工作站上进行严密的自动化编译与功能验证。
+目前没有固定的公开合并周期。请查看[发布说明](/zh/industrial-cg-platform/releases/)，并用 `blender.exe --version` 核对镜头使用的 Blender 版本和构建哈希。
 
 ### 我可以使用我现有的 Blender 插件吗？
 
@@ -35,7 +35,7 @@ description: "Industrial CG Platform 常见问题解答：涵盖与原版 Blende
 
 ### 灯光组分量通道（Lobe Passes）会带来多少渲染时间开销？
 
-分量通道几乎不会增加明显的渲染计算耗时。其最主要的开销在于增加了最终输出的 EXR 文件的图层数量，从而使文件体积增大。分量的聚合平衡计算（Aggregate Balance Computation）是直接嵌入在现有的灯光积分核心通路中执行的，非常轻量。
+新增通道会增加内存占用和写盘量。请固定帧和采样数，对比包含 EXR 写入的总耗时，只启用合成需要的灯光组和分量。
 
 ## ViewLayer 管理器
 

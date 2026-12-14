@@ -24,7 +24,7 @@ EXR Overscan（溢画幅）是 Industrial CG Platform 中的一项渲染功能�
 
 1. 将 **渲染引擎 (Render Engine)** 设置为 `Cycles`。
 2. 禁用 Format 面板下的 **Render Region**（当渲染区域处于激活状态时，溢画幅会被禁用）。
-3. 将活动的文件格式设置为 `OpenEXR`、`OpenEXR Multilayer` 或 `Deep EXR`。
+3. 单图输出在 **Media Type > Image** 下选择 `OpenEXR` 或 `Deep EXR` 格式。多层文件直接选择 **Media Type > Multi-Layer EXR**。
 4. 在 **Overscan** 面板中配置您的溢画幅边缘大小。
 
 <figure class="doc-screenshot doc-screenshot--wide">
@@ -65,10 +65,10 @@ EXR Overscan（溢画幅）是 Industrial CG Platform 中的一项渲染功能�
     │         │                                              │         │
     │         │                                              │         │
     │         │                                              │         │
-    │         │                                  (1920, 1080)│         │
+    │         │                                  (1919, 1079)│         │
     │         └──────────────────────────────────────────────┘         │
     │                                                                  │
-    │                                                      (2112, 1272)│
+    │                                                      (2111, 1271)│
     └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -79,7 +79,7 @@ EXR Overscan（溢画幅）是 Industrial CG Platform 中的一项渲染功能�
 - **无实时视口渲染** — 3D 视图相机框之外的区域没有实时的渲染像素输出，视口溢画幅仅显示代表溢画幅边界的安全框线。
 - **与渲染区域互斥** — 启用 Render Region（渲染区域）会自动停用溢画幅输出和视口引导线。
 - **仅支持 Cycles** — 非 Cycles 渲染引擎不支持此功能。
-- **单场景限制** — 同一 Scene 内支持多个 ViewLayer 的 Overscan 渲染，但如果在合成器中跨 Scene 调度另一个开启了 Overscan 的 Scene，会在渲染开始前报错。
+- **单 Scene 限制** — 同一 Scene 支持多个 ViewLayer。合成器调度另一个 Scene 渲染时，只要任一 Scene 启用了 Overscan，渲染就会在采样前报错。
 
 ## 另请参阅
 

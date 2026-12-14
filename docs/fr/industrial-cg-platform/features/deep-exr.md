@@ -1,6 +1,6 @@
 ---
 title: Comment générer un rendu Deep EXR natif dans Blender Cycles pour Nuke
-description: "Découvrez comment générer un Deep EXR natif depuis Blender Cycles pour un compositing deep sans perte dans Nuke, et en quoi cela diffère du Z-Depth standard."
+description: "Produisez des Deep EXR dans Blender Cycles pour Nuke, choisissez la couleur ou l’alpha seul et réglez les tolérances de fusion."
 cover: "/features/deep-exr.webp"
 ---
 # Sortie Deep EXR
@@ -9,15 +9,15 @@ cover: "/features/deep-exr.webp"
 
 ## Qu'est-ce que c'est ?
 
-Deep EXR est un format de sortie de rendu qui stocke les informations de profondeur par échantillon avec les données de couleur. Contrairement aux fichiers EXR "plats" standard qui ne stockent que la surface visible la plus proche, Deep EXR préserve chaque échantillon de profondeur qui contribue au pixel final. Cela permet un **compositing profond sans perte** dans des outils comme Nuke, où les calques CG peuvent être fusionnés en fonction de leur profondeur réelle plutôt que par de simples opérations de superposition (over).
+Un EXR plat conserve une valeur par canal et par pixel. Un Deep EXR peut y conserver plusieurs échantillons, avec une profondeur avant (`Z`), arrière (`ZBack`) et une opacité. Nuke peut ainsi insérer un élément à la profondeur voulue.
 
 Industrial CG Platform ajoute une prise en charge native de la sortie Deep EXR à Blender Cycles, permettant d'écrire des données de compositing profond directement depuis Blender sans aucun outil de conversion externe.
 
 ## Pourquoi l'utiliser ?
 
-- **Fusion profonde sans perte** — Combinez plusieurs calques de rendu CG dans Nuke à l'aide de `DeepMerge` sans artefacts de bord ni masques de découpe manuels (holdout mattes).
-- **Profondeur par échantillon** — Chaque pixel contient des informations de profondeur complètes, permettant aux compositeurs en aval de découper, rééchantillonner et réeclairer à des plages de profondeur arbitraires.
-- **Prise en charge des volumes, du World Volume et du brouillard environnemental** — Les volumes d'objets, les shaders World Volume natifs et le [brouillard environnemental (Atmosphere Volume)](/fr/industrial-cg-platform/features/atmosphere-volume) sont tous pris en charge en sortie Deep EXR (modes Alpha-only, Simple et Physical sur CPU et NVIDIA RTX OptiX). Le brouillard fini conserve ses intervalles de profondeur tandis que la contribution restante du brouillard non borné est enregistrée dans un échantillon lointain pour une insertion sans perte dans Nuke.
+- **Compositing en profondeur** — Assemblez les éléments avec `DeepMerge` et vérifiez le résultat avec `DeepToImage`.
+- **Intervalles** — Les volumes finis conservent leurs intervalles. La contribution restante du World Volume infini est stockée dans un échantillon lointain.
+- **Volumes** — Le CPU et NVIDIA RTX OptiX prennent en charge les volumes d’objets et le World Volume natif. La version candidate prend aussi en charge [Atmosphere Volume](/fr/industrial-cg-platform/features/atmosphere-volume).
 - **Sortie directe et compositeur** — Fonctionne à la fois comme sortie de rendu de scène directe et via le nœud de sortie de fichier du compositeur Blender.
 
 ## Choisir un mode de sortie
@@ -28,10 +28,10 @@ Deep EXR est activé automatiquement lorsque la sortie de scène ou un nœud Fil
 
 Utilisez cette méthode lorsque le rendu doit écrire directement un seul Deep EXR depuis les réglages de sortie de la scène.
 
-1. Ouvrez **Propriétés de sortie > Sortie (Output Properties > Output)**.
-2. Définissez le **Format de fichier** sur `Deep EXR`.
+1. Ouvrez **Output Properties > Output** et activez **Save Output**. Les options de format sont grisées si une extension l’a désactivé.
+2. Choisissez **Media Type > Image**, puis **File Format > Deep EXR**.
 3. Configurez les canaux, la profondeur de couleur, le codec et les tolérances de fusion dans le même panneau.
-4. Définissez le chemin de sortie et lancez le rendu.
+4. Définissez le chemin et lancez le rendu de l’animation.
 
 <figure class="doc-screenshot doc-screenshot--compact">
 <a href="/screenshots/deep-exr/output-format-menu.webp" target="_blank" rel="noopener"><img src="/screenshots/deep-exr/output-format-menu.webp" alt="Menu du format de fichier dans les propriétés de sortie de Blender avec Deep EXR sélectionné" loading="lazy"></a>
@@ -48,13 +48,13 @@ Utilisez cette méthode lorsque le rendu doit écrire directement un seul Deep E
 | Contrôle | Effet | Conseil pour débuter |
 | --- | --- | --- |
 | **Format de fichier** | Sélectionne la sortie Deep EXR native et active automatiquement le rendu Deep. | Choisissez `Deep EXR`. |
-| **Couleur** | Sélectionne les canaux de couleur stockés sans modifier `Z` ou `ZBack`. | Utilisez obligatoirement `RGBA`. Le compositing Deep EXR nécessite le canal Alpha. |
+| **Color** | Choisissez `RGBA` pour la couleur et l’opacité. | Pour l’alpha seul, utilisez la connexion du compositeur ci-dessous. |
 | **Profondeur de couleur** | Contrôle uniquement le stockage RGBA. `16 bits` utilise le half-float et `32 bits` le full-float ; `Z` et `ZBack` restent toujours en flottant 32 bits. | 16 bits réduit la sortie ; 32 bits préserve davantage les couleurs et l’alpha. |
 | **Codec** | Compresse le fichier Deep EXR. Deep EXR prend en charge None, RLE et ZIPS. | `ZIPS` est le choix général sans perte. |
 | **Tolérance de fusion Deep** | Seuil de distance en profondeur pour fusionner les échantillons de surface ou de volume compatibles, indépendamment de la différence alpha. `0` désactive la compression par profondeur. | Valeur par défaut `0.010` ; une valeur plus petite conserve plus d’échantillons distincts. |
 | **Tolérance de fusion Alpha** | Seuil d’écart alpha local (dans le voisinage de profondeur projeté), évalué indépendamment de la tolérance de profondeur. `0` désactive la compression par alpha. | Valeur par défaut `0.010` ; une valeur plus petite préserve davantage les détails d’opacité. |
 
-`Deep Merge Tolerance` et `Alpha Merge Tolerance` fonctionnent indépendamment : mettre l’un à `0` désactive uniquement la règle de compression correspondante. La profondeur de couleur ne modifie ni le nombre ni la position des échantillons, uniquement la précision de stockage RGBA.
+Une tolérance à `0` désactive uniquement la règle correspondante. Même avec deux zéros, la précision des canaux et la suppression des échantillons entièrement nuls après encodage peuvent influer sur le résultat. Un échantillon coloré d’alpha nul est conservé.
 
 ### Option B : sortie de fichier du compositeur
 
@@ -63,7 +63,7 @@ Utilisez cette méthode lorsque le compositeur doit contrôler le chemin, le nom
 1. Ajoutez un nœud **File Output** dans le compositeur.
 2. Dans **Node Format**, choisissez `Image`, puis définissez le **Format de fichier** sur `Deep EXR`.
 3. Configurez la profondeur de couleur, le codec et les tolérances propres au nœud.
-4. Ajoutez les entrées nécessaires, connectez les données de rendu et définissez les chemins de sortie.
+4. Pour chaque ViewLayer, reliez directement une seule sortie de `Render Layers` à un nœud `File Output` actif au format `Deep EXR`. Choisissez `Image` pour RGBA, Z et ZBack ou `Alpha` pour A, Z et ZBack. Pour les deux, séparez les nœuds et les chemins. Réservez le débruitage et l’étalonnage à une branche 2D distincte.
 
 <figure class="doc-screenshot doc-screenshot--wide">
 <a href="/screenshots/deep-exr/compositor-file-output.webp" target="_blank" rel="noopener"><img src="/screenshots/deep-exr/compositor-file-output.webp" alt="Nœud File Output du compositeur Blender configuré pour écrire un Deep EXR" loading="lazy"></a>
@@ -73,7 +73,7 @@ Utilisez cette méthode lorsque le compositeur doit contrôler le chemin, le nom
 #### Panneaux du nœud File Output
 
 - **Node Format** — Contient le format Deep EXR, la profondeur de couleur, le codec et les tolérances propres au nœud.
-- **Images** — Définit les entrées d’image écrites par ce nœud.
+- **Images** — Ne branchez qu’une entrée par nœud Deep.
 - **Output Paths** — Contrôle la destination et le nom des fichiers du nœud.
 
 Le nœud File Output conserve ses propres réglages de format. Modifier le panneau Sortie de la scène ne configure pas ce nœud.

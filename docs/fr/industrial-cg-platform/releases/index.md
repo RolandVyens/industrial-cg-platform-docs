@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Versions
-description: "Téléchargements officiels ZIP Windows x64, notes de version et empreintes SHA256 pour Industrial CG Platform (incluant 5.2.4 LTS, 5.2.2 et les versions 5.2.0)."
+description: "Téléchargements et notes de version d’Industrial CG Platform pour Windows x64, dont 5.3.0 et 5.2.4 LTS, et préversion Linux Beta 2."
 ---
 # Versions
 
@@ -11,7 +11,7 @@ import { data as releases } from '../../../releases.data.js'
 
 <div class="releases-container">
   <p style="color: var(--vp-c-text-3); font-size: 0.9rem; margin-bottom: 1.5rem;">
-    ⚡ Compilé statiquement depuis le dépôt principal. Mis à jour lors de la build.
+    Cette liste recense les versions publiques. La documentation de la version candidate 5.3.1 couvre aussi des fonctionnalités en cours de validation.
   </p>
   <div v-for="release in releases" :key="release.tag_name" class="release-card">
     <div class="release-card-content">

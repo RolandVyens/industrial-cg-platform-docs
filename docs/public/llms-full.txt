@@ -1,13 +1,13 @@
 # Industrial CG Platform — Full Reference for LLMs
 
-> Industrial CG Platform is a production-oriented VFX fork of stock Blender (Windows x64 stable releases) maintained by Roland Vyens / CGWeave. It brings native Cycles Deep EXR (including World Volume and Environment Fog Deep Support), Environment Fog (Atmosphere Volume), Light Motion Blur, EXR Overscan, per-lightgroup lobe passes, Shadow Color, and a Qt-based ViewLayer Manager directly into Blender, paired with open-source pipeline add-ons and color configs for Foundry Nuke, Autodesk Maya, and SideFX Houdini.
+> Industrial CG Platform extends Blender Cycles with Deep EXR, EXR Overscan, lightgroup lobe passes, Shadow Color and a Qt ViewLayer Manager. Candidate builds add Atmosphere Volume, Light Motion Blur and a bundled MCP server. Check release notes before relying on a candidate feature.
 
 ## Platform Facts & Scope
 
 - Base: stock Blender (see Releases for current stable and LTS builds)
 - Supported OS: Windows 10/11 x64 (stable ZIP distribution)
 - Linux status: Public Linux Beta pre-release (built on Rocky Linux 8.10 / EL8 baseline, glibc 2.28+) is available for testing and feedback; full native Linux GPU/OptiX and desktop qualification is still in progress (not yet a stable release)
-- File compatibility: `.blend` files created in Industrial CG Platform open in stock Blender (custom data is preserved and ignored in stock builds)
+- File compatibility: Test a copy with compatible Blender versions. Stock Blender can lose unsupported ICP data when resaving.
 - Source repository: https://github.com/RolandVyens/industrial-cg-platform
 - Releases & Windows x64 ZIP downloads: https://github.com/RolandVyens/industrial-cg-platform/releases
 - Documentation site: https://cgweave.com/en/ (also available in Chinese at https://cgweave.com/zh/ and French at https://cgweave.com/fr/)
@@ -30,13 +30,13 @@ Central entry point for the Industrial CG Platform Blender VFX branch. Summarize
 Explains what Industrial CG Platform is, who it serves (VFX studios, lighting artists, compositors, TDs, and pipeline developers), and how it coexists with stock Blender. Documents `.blend` compatibility, the `Blender <version> Industrial CG Platform` version identifier, and the Windows x64 stable + public Linux Beta pre-release status.
 
 ### Installation — https://cgweave.com/en/industrial-cg-platform/guide/installation
-Lists hardware and OS prerequisites (Windows 10/11 x64, NVIDIA RTX OptiX GPU recommended, 16 GB RAM minimum / 32 GB recommended, ~1 GB disk space) and step-by-step ZIP installation. Covers SHA256 verification, CLI verification (`blender.exe --version`), GPU backend selection, and isolated OptiX shader cache paths.
+Covers Windows ZIP installation, asset digest verification, Cycles device selection and user profile isolation. Allow 3 GB for download and extraction plus space for caches and renders.
 
 ### Building from Source — https://cgweave.com/en/industrial-cg-platform/guide/building-from-source
-Documents the Windows Release source build workflow using Visual Studio 2022, CMake 3.24+, Ninja 1.11+, Git with LFS, OptiX SDK, and `make update` for precompiled `lib/windows_x64` dependencies. Covers the full `ninja install` dependency graph (so Cycles OptiX kernels and embedded splash/buildinfo are built), Git LFS asset checks, and post-install verification.
+Windows full-history builds require restoring pinned Qt wheels and Blender upstream LFS assets before `make.bat update`. Use VsDevCmd x64 and the Ninja install target. Package the MCP server separately for an integrated build.
 
 ### FAQ — https://cgweave.com/en/industrial-cg-platform/guide/faq
-Answers common questions about upstream Blender relationship, `.blend` interoperability, `vfx-rendering-branch` upstream intake cadence, third-party add-on compatibility, CPU/OptiX support, ViewLayer Manager windowing and BQt `failed to get blender hwnd` logs, and public Linux Beta (Rocky Linux 8.10 / EL8 baseline) status.
+FAQ on stock Blender file exchange, identifying the build, add-ons, CPU and OptiX, ViewLayer Manager and the Linux Beta.
 
 ### Development Tracking — https://cgweave.com/en/feature-tracking
 Tracks shipped production features (including Native Cycles Deep EXR, Deep EXR Architecture Upgrade v2, World Volume Deep Support, EXR Overscan, Lightgroup Lobe Passes, Artistic Shadow Color, and Qt ViewLayer Manager), active R&D candidates (Atmosphere Volume, Linux Platform Support / EL8 Beta, and Light Motion Blur — ported from Blender QCycles), and planned roadmap directions (No Direct Lighting, Collection Material Override, Arbitrary LPE, Collection Visibility Control Upgrade, High Performance Data Manipulation Layer / Script Engine, Rendering Trace Set, Per-Shader & Per-Object Extra Samples, High-Performance Animation Initiative (targeting 100× rig evaluation performance), Viewport Lightgroup Preview, Qt Light Manager, and Qt Override Manager). Provides milestone checklists and status cards across the platform lifecycle.
@@ -44,19 +44,19 @@ Tracks shipped production features (including Native Cycles Deep EXR, Deep EXR A
 ## Core Platform Features
 
 ### Deep EXR — https://cgweave.com/en/industrial-cg-platform/features/deep-exr
-Adds native Deep EXR output to Blender Cycles so pixels store per-sample depth alongside color and alpha for lossless deep compositing (`DeepMerge`, deep holdouts, and volumetric inserts) in Foundry Nuke. Supports Alpha-only, Simple, and Physical modes under `Render Properties -> Performance -> Deep -> Simple Mode` for surface, object volume, native World Volume, and Environment Fog deep samples, with independent `Deep Merge Tolerance` and `Alpha Merge Tolerance`, usable via direct Scene Output or compositor File Output nodes.
+Cycles writes Deep EXR for surfaces, object volumes and native World Volume. On a Deep File Output node, connect one Render Layers output directly. Image gives RGBA, Z and ZBack. Alpha gives A, Z and ZBack. Simple redistributes undenoised Beauty. Physical records color by depth.
 
 ### Real-Time Atmosphere Light Fog (Atmosphere Volume) — https://cgweave.com/en/industrial-cg-platform/features/atmosphere-volume
-Dedicated `Atmosphere Volume` World shader node and `Atmosphere` render pass for fast volumetric light beams and atmospheric scattering/absorption across Point, Spot, Area, and Sun lights (emissive meshes excluded). Supports procedural `Density` and `Color` inputs (`Geometry > Position`), uniform `Attenuation`, `Attenuation Color`, `Anisotropy`, `Samples per Light` (1–64, default 8), and `Camera` visibility, per-lightgroup routing into `Combined_<lg>`, `volume_<lg>`, and `volume_direct_<lg>`, plus Alpha-only, Simple, and Physical Deep EXR output on CPU and NVIDIA RTX OptiX.
+Candidate feature. Dedicated `Atmosphere Volume` World shader node and `Atmosphere` render pass for fast volumetric light beams and atmospheric scattering/absorption across Point, Spot, Area, and Sun lights (emissive meshes excluded). Supports procedural `Density` and `Color` inputs (`Geometry > Position`), uniform `Attenuation`, `Attenuation Color`, `Anisotropy`, `Samples per Light` (1–64, default 8), and `Camera` visibility, per-lightgroup routing into `Combined_<lg>`, `volume_<lg>`, and `volume_direct_<lg>`, plus Alpha-only, Simple, and Physical Deep EXR output on CPU and NVIDIA RTX OptiX.
 
 ### Light Motion Blur — https://cgweave.com/en/industrial-cg-platform/features/light-motion-blur
-Enables shutter-time world-space motion, parameter, and shader input sampling for animated Point, Spot, Area, and Sun lights (ported from Blender QCycles by `qishao176`), resolving frozen-light reflections and vehicle/camera rig smearing. Reuses Blender's native `Object Properties -> Motion Blur` and `Steps` (`2^steps + 1`, up to 129; Area Portals excluded) and supports Light Tree, uniform Constant shutter sampling, Environment Fog, Deep EXR, EXR Overscan, Shadow Color, and Light/Shadow Linking.
+Candidate feature. Enables shutter-time world-space motion, parameter, and shader input sampling for animated Point, Spot, Area, and Sun lights (ported from Blender QCycles by `qishao176`), resolving frozen-light reflections and vehicle/camera rig smearing. Reuses Blender's native `Object Properties -> Motion Blur` and `Steps` (`2^steps + 1`, up to 129; Area Portals excluded) and supports Light Tree, uniform Constant shutter sampling, Environment Fog, Deep EXR, EXR Overscan, Shadow Color, and Light/Shadow Linking.
 
 ### EXR Overscan — https://cgweave.com/en/industrial-cg-platform/features/exr-overscan
 Enables Cycles to render extra margin pixels beyond the delivery frame without altering camera focal length or framing. Writes the standard delivery frame into OpenEXR `displayWindow` metadata and the expanded overscan bounds into `dataWindow` metadata for Nuke lens undistortion, camera shake, and matchmoving workflows; gated off automatically when Render Region is active.
 
 ### Lightgroup Lobe Passes — https://cgweave.com/en/industrial-cg-platform/features/lightgroup-lobe-passes
-Extends Cycles lightgroups to output separate diffuse, glossy, transmission, and volume passes split into direct and indirect lobes per lightgroup. Preserves aggregate energy balance back to the Beauty pass so compositors in Nuke can relight individual light components without re-rendering.
+Lightgroups can output diffuse, glossy, transmission and volume. Rebuild each lobe with either Combined or Direct plus Indirect to avoid double counting. Mesh emitters use Combined only.
 
 ### Shadow Color — https://cgweave.com/en/industrial-cg-platform/features/shadow-color
 Adds per-light and per-world `Shadow Color` properties in Cycles to tint shadowed regions independently from illuminated surfaces. Works across CPU and OptiX backends for artistic color-script control without altering light color.
@@ -65,7 +65,7 @@ Adds per-light and per-world `Shadow Color` properties in Cycles to tint shadowe
 Provides a standalone Qt window (built on the bundled BQt / PySide6 system extension) for managing ViewLayers, render passes, Shader AOVs, lightgroups, and Cycles light-pass AOV controls in one place. Supports saving and batch-applying pass presets across multiple selected ViewLayers, with English, Simplified Chinese, Traditional Chinese, and French UI translations.
 
 ### MCP Server (`icp-blender-mcp`) — https://cgweave.com/en/industrial-cg-platform/features/mcp-server
-Lightweight Model Context Protocol (MCP) server dedicated to Industrial CG Platform (derived from Blender Lab's `blender_mcp` under `GPL-3.0-or-later`). Bundles the full Industrial CG Platform Python API reference, ICP-specific LLM instructions (`prompts.yml`), `get_icp_environment_info` / `get_icp_environment_info_for_cli` diagnostics, live TCP socket control via the bundled Blender add-on, and background `*_for_cli` tools.
+Candidate builds include the MCP server, Python dependencies and Blender bridge. Use MCP > Configure..., Start and Add or Update. Verify the live session with `get_icp_environment_info`. Use `get_icp_environment_info_for_cli` for saved projects. Connect trusted clients only.
 
 ## Pipeline Plugins & Color Management
 
@@ -87,10 +87,10 @@ Unified OpenColorIO 2.0+ configuration built on PixelManager OCIO to keep AgX, F
 ## API Reference & Releases
 
 ### API Reference — https://cgweave.com/en/industrial-cg-platform/api/
-Documents the C++ Cycles kernel extensions, RNA properties (`scene.cycles.overscan_*`, deep, shadow color, light pass AOVs), Python operators, shared bQt runtime (`PySide6` 6.11.0), and pass/AOV system internals.
+Covers Cycles kernels, RNA, Python operators, passes and the bundled bQt runtime. The Windows build uses PySide6 6.11.0 and the Linux candidate uses Qt 6.9.3.
 
 ### Releases & Downloads — https://cgweave.com/en/industrial-cg-platform/releases/
-Aggregates GitHub release notes and download links for Windows x64 stable/LTS ZIP packages and public Linux Beta pre-release archives with SHA256 verification metadata.
+Lists public Windows x64 stable and LTS packages and Linux Beta archives. Check the exact release asset on GitHub for its digest.
 
 ## Engineering Blog
 
@@ -98,7 +98,7 @@ Aggregates GitHub release notes and download links for Windows x64 stable/LTS ZI
 Details how native Deep EXR support was extended to Blender's unbounded World Volume shaders using Beer-Lambert intervals, a reserved far-depth slot, and verified Nuke DeepMerge insertion.
 
 ### Atmosphere Volume Engineering Update — https://cgweave.com/blog/posts/2026-11-26-atmosphere-volume-devlog
-Engineering progress update on the Arnold-style Atmosphere Volume node (90% complete): 4K 1,000-light thin beams, ~10–12 updates/s interactive viewport speed, and Nuke Deep EXR acceptance.
+Historical development update on Atmosphere Volume at 90% completion, with a 4K city test involving 1,000 lights, viewport measurements and Nuke Deep EXR checks.
 
 ### Eliminating a 104× Deep EXR Slowdown — https://cgweave.com/blog/posts/2026-11-25-deep-exr-fast-architecture
 Explains how early Deep EXR slowdowns were eliminated via near-Flat Simple Mode, fast Physical Mode, bounded VRAM tile budgets, and deterministic cancel/failure recovery.

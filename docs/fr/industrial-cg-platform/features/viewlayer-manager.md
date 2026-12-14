@@ -33,7 +33,7 @@ Il est construit sur [BQt](https://github.com/techartorg/bqt) et est fourni en t
 </figure>
 
 ::: info
-Au premier clic, l'extension d'exécution BQt intégrée est automatiquement activée pour la session en cours. Vous n'avez pas besoin d'activer manuellement des extensions dans les préférences.
+Le gestionnaire charge Qt automatiquement. Sous Windows, l’interface peut précharger Qt au démarrage.
 :::
 
 ## Disposition de la Fenêtre du Gestionnaire
@@ -52,7 +52,7 @@ Modifie le ViewLayer actuellement sélectionné avec des sections pour :
 
 #### Basic
 
-Regroupe les réglages de base du ViewLayer : **Name**, **Use For Rendering**, **Deep** (étiquette volontairement conservée en anglais) et **Samples**.
+**Name**, **Use For Rendering** et **Samples** concernent le ViewLayer sélectionné. **Deep** indique à Industrial AOV Connector de créer un nœud pour ce calque. Configurez une [sortie Deep EXR](/fr/industrial-cg-platform/features/deep-exr) pour le rendu.
 
 #### Passes (Render Passes)
 
@@ -64,7 +64,7 @@ Organisé en sous-groupes natifs de Blender (pour Cycles) :
 | **Lumière (Light)** | Diffuse (Direct/Indirect), Glossy (Direct/Indirect), Transmission (Direct/Indirect), Emission, Environment, Ambient Occlusion |
 | **Shader** | Diffuse Color, Glossy Color, Transmission Color |
 | **Effets / Utilitaires** | Volume Direct, Volume Indirect, Shadow Catcher |
-| **Additional (Cycles)** | Passes Cycles détectées dynamiquement telles que `Atmosphere`, Denoising Data et Sample Count |
+| **Additional (Cycles)** | Passes supplémentaires détectées, dont `Atmosphere` dans la version candidate |
 
 #### Cryptomatte
 

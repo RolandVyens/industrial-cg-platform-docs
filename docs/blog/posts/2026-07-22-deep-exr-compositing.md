@@ -36,7 +36,7 @@ When a standard image is output, all visible content within the current pixel is
 
 Deep EXR allows each pixel to store a variable number of samples. Each sample carries color, Alpha, and its corresponding depth information. Therefore, a single pixel can simultaneously record foreground hair, a character's surface, volumetric smoke, particles, and a distant environment.
 
-In professional renderers like Arnold, RenderMan, and V-Ray, Deep output has long been used to deliver surfaces, transparencies, and volumes to feature-film compositing pipelines. Industrial CG Platform brings this mature Deep EXR workflow to Blender and Cycles.
+Deep EXR carries surfaces, transparency and volumes from Cycles into compositing. A compositor can insert a new element at its intended depth without first rendering a separate holdout for every overlap.
 
 Industrial CG Platform generates Deep data directly during the Cycles rendering process and outputs Deep EXRs that can be natively read by Nuke's `DeepRead` node. Spatial relationships are delivered alongside the render result, keeping complete recombination capabilities intact during the compositing phase.
 

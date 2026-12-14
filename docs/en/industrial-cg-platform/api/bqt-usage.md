@@ -4,7 +4,7 @@ description: "Guide to the bundled PySide6 / bQt runtime extension in Industrial
 ---
 # bQt Integration & Usage Guide
 
-Industrial CG Platform bundles a complete, production-grade PyQt/PySide6 runtime environment (**bQt**) directly as a system extension. This enables developers to author rich, high-performance Qt-based UI tools inside Blender without forcing artists to install python packages manually.
+Industrial CG Platform bundles bQt and PySide6 in a system extension. Developers can build Qt tools without asking artists to install Python packages.
 
 This guide details the integration architecture, packaging layout rules, standalone safety environment configurations, and advanced software engineering patterns implemented in the built-in **ViewLayer Manager** addon.
 
@@ -50,35 +50,16 @@ graph TD
 
 ## 2. Session-Based Enablement & Entrypoints
 
-To avoid slowing down Blender's startup time or cluttering the user's permanent preferences, BQt utilizes a **Session-Based Enablement** pattern:
+The bundled extensions can be enabled for the running session. In the Windows GUI, a startup timer can load the manager extension and initialize bQt before the first click. Linux and background sessions skip this startup step.
 
 1. The runtime is **not** permanently enabled in the user's preferences.
 2. A lightweight Blender Operator (bridge operator) is registered in the startup scripts: `scripts/startup/bl_operators/blender_vfx_viewlayer_manager.py`.
-3. When the artist clicks the operator's entrypoint (e.g., a menu button or spacebar search), the operator dynamically calls `blender_vfx_qt.ensure_runtime()`, enabling the system extensions and showing the window *only for the active Blender session*.
+3. Call the registered operator from the Blender GUI. It resolves the system extension and opens or restores the manager window.
 
-### Bridge Operator Blueprint:
+### Launch from Python
 ```python
 import bpy
-
-class VFX_OT_show_viewlayer_manager(bpy.types.Operator):
-    """Launch the standalone Qt ViewLayer Manager"""
-    bl_idname = "wm.blender_vfx_viewlayer_manager_show"
-    bl_label = "ViewLayer Manager"
-    
-    def execute(self, context):
-        # 1. Resolve the shared module
-        from blender_vfx_qt import ensure_runtime
-        try:
-            # 2. Dynamically enable runtime extensions & get bQt hook
-            bqt = ensure_runtime()
-            
-            # 3. Call the feature extension manager to present UI
-            from bl_ext.system.blender_vfx_viewlayer_manager.manager import show_manager
-            show_manager()
-            return {'FINISHED'}
-        except Exception as e:
-            self.report({'ERROR'}, f"Failed to launch ViewLayer Manager: {str(e)}")
-            return {'CANCELLED'}
+bpy.ops.wm.blender_vfx_viewlayer_manager_show()
 ```
 
 ---
@@ -121,7 +102,7 @@ def show_manager():
 By default, the platform runs in **Standalone Safety Mode** on this fork. This mode offers maximum UI stability, keyboard focus integrity, and prevents common crash vectors associated with embedding raw Win32 viewports inside Qt widgets.
 
 ### Environment Variable Defaults
-Before launching the runtime, the `blender_vfx_qt` module enforces the following environment configurations:
+The wrapper sets these defaults only when the corresponding variables are absent from the environment.
 
 * **`BQT_DISABLE_WRAP="1"`**: Disables embedding Blender's viewport inside a Qt layout container. The Qt window runs as a separate, native standalone window.
 * **`BQT_AUTO_ADD="0"`**: Prevents BQt from automatically parenting orphan top-level Qt dialogs, ensuring strict developer-defined parenting.
@@ -137,9 +118,9 @@ Before launching the runtime, the `blender_vfx_qt` module enforces the following
 
 | Environment Variable | Default Value | Allowed Values | Description |
 | :--- | :--- | :--- | :--- |
-| **`BQT_DISABLE_WRAP`** | `0` (Unset) | `1`, `0` | Set to `1` to enable Standalone Safety Mode, bypassing viewport container wrapping. |
-| **`BQT_AUTO_ADD`** | `1` (Unset) | `1`, `0` | Set to `0` in the shared wrapper to prevent accidental auto-parenting of native floaters. |
-| **`BQT_DOCKABLE_WRAP`** | `1` (Unset) | `1`, `0` | Set to `0` to keep widgets clean and floating, instead of dockable side-panels. |
+| **`BQT_DISABLE_WRAP`** | `1` | `1`, `0` | Set to `1` to enable Standalone Safety Mode, bypassing viewport container wrapping. |
+| **`BQT_AUTO_ADD`** | `0` | `1`, `0` | Set to `0` in the shared wrapper to prevent accidental auto-parenting of native floaters. |
+| **`BQT_DOCKABLE_WRAP`** | `0` | `1`, `0` | Set to `0` to keep widgets clean and floating, instead of dockable side-panels. |
 | **`BQT_MANAGE_FOREGROUND`** | `1` | `1`, `0` | Active when `BQT_DISABLE_WRAP="1"`. Toggles automatic hide/restore visibility sync. |
 | **`BQT_NO_STYLESHEET`** | `0` (Unset) | `1`, `0` | Set to `1` to bypass the custom dark Blender stylesheet. |
 | **`BQT_DISABLE_CLOSE_DIALOGUE`**| `0` (Unset) | `1`, `0` | Set to `1` to bypass custom close save prompts, delegating to Blender's quit handler. |

@@ -16,17 +16,32 @@ Ce guide suit le workflow actuel de compilation Release Windows x64 d'**Industri
 | **Ninja** | 1.11+ | Générateur par défaut validé |
 | **Git** | 2.30+ | Avec Git LFS activé |
 | **SDK OptiX + chaîne de compilation NVIDIA** | Selon les prérequis officiels de Blender | Requis uniquement pour compiler le support GPU Cycles OptiX (noyaux PTX OptiX) |
-| **Python** | 3.13 | Fourni automatiquement par les dépendances précompilées de Blender |
+| **Python** | 3.13 | Installez Python localement pour restaurer les dépendances avant compilation. Blender embarque son propre interpréteur. |
 
 ## Cloner le dépôt et récupérer les dépendances
 
+Ces commandes ciblent la branche candidate avec historique complet. Consultez les [instructions de récupération](https://github.com/RolandVyens/industrial-cg-platform/blob/history/5.3.1/doc/readme/source-history.md) lors d’un changement de branche. Le ZIP source ne contient pas l’historique Git requis.
+
 ```powershell
-git clone https://github.com/RolandVyens/industrial-cg-platform.git
-cd industrial-cg-platform
-make update
+$previousSmudge = $env:GIT_LFS_SKIP_SMUDGE
+try {
+    $env:GIT_LFS_SKIP_SMUDGE = '1'
+    git clone --branch history/5.3.1 https://github.com/RolandVyens/industrial-cg-platform.git
+    if ($LASTEXITCODE) { throw 'git clone failed' }
+} finally {
+    $env:GIT_LFS_SKIP_SMUDGE = $previousSmudge
+}
+Set-Location industrial-cg-platform
+git lfs install --local
+python build_files/utils/icp_restore_wheels.py
+if ($LASTEXITCODE) { throw 'Wheel restore failed' }
+git -c lfs.url=https://projects.blender.org/blender/blender.git/info/lfs lfs fetch --exclude="tests/**,release/extensions/system/blender_vfx_qt_runtime/wheels/**" https://projects.blender.org/blender/blender.git HEAD
+if ($LASTEXITCODE) { throw 'LFS fetch failed' }
+git lfs checkout
+.\make.bat update
 ```
 
-`make update` télécharge les bibliothèques précompilées `lib/windows_x64` depuis le dépôt officiel de dépendances Blender.
+Le script vérifie les paquets Qt épinglés sur PyPI. La commande LFS récupère les ressources auprès de Blender, hors données de test facultatives. `make.bat update` prépare les dépendances `lib/windows_x64` correspondantes. Évitez un simple `git lfs pull` sur GitHub.
 
 ::: warning Vérification Git LFS (clonage initial ou synchronisation amont)
 Après un clonage initial ou une synchronisation amont, vérifiez que les ressources embarquées sont bien hydratées et non de simples pointeurs Git LFS :
@@ -63,6 +78,12 @@ Compilez directement la cible **`install`** plutôt que la seule cible `blender`
 ::: warning Pourquoi `ninja install` est indispensable
 Compiler uniquement la cible `blender` omet la génération des noyaux GPU Cycles et une partie du déploiement runtime. Lancer `ninja -C build_release install` construit l'ensemble du graphe — écran de démarrage intégré (`splash.png.c`), `buildinfo` et noyaux Cycles OptiX — et installe un exécutable portable complet dans `install_release/`.
 :::
+
+Pour inclure le [serveur MCP](/fr/industrial-cg-platform/features/mcp-server), installez `uv` puis exécutez le script avec Python 3.13 après `install`. Le dossier cible doit être nouveau. Pour reconstruire, choisissez un autre répertoire d’installation en conservant le précédent.
+
+```powershell
+python build_files/utils/make_icp_mcp_bundle.py --output install_release/mcp
+```
 
 ## Vérification post-installation
 

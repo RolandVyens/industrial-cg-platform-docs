@@ -52,10 +52,10 @@ Lock down your render layers and color configuration before turning on Deep or A
 Native Deep EXR writes multiple 3D depth samples and transparency values (`Z`, `ZBack`, `RGBA`) per pixel directly from Cycles—covering surfaces, object volumes, and native World Volume shaders—letting Nuke merge overlapping characters, fur, smoke, and atmospheric fog in 3D space without manual holdout mattes.
 
 1. **Choose how to write Deep EXR**:
-   - **Quick single-layer output**: In **Output Properties > Output**, set **File Format** to `Deep EXR` (`RGBA`, `16-bit` half-float or `32-bit` full-float, lossless `ZIPS` compression).
-   - **Multi-layer compositor output (recommended for production)**: Add a `File Output` node (or let Industrial AOV Connector build it), set **Node Format** to `Image` → `Deep EXR`, and connect each ViewLayer's `Image` socket.
-2. **Pick a Deep color mode**: Under **Render Properties > Performance > Deep**, keep the default **Lightweight Simple Mode (`Simple Mode`)** enabled to distribute undenoised Beauty color across depth samples with lower memory and file size. Uncheck it to switch to **Physical Mode** only when complex nested volumes require raw radiance recorded directly at every depth slice.
-3. **Set a VRAM ceiling**: Under **Render Properties > Performance > Memory**, adjust the **Deep VRAM Budget (`Deep Tile Budget`)** (default `1024 MB`, or `0` for unlimited). On high-resolution shots, Cycles automatically shrinks tile size to stay within GPU memory without reducing depth precision.
+   - **Scene output** — Enable **Save Output** in **Output Properties > Output**. Choose **Media Type > Image**, then **File Format > Deep EXR**. Use RGBA and 16-bit or 32-bit color with ZIPS.
+   - For each ViewLayer, connect exactly one `Render Layers` output directly to an unmuted `File Output` node set to `Deep EXR`. Use `Image` for RGBA + Z + ZBack or `Alpha` for A + Z + ZBack. Use separate nodes and paths for both. Keep denoising and grading on a separate flat branch.
+2. **Render Properties > Performance > Deep** — Keep **Simple Mode** to distribute undenoised Beauty across depth samples. Disable it for **Physical** when color must follow the original depth of each contribution. Alpha-only contains no RGB.
+3. In **Render Properties > Performance > Memory**, set **Deep Tile Budget** (default `1024 MiB` per device). Smaller budgets can reduce tile size. Setting `0` removes this quota only.
 
 For full parameter tables and screenshots, see the [Deep EXR Feature Manual](/en/industrial-cg-platform/features/deep-exr) and [Blender Deep EXR in Nuke](/blog/posts/2026-07-22-deep-exr-compositing).
 
@@ -64,7 +64,7 @@ For full parameter tables and screenshots, see the [Deep EXR Feature Manual](/en
 When Nuke applies lens undistortion/redistortion, camera shake, or 2D stabilization, standard framing clips into black borders. **Camera Overscan (EXR Overscan)** renders an extra outer pixel margin while keeping your delivery frame untouched, storing both the delivery crop (`displayWindow`) and expanded image bounds (`dataWindow`) in standard OpenEXR metadata.
 
 1. Confirm **Render Engine** is `Cycles` and **Render Region** is unchecked under **Output Properties > Format** (Overscan is automatically disabled while Render Region is active).
-2. Set your output format to `OpenEXR`, `OpenEXR Multilayer`, or `Deep EXR`.
+2. For a single image, select **Media Type > Image** and choose `OpenEXR` or `Deep EXR` as the format. For a layered file, select **Media Type > Multi-Layer EXR**.
 3. Open **Output Properties > Overscan** (directly below **Format**) and enter percentage or pixel margins (for example, `15%` to cover lens distortion padding).
 
 <figure class="doc-screenshot doc-screenshot--wide">
@@ -78,9 +78,9 @@ In Nuke, `Read` and `DeepRead` automatically pick up the delivery frame and oute
 
 To rebalance a single light's highlights, indirect bounce, or volume scatter in Nuke without re-rendering, enable **Per-Light Passes (Lightgroup Lobe Passes)**:
 
-1. In **View Layer Properties > Passes > Light**, create your Light Groups (such as `env`, `key`, `fill01`, `fill02`) and enable **Light Pass AOVs**.
+1. In **View Layer Properties > Passes > Light Groups**, create groups such as `key` and `fill`, assign lights, then enable **Light Pass AOVs**.
 2. Check the **Direct** and **Indirect** components you need (diffuse, glossy, transmission, volume) for each lightgroup.
-3. Verify energy balance in comp: summing all per-light passes (plus any emissive mesh `Combined_<lg>` passes) reconstructs the exact Beauty image. See the [Lightgroup Lobe Passes Manual](/en/industrial-cg-platform/features/lightgroup-lobe-passes).
+3. For each lobe, use either Combined or Direct + Indirect. Adding both counts light twice. Compare the sum with the group’s `Combined_<lg>` before grading. Include mesh emission and ungrouped contributions separately when checking Beauty.
 
 ### Native Per-Light Passes vs. Stock-Blender Light Splitter
 
@@ -143,7 +143,7 @@ Volume_Direct_<lg>  / Volume_Indirect_<lg>
 **Compositor handoff checklist:**
 
 1. Confirm the delivery crop resolution is exact and the overscan margin matches the shot brief.
-2. Confirm every Deep EXR sequence includes Alpha (`RGBA`, required for `DeepMerge`) with lossless `ZIPS` or `RLE` compression.
+2. Inspect `Z`, `ZBack` and `A` in each Deep sequence. Expect RGB only for color output.
 3. Verify all per-light passes (including emissive mesh `Combined_<lg>` passes) sum cleanly back to Beauty.
 4. Share the exact **AIO-OCIO** config version and note the render working color space (`ACEScg` or `Linear Rec.709`).
 5. Keep Cryptomatte mattes and geometry data passes (`Z`, `P`, `Normal`) at `32-bit float` and un-denoised.
@@ -159,7 +159,7 @@ DeepRead -> DeepSample (inspect per-pixel Z / ZBack / Alpha samples)
 ```
 
 - **Soft edges or volume fringing in `DeepMerge`**: Inspect pixel samples with Nuke's `DeepSample` node. If nearby samples are collapsing too aggressively, lower **Depth Merge Tolerance (`Deep Merge Tolerance`)** and **Alpha Merge Tolerance (`Alpha Merge Tolerance`)** (default `0.010`) in Blender's Deep EXR output settings. For strict physical radiance inside overlapping semi-transparent volumes, uncheck **Simple Mode** under **Render Properties > Performance > Deep** to use **Physical Mode**.
-- **GPU out-of-memory on high-res Deep renders**: Lower **Deep VRAM Budget (`Deep Tile Budget`)** under **Render Properties > Performance > Memory** (default `1024 MB`). Cycles automatically shrinks effective tile size to stay within VRAM without losing Deep sample precision.
+- **Out of memory** — Reduce **Deep Tile Budget** or tile size. Scene data and other buffers also need memory. If the render still fails, test a smaller frame or fewer ViewLayers.
 - **Overscan panel is greyed out**: Confirm **Render Engine** is `Cycles` and **Render Region** is unchecked in **Output Properties > Format**.
 - **Known current limitations**: Full **custom Deep metadata pass-through** is planned future work rather than part of the current baseline.
 
@@ -179,7 +179,7 @@ Use **native Deep EXR** whenever objects intersect in 3D space—such as charact
 
 ### Should I render Deep EXR in Simple Mode or Physical Mode?
 
-Start with the default **Simple Mode**: it uses less memory, writes smaller files, and renders faster for everyday production shots. Switch to **Physical Mode** (uncheck **Simple Mode**) only when complex nested semi-transparent volumes require raw radiance recorded directly at every depth slice.
+Keep **Simple Mode** to distribute undenoised Beauty across depth samples. Disable it for **Physical** when color must follow the original depth of each contribution. Alpha-only contains no RGB.
 
 ### Does this workflow run on Linux?
 

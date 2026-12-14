@@ -1,11 +1,11 @@
 ---
 title: Industrial CG Platform Blender MCP Server (icp-blender-mcp)
-description: "Connect AI assistants directly to Blender Industrial CG Platform using icp-blender-mcp — with bundled ICP Python API docs, capability diagnostics, live TCP control, and background CLI tools."
+description: "Connect a trusted MCP client to the bundled server and verify the active Blender build and scene."
 cover: "/features/mcp-server.webp"
 ---
 # Industrial CG Platform MCP Server (`icp-blender-mcp`)
 
-<Badge type="tip" text="Shipped" />
+<Badge type="warning" text="Release candidate" />
 
 ## What Is It
 
@@ -19,51 +19,27 @@ MCP Client  <== MCP / stdio ==>  icp-blender-mcp  <== TCP socket ==>  Blender IC
 
 ## Why Use It
 
-- **ICP-aware out of the box** — Bundles the full Industrial CG Platform Python API reference (including Deep EXR, EXR Overscan, Real-Time Atmosphere Light Fog / `Atmosphere Volume`, Light Motion Blur, Shadow Color, and Lightgroup Lobe Passes) plus ICP-specific LLM instructions (`prompts.yml`).
+- **API search** — Look up Python properties and search the Blender manual before running a script.
 - **Built-in ICP diagnostics** — Provides `get_icp_environment_info` (live) and `get_icp_environment_info_for_cli` (background) to verify the connected Industrial CG Platform runtime, available ICP features, bQt availability, and active scene settings.
 - **Interactive & headless CLI workflows** — Connects over a local TCP socket to a running Blender window for live iteration, or runs `*_for_cli` tools against `.blend` files in background mode using `BLENDER_PATH`.
-- **Small, maintainable architecture** — Deliberately minimal two-part design (an MCP Python package + a bundled Blender extension add-on) with configurable polling intervals, optional auto-start, and client timeout protection.
+- **Bundled server** — The package includes the bridge, the server and its Python dependencies. No separate `pip` installation is needed.
 
 ## Installation & Setup
 
-### 1. Install the MCP Server Package
+### Connect a client
 
-Requires Python 3.10 or later:
+1. Open **MCP > Configure...** in the top bar. If the menu is missing, check the [release notes](/en/industrial-cg-platform/releases/) for your build.
+2. Allow **Online Access** in Blender Preferences. Keep the bridge local and click **Start**. Stop the bridge before changing its address or port. Closing the window leaves the bridge running.
+3. Choose **Add** or **Update** for Claude Desktop, Cursor, local VS Code Copilot or Codex. For manual setup, use **MCP > Copy Configuration** to get the paths for this installation. Run **Update** after moving the folder.
+4. Reload the client and review its trust prompts. Only connect clients you trust with Python execution and access to your project files.
 
-```sh
-pip install git+https://github.com/RolandVyens/industrial-cg-platform-mcp.git#subdirectory=mcp
-```
+### Verify the connection
 
-Or from a local clone of [industrial-cg-platform-mcp](https://github.com/RolandVyens/industrial-cg-platform-mcp):
+**Check Connection** tests the bundled server and Blender bridge. A saved entry does not confirm that the client has connected. In the client, call `get_icp_environment_info` and check the build and scene. Assign a different port to each running bridge and update the matching client entry.
 
-```sh
-pip install ./mcp
-```
+### Background files
 
-This installs the `icp-blender-mcp` CLI entry point.
-
-### 2. Enable the Blender Add-on
-
-1. Open Industrial CG Platform (the **MCP (Industrial CG Platform)** add-on is bundled with releases, or installable from `addon/blender_mcp_addon/`).
-2. Enable **MCP (Industrial CG Platform)** in **Edit > Preferences > Add-ons** (ensure **Online Access** is permitted or launch Blender with `--online-mode`).
-3. Configure the local **Host**, **Port**, polling intervals, and optional **Auto-Start** in the add-on preferences, then start the server.
-
-### 3. Configure Your MCP Client
-
-Point your MCP client at the `icp-blender-mcp` command over stdio. If you plan to use background `*_for_cli` tools, set `BLENDER_PATH` to your Industrial CG Platform `blender.exe` (or Linux `blender` binary):
-
-```json
-{
-  "mcpServers": {
-    "icp-blender-mcp": {
-      "command": "icp-blender-mcp",
-      "env": {
-        "BLENDER_PATH": "C:/path/to/industrial-cg-platform/blender.exe"
-      }
-    }
-  }
-}
-```
+Use `get_icp_environment_info_for_cli` with a saved `.blend` path. The launcher sets `BLENDER_PATH`. A matching open file with unsaved changes can be read through a temporary snapshot. Blender may leave `bpy.data.is_dirty` unset after Python edits. Save a copy or inspect the live scene when those edits matter.
 
 ## Available MCP Tools
 

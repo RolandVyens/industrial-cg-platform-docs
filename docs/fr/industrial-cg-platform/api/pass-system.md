@@ -12,7 +12,7 @@ Cette page explique comment Industrial CG Platform étend le système de passes 
 | --- | --- | --- |
 | `PASS_ATMOSPHERE` | `Atmosphere` | Passe RGBA dédiée livrant la contribution atmosphérique `Atmosphere Volume` visible par la caméra et son masque d'opacité |
 
-Activée via `view_layer.cycles.use_pass_atmosphere` (**View Layer Properties > Passes > Light > Atmosphere**). Lorsque les passes par lobe de lightgroup sont activées, `Atmosphere Volume` écrit également la contribution de brouillard de chaque lumière dans les passes `Combined_<lg>`, `volume_<lg>` et `volume_direct_<lg>` de son lightgroup.
+Activez `view_layer.cycles.use_pass_atmosphere` pour la passe RGBA séparée. Le brouillard contribue aussi à `Combined_<lg>`. Les passes RVB `volume_<lg>` et `volume_direct_<lg>` nécessitent les options Volume correspondantes dans Light Pass AOVs.
 
 ## Enregistrement des passes par lobe de lightgroup
 
@@ -58,11 +58,11 @@ Les passes séparées par lightgroup sont lues selon leur identité `PassType` r
 La passe Atmosphere et les passes par lobe de lightgroup sont exposées comme des passes Blender standard :
 - Sorties du nœud `Render Layers` dans le compositeur Blender.
 - Sélecteur de passes de l'éditeur d'images.
-- Calques nommés dans les fichiers OpenEXR multicouches.
+- Calques nommés du Multi-Layer EXR. Définissez `scene.render.image_settings.media_type = "MULTI_LAYER_IMAGE"`. Parcourez toutes les parties d’un EXR multipartite.
 
 ## Pipeline de sortie Deep EXR
 
-La capture Deep EXR s'active à la demande lorsqu'une sortie de scène ou un nœud `File Output` cible `DEEP_EXR` :
+Pour chaque ViewLayer, reliez directement une seule sortie de `Render Layers` à un nœud `File Output` actif au format `Deep EXR`. Choisissez `Image` pour RGBA, Z et ZBack ou `Alpha` pour A, Z et ZBack. Pour les deux, séparez les nœuds et les chemins. Réservez le débruitage et l’étalonnage à une branche 2D distincte.
 
 1. Cycles alloue le stockage Deep par tuile selon `KernelFilm.use_deep_output` et `deep_simple_mode` (Simple vs Physical) ou le mode Alpha-only.
 2. Pendant le path tracing, les intervalles de profondeur des surfaces, volumes d'objets, World Volumes et `Atmosphere Volume` sont enregistrés dans le tampon Deep de la tuile.

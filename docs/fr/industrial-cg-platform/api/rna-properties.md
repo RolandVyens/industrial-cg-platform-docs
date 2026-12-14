@@ -70,6 +70,7 @@ Ajouté à l'arbre de shader mondial (`Add > Shader > Atmosphere Volume`), avec 
 | `camera_visibility` | `FloatProperty` (`FACTOR`) | `1.0` | `0.0` – `1.0` | Facteur de contribution atmosphérique visible par la caméra |
 
 ```python
+import bpy
 world = bpy.context.scene.world
 nt = world.node_tree
 atmo = nt.nodes.new("ShaderNodeAtmosphereVolume")
@@ -79,6 +80,9 @@ atmo.attenuation = 0.01
 atmo.anisotropy = 0.35
 atmo.samples_per_light = 8
 atmo.camera_visibility = 1.0
+output = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD" and n.is_active_output)
+if not output.inputs["Volume"].is_linked:
+    nt.links.new(atmo.outputs["Atmosphere"], output.inputs["Volume"])
 ```
 
 ## Propriétés de lumière et flou de mouvement
@@ -185,7 +189,9 @@ scene.cycles.overscan_size = 10.0
 
 ## Propriétés Deep EXR
 
-Le rendu Deep EXR s'active automatiquement dès que la sortie de scène ou un nœud `File Output` du compositeur utilise `file_format = 'DEEP_EXR'`.
+Pour chaque ViewLayer, reliez directement une seule sortie de `Render Layers` à un nœud `File Output` actif au format `Deep EXR`. Choisissez `Image` pour RGBA, Z et ZBack ou `Alpha` pour A, Z et ZBack. Pour les deux, séparez les nœuds et les chemins. Réservez le débruitage et l’étalonnage à une branche 2D distincte.
+
+`ViewLayer.use_deep` vaut `False` par défaut. Il indique à Industrial AOV Connector les calques à traiter. La capture dépend de la sortie Deep EXR configurée.
 
 ### `ImageFormatSettings.deep_merge_tolerance` et `deep_alpha_merge_tolerance`
 
@@ -204,9 +210,14 @@ Le rendu Deep EXR s'active automatiquement dès que la sortie de scène ou un n�
 | **Emplacement UI** | Properties > Render > Performance > Deep > Simple Mode |
 
 ```python
+import bpy
 scene = bpy.context.scene
+scene.render.engine = "CYCLES"
+scene.render.save_output = True
+scene.render.image_settings.media_type = "IMAGE"
+scene.render.image_settings.file_format = "DEEP_EXR"
 scene.cycles.deep_simple_mode = True   # Mode Simple (défaut)
-scene.cycles.deep_simple_mode = False  # Mode Physical (couleurs natives)
+# scene.cycles.deep_simple_mode = False  # Physical
 ```
 
 ### `CyclesRenderSettings.deep_tile_budget_mb`

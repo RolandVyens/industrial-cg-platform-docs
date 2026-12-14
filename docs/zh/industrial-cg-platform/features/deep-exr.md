@@ -1,6 +1,6 @@
 ---
 title: 如何在 Blender Cycles 中渲染并输出原生 Deep EXR 给 Nuke
-description: "了解如何从 Blender Cycles 输出原生 Deep EXR，实现 Nuke 中的无损深度合成，以及它与标准 Z-Depth 的区别。"
+description: "在 Blender Cycles 中为 Nuke 输出 Deep EXR，选择彩色或仅 Alpha 输出，设置合并容差并检查深度区间。"
 cover: "/features/deep-exr.webp"
 ---
 # Deep EXR 深度输出
@@ -9,15 +9,15 @@ cover: "/features/deep-exr.webp"
 
 ## 什么是 Deep EXR？
 
-Deep EXR 是一种渲染输出格式，在颜色数据旁边存储逐采样的深度信息。与只存储最近可见表面的标准“平面”EXR 文件不同，Deep EXR 保留了每个对最终像素有贡献的深度采样。这使得在 Nuke 等工具中进行**无损深度合成**成为可能，CG 图层可以基于其实际深度进行合并，而不是简单的叠加操作。
+平面 EXR 的每个通道在一个像素上记录一个值。Deep EXR 可以在同一像素记录多个样本，每个样本都有前深度（`Z`）、后深度（`ZBack`）和不透明度。Nuke 可据此将新元素插入画面的不同深度。
 
 Industrial CG Platform 为 Blender Cycles 添加了原生 Deep EXR 输出支持，使得无需任何外部转换工具即可直接从 Blender 写入深度合成数据。
 
 ## 为什么使用它？
 
-- **无损深度合并** — 在 Nuke 中使用 `DeepMerge` 合并多个 CG 渲染图层，避免边缘产生伪影，也无需手动绘制遮罩（holdout mattes）。
-- **逐采样深度** — 每个像素携带完整的深度信息，允许下游合成人员在任意深度范围内对画面进行切片、重新采样和重打光。
-- **体积、World Volume 与实时大气灯光雾支持** — 同时支持物体体积、Blender 原生 World Volume 以及[实时大气灯光雾 (Atmosphere Volume)](/zh/industrial-cg-platform/features/atmosphere-volume) 的 Deep EXR 输出（CPU 与 NVIDIA RTX OptiX 下的 Alpha-only、Simple 与 Physical 模式）。有限雾段保留完整深度区间，无界雾的剩余贡献存入远端深度样本，便于在 Nuke 中无损插片。
+- **深度合成** — 使用 `DeepMerge` 合并重叠元素，再通过 `DeepToImage` 检查展平结果。
+- **深度区间** — 有限体积保留深度区间，无界 World Volume 的剩余贡献存入远端样本。
+- **体积支持** — CPU 和 NVIDIA RTX OptiX 支持物体体积与原生 World Volume。候选版还支持 [Atmosphere Volume](/zh/industrial-cg-platform/features/atmosphere-volume)。
 - **合成器集成** — 同时支持直接场景渲染输出和 Blender 合成器节点输出。
 
 ## 选择输出方式
@@ -28,10 +28,10 @@ Industrial CG Platform 为 Blender Cycles 添加了原生 Deep EXR 输出支持�
 
 当渲染结果需要直接从场景输出设置写成一个 Deep EXR 时，使用这种方式。
 
-1. 打开 **输出属性 > 输出 (Output Properties > Output)**。
-2. 将 **文件格式 (File Format)** 设置为 `Deep EXR`。
+1. 打开 **Output Properties > Output**，先勾选 **Save Output**。插件关闭此项后，格式设置会变灰。
+2. 选择 **Media Type > Image**，再选 **File Format > Deep EXR**。
 3. 在同一面板中配置颜色通道、颜色位深、压缩格式和两个合并容差。
-4. 设置输出路径并正常渲染。
+4. 设置输出路径并渲染动画。
 
 <figure class="doc-screenshot doc-screenshot--compact">
 <a href="/screenshots/deep-exr/output-format-menu.webp" target="_blank" rel="noopener"><img src="/screenshots/deep-exr/output-format-menu.webp" alt="Blender 输出属性的文件格式菜单，其中已选择 Deep EXR" loading="lazy"></a>
@@ -48,13 +48,13 @@ Industrial CG Platform 为 Blender Cycles 添加了原生 Deep EXR 输出支持�
 | 控件 | 作用 | 新手建议 |
 | --- | --- | --- |
 | **文件格式** | 选择原生 Deep EXR 输出，并自动启用 Deep 渲染。 | 选择 `Deep EXR`。 |
-| **颜色** | 选择要存储的颜色通道，不会改变 `Z` 或 `ZBack`。 | 必须使用 `RGBA`。Deep EXR 深度合成依赖 Alpha 通道记录样本不透明度。 |
+| **Color** | 彩色与透明度输出选 `RGBA`。 | 只需 Alpha 时，使用下文的合成器接线。 |
 | **颜色位深** | 仅控制 RGBA 存储。`16-bit` 使用 half-float，`32-bit` 使用 full-float；`Z` 与 `ZBack` 始终为 32 位浮点。 | 16 位可减小输出，32 位可保留更高的颜色与 Alpha 精度。 |
 | **压缩格式** | 压缩 Deep EXR 文件。Deep EXR 支持 None、RLE 和 ZIPS。 | 一般使用无损的 `ZIPS`。 |
 | **Deep 合并容差** | 合并兼容表面或体积样本时的深度距离阈值，独立于 Alpha 差异生效。设为 `0` 可关闭基于深度的合并压缩。 | 默认 `0.010`；数值越小，保留的独立深度样本越多。 |
 | **Alpha 合并容差** | 投影深度邻域内的局部 Alpha 差异阈值，独立于深度容差生效。设为 `0` 可关闭基于 Alpha 的合并压缩。 | 默认 `0.010`；数值越小，保留的透明度细节越多。 |
 
-`Deep Merge Tolerance` 与 `Alpha Merge Tolerance` 各自独立生效——将任意一项设为 `0` 仅关闭对应的压缩规则。颜色位深不会改变样本数量或深度位置，只会改变 RGBA 的存储精度。
+任一容差设为 `0` 只关闭对应的合并规则。即便两者都为零，通道精度和编码后全零样本的剔除仍会影响结果。Alpha 为零但仍有颜色的样本会保留。
 
 ### 方式 B：合成器文件输出
 
@@ -63,7 +63,7 @@ Industrial CG Platform 为 Blender Cycles 添加了原生 Deep EXR 输出支持�
 1. 在合成器中添加 **文件输出 (File Output)** 节点。
 2. 在 **节点格式 (Node Format)** 中选择 `Image`，然后将 **文件格式** 设置为 `Deep EXR`。
 3. 配置该节点自己的颜色位深、压缩格式和合并容差。
-4. 添加需要的图像插槽、连接渲染数据并设置输出路径。
+4. 每个 ViewLayer 用一个启用的 `File Output` 节点，格式选 `Deep EXR`，只从 `Render Layers` 直连一条线。接 `Image` 输出 RGBA、Z 和 ZBack，接 `Alpha` 输出 A、Z 和 ZBack。两者都要时请分开节点和路径。降噪、调色放在单独的平面输出分支。
 
 <figure class="doc-screenshot doc-screenshot--wide">
 <a href="/screenshots/deep-exr/compositor-file-output.webp" target="_blank" rel="noopener"><img src="/screenshots/deep-exr/compositor-file-output.webp" alt="配置为写入 Deep EXR 的 Blender 合成器文件输出节点" loading="lazy"></a>
@@ -73,7 +73,7 @@ Industrial CG Platform 为 Blender Cycles 添加了原生 Deep EXR 输出支持�
 #### 文件输出节点面板
 
 - **节点格式 (Node Format)** — 包含该节点自己的 Deep EXR 格式、颜色位深、压缩格式和合并容差。
-- **图像 (Images)** — 定义该节点要写出的图像插槽。
+- **Images** — 每个 Deep 节点只连接一个输入。
 - **输出路径 (Output Paths)** — 控制节点输出的目标位置和命名。
 
 文件输出节点保存自己的格式设置。修改场景输出面板不会配置这个节点。

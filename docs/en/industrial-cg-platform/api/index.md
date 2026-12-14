@@ -22,11 +22,11 @@ The API reference covers extensions in five areas:
 
 - C++ API references include the source file path where the change lives.
 - Python API references show both the `bpy` access path and the operator ID.
-- All API surface in this branch is prefixed or namespaced to avoid collision with upstream Blender changes.
+- Check the target build before using a fork-specific property, for example `hasattr(bpy.types, "ShaderNodeAtmosphereVolume")`.
 
 ## Upstream Compatibility
 
 These API additions are designed to be forward-compatible with Blender upstream:
 - New RNA properties use standard Blender property registration patterns.
 - New pass types extend the existing Cycles pass enumeration without breaking existing passes.
-- The `PROP_SEARCH_KEEP_ORDER` flag is a minimal Blender core extension that does not affect existing search behavior.
+- `PROP_SEARCH_KEEP_ORDER` preserves the order of `Scene.view_layers` in the native selector.

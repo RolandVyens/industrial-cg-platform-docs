@@ -70,6 +70,7 @@ Added to the World shader node tree (`Add > Shader > Atmosphere Volume`), output
 | `camera_visibility` | `FloatProperty` (`FACTOR`) | `1.0` | `0.0` – `1.0` | Camera-visible atmosphere contribution |
 
 ```python
+import bpy
 world = bpy.context.scene.world
 nt = world.node_tree
 atmo = nt.nodes.new("ShaderNodeAtmosphereVolume")
@@ -79,6 +80,9 @@ atmo.attenuation = 0.01
 atmo.anisotropy = 0.35
 atmo.samples_per_light = 8
 atmo.camera_visibility = 1.0
+output = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD" and n.is_active_output)
+if not output.inputs["Volume"].is_linked:
+    nt.links.new(atmo.outputs["Atmosphere"], output.inputs["Volume"])
 ```
 
 ## Light Properties & Motion Blur
@@ -185,7 +189,9 @@ scene.cycles.overscan_size = 10.0
 
 ## Deep EXR Properties
 
-Deep EXR rendering is demand-driven whenever scene output or a compositor `File Output` node uses `file_format = 'DEEP_EXR'`.
+For each ViewLayer, connect exactly one `Render Layers` output directly to an unmuted `File Output` node set to `Deep EXR`. Use `Image` for RGBA + Z + ZBack or `Alpha` for A + Z + ZBack. Use separate nodes and paths for both. Keep denoising and grading on a separate flat branch.
+
+`ViewLayer.use_deep` defaults to `False`. It marks a layer for Industrial AOV Connector to create nodes. Capture depends on the actual Deep EXR output.
 
 ### `ImageFormatSettings.deep_merge_tolerance` & `deep_alpha_merge_tolerance`
 
@@ -204,9 +210,14 @@ Deep EXR rendering is demand-driven whenever scene output or a compositor `File 
 | **UI Location** | Properties > Render > Performance > Deep > Simple Mode |
 
 ```python
+import bpy
 scene = bpy.context.scene
+scene.render.engine = "CYCLES"
+scene.render.save_output = True
+scene.render.image_settings.media_type = "IMAGE"
+scene.render.image_settings.file_format = "DEEP_EXR"
 scene.cycles.deep_simple_mode = True   # Simple mode (default)
-scene.cycles.deep_simple_mode = False  # Physical mode (native depth colors)
+# scene.cycles.deep_simple_mode = False  # Physical
 ```
 
 ### `CyclesRenderSettings.deep_tile_budget_mb`

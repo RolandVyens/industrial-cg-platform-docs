@@ -17,7 +17,7 @@ This gives lighting artists and compositors the same level of control per lightg
 
 - **Fine-grained relighting** — Adjust individual light contributions by their component type in comp, not just by overall intensity.
 - **Per-lightgroup breakdown** — See exactly how each lightgroup contributes to diffuse, glossy, transmission, and volume independently.
-- **Aggregate balance** — The sum of all per-lightgroup lobe passes reconstructs back to the combined beauty pass, enabling reliable round-trip compositing.
+- **Balance check** — Compare the split passes against the same group’s combined contribution.
 - **Production-proven** — Validated on real production scenes with area, point, spot, and sun light types.
 
 ## How To Enable
@@ -74,9 +74,9 @@ Combined_<lg> ≈ Σ (Lobe_Direct_<lg> + Lobe_Indirect_<lg>)
 for each lightgroup. This means:
 
 - **Emissive mesh lightgroups** are combined-only by design (no lobe split).
-- **Finite lights** (area, point, spot, sun) fully reconstruct through their lobe passes.
+- **Analytical lights** — Check Area, Point, Spot and Sun contributions before denoising or grading.
 - **World/environment lightgroups** correctly write lobe passes even when `Background pass` and `Emission pass` are disabled in the view layer.
-- **Environment Fog (`Atmosphere Volume`)** automatically routes each light's atmospheric fog contribution into its lightgroup's `Combined_<lg>`, `volume_<lg>`, and `volume_direct_<lg>` passes.
+- **Atmosphere Volume** — In the candidate, fog contributes to the group’s Combined pass and the enabled Volume Combined and Volume Direct passes.
 
 ## Compositor & Nuke Workflow
 
@@ -98,7 +98,7 @@ Manually wiring `Shuffle` and `Merge` trees for dozens of `<lobe>_<direct|indire
 :::
 
 ::: tip
-A useful compositing check: the sum of all lightgroup lobe passes (plus emissive `Combined_<lg>` passes) should closely match the overall `rgba` beauty pass.
+For each lobe, use either Combined or Direct + Indirect. Adding both counts light twice. Compare the sum with the group’s `Combined_<lg>` before grading. Include mesh emission and ungrouped contributions separately when checking Beauty.
 :::
 
 ## Known Limitations

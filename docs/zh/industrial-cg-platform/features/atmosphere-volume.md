@@ -5,7 +5,7 @@ cover: "/features/atmosphere-volume.webp"
 ---
 # 实时大气灯光雾
 
-<Badge type="tip" text="已发布" />
+<Badge type="warning" text="候选版" />
 
 ## 功能介绍
 
@@ -19,10 +19,10 @@ cover: "/features/atmosphere-volume.webp"
 ## 核心优势
 
 - **大规模多灯快速体积光** — 面向复杂多灯光 VFX 场景设计（从单扇窗户光柱到数百上千盏聚光灯），逐灯采样与相机采样直接联动，稳定呈现细光束。
-- **四类解析光源支持** — 完整支持 **Point**、**Spot**、**Area** 与 **Sun** 四类光源的雾散射、阴影遮挡与衰减。
+- **光源类型** — Point、Spot 和 Area 可产生局部光束。Sun 提供方向性散射与阴影，保留相机视线上的吸收，不额外计算到太阳的光程吸收。
 - **程序化浓度与色彩输入** — `Density` 与 `Color` 接口支持接入程序化节点树（例如通过 `Geometry > Position` 驱动高度衰减或噪波变化）。
 - **独立 `Atmosphere` 通道与灯光组联动** — 可将相机可见的雾贡献与不透明度遮罩输出为独立 `Atmosphere` 渲染通道，同时自动将各灯光组的雾光写入现有 `volume_<lg>` / `volume_direct_<lg>` 与 `Combined_<lg>` 通道。
-- **原生 Deep EXR 深度输出** — 在 **CPU** 与 **NVIDIA RTX OptiX** 后端下原生支持 **Alpha-only**、**Simple** 与 **Physical** 三种 Deep EXR 模式，满足 Nuke `DeepMerge` 无损插片合成需求。
+- **Deep EXR** — CPU 与 NVIDIA RTX OptiX 支持用 Alpha-only 输出遮罩，或用 Simple 和 Physical 输出带颜色的 Deep。
 
 ## 如何启用
 
@@ -74,14 +74,14 @@ cover: "/features/atmosphere-volume.webp"
 
 ### 按灯光组路由至体积通道
 
-当 ViewLayer 开启 **Light Pass AOVs** 时，`Atmosphere Volume` 会自动将每盏灯产生的雾散射写入所属灯光组现有的 **`Combined_<lg>`**、**`volume_<lg>`** 与 **`volume_direct_<lg>`** 通道，无需额外新增专属大气灯组通道，可直接兼容现有 Nuke 重打光工程与 [Auto Light Shuffle](/zh/auto-light-shuffle/)。
+分组灯光的雾光计入 `Combined_<lg>`。在 **Light Pass AOVs > Volume** 中勾选 **Combined** 才会输出 `volume_<lg>`，勾选 **Direct** 才会输出 `volume_direct_<lg>`。两者都含同一份直接雾光，合成时只计一次。
 
 ### 原生 Deep EXR 深度输出
 
 `Atmosphere Volume` 在 **CPU** 与 **NVIDIA RTX OptiX** 后端下与 [Deep EXR 深度输出](/zh/industrial-cg-platform/features/deep-exr) 原生打通：
 
 - 支持 **Alpha-only**、**Simple** 与 **Physical** 三种 Deep EXR 模式。
-- 可与表面几何体、彩色半透明物体及局部物体体积共存，完整保留大气深度区间，在 Nuke `DeepMerge` 中实现无损前景/背景插片。
+- 在 Nuke 中按实际插片深度检查遮挡。采样与压缩会影响浓雾的透明度。
 
 ## 已知限制
 

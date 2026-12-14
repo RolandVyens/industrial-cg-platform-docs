@@ -13,7 +13,7 @@ This page documents the Python operators and the shared Qt runtime API that Indu
 | Property | Value |
 | --- | --- |
 | **Operator ID** | `wm.blender_vfx_viewlayer_manager_show` |
-| **Label** | `ViewLayer Manager` |
+| **Label** | `Open ViewLayer Manager` |
 | **Description** | Open or bring to front the ViewLayer Manager window |
 | **Category** | Window Manager |
 
@@ -39,6 +39,10 @@ The topbar launcher button is added in:
 scripts/startup/bl_ui/space_topbar.py
 ```
 
+### `wm.icp_mcp`
+
+In candidate builds, `bpy.ops.wm.icp_mcp(action="CONFIGURE")` opens the [MCP configuration window](/en/industrial-cg-platform/features/mcp-server). Actions include `START`, `STOP`, `CHECK`, `COPY` and `INSTALL`. Client identifiers are `claude`, `cursor`, `vscode` and `codex`.
+
 ## Shared Qt Runtime API
 
 The shared Qt runtime wrapper module at `scripts/modules/blender_vfx_qt` provides the following public API:
@@ -57,7 +61,7 @@ ensure_runtime()  # Enables the runtime extension and imports PySide6
 - Enables the `blender_vfx_qt_runtime` system extension if not already enabled.
 - Installs bundled wheels (BQt, PySide6, etc.) into the session's Python path.
 - Sets safe-mode environment variables: `BQT_DISABLE_WRAP=1`, `BQT_AUTO_ADD=0`, etc.
-- Only runs the setup once per session; subsequent calls are no-ops.
+- Reuses the runtime and checks package origins on subsequent calls. Importing an external PySide6 first can cause `RuntimeError`.
 
 ### `blender_vfx_qt.present_window(widget)`
 
@@ -84,13 +88,18 @@ present_window(my_window_instance)
 Creates or shows a singleton Qt window, using a caching dictionary and a factory function to ensure only a single instance of the window is active.
 
 ```python
-from blender_vfx_qt import show_unique_window
-from blender_vfx_viewlayer_manager.window import ViewLayerManagerWindow
+from blender_vfx_qt import ensure_runtime, show_unique_window
+
+bqt = ensure_runtime()
+from PySide6.QtWidgets import QDialog
 
 _window_cache = {"value": None}
 
 def factory():
-    window = ViewLayerManagerWindow()
+    window = QDialog()
+    window.setObjectName("ICPExampleDialog")
+    window.setWindowTitle("ICP Example")
+    bqt.add(window, unique=True)
     return window
 
 show_unique_window(_window_cache, factory)
@@ -128,7 +137,7 @@ if qt_window_is_alive(my_window):
 
 ## Bundled Runtime Stack
 
-The Qt runtime is provided by these bundled wheels:
+The table lists the Windows wheels. The Linux candidate uses a separate X11 bQt build and Qt 6.9.3 wheels.
 
 | Package | Version | License |
 | --- | --- | --- |

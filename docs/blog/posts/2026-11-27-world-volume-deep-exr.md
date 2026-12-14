@@ -100,6 +100,6 @@ In full-frame World Volume shots, you are genuinely storing tens of millions of 
 ## 5. Current Boundaries & Choosing the Right Fog Tool
 
 * **Current Scope**: World Volume Deep supports native `World Output → Volume` shaders with real extinction/scattering on **CPU** and **NVIDIA RTX OptiX**. Pure zero-extinction volumetric emission, colored transmission, and Deep Shadow Catcher remain outside the current Deep EXR scope.
-* **Need Fast Volumetric Light Beams Instead of Full-Scene World Volume?** If your shot needs Arnold-style volumetric spotlight/area beams ("God Rays") with near-real-time viewport feedback and native Deep EXR output—without full-scene volumetric path tracing—check out our [Atmosphere Volume 90% Devlog](/blog/posts/2026-11-26-atmosphere-volume-devlog).
+* **Volumetric light beams** — For spotlight and area light beams, interactive viewport tests and native Deep EXR output, see our [Atmosphere Volume engineering update](/blog/posts/2026-11-26-atmosphere-volume-devlog).
 
 World Volume Deep Support is available right now in **[Industrial CG Platform 5.3.0](/en/industrial-cg-platform/releases/)**. For configuration steps and Nuke workflow guidance, see the **[Deep EXR Feature Manual](/en/industrial-cg-platform/features/deep-exr)**.

@@ -12,11 +12,11 @@ Non. Industrial CG Platform est un fork de Blender maintenu par la communauté. 
 
 ### Les fichiers `.blend` sont-ils compatibles avec Blender officiel ?
 
-Oui. Les fichiers créés dans Industrial CG Platform peuvent être ouverts directement dans Blender officiel. Les fonctionnalités personnalisées (Deep EXR, passes par lobe, etc.) ne seront tout simplement pas disponibles — les données spécifiques sont préservées dans le fichier mais ignorées par la version officielle. Pour une comparaison complète fonctionnalité par fonctionnalité, consultez [Industrial CG Platform vs Blender officiel](/fr/vs-stock-blender/).
+Travaillez sur une copie du `.blend` entre versions compatibles. Blender officiel ne dispose pas de certains nœuds ICP comme `Atmosphere Volume`. Le rendu peut changer et un nouvel enregistrement peut perdre des données. Conservez l’original ICP.
 
 ### À quelle fréquence fusionnez-vous les modifications amont (upstream) de Blender ?
 
-Notre branche de staging `vfx-rendering-branch` intègre régulièrement les modifications de la branche principale `origin/main` de Blender. Les fusions sont validées sur plusieurs configurations de test avant d'être synchronisées dans la branche de production `industrial-cg-platform`.
+Il n’existe pas de calendrier public fixe. Consultez les [notes de version](/fr/industrial-cg-platform/releases/) et lancez `blender.exe --version` pour identifier la version et le hash du plan.
 
 ### Puis-je utiliser mes add-ons Blender existants ?
 
@@ -35,7 +35,7 @@ Oui. La sortie Deep EXR, les passes par lobe de lightgroup et la couleur d'ombre
 
 ### Quel est l'impact sur le temps de rendu des passes par lobe de lightgroup ?
 
-Les passes par lobe n'ajoutent qu'un impact infime sur le temps de rendu global. Le coût principal réside dans l'augmentation de la taille des fichiers EXR en sortie (plus de couches d'images). Le calcul de l'équilibre global s'effectue de manière intégrée au cours du processus d'intégration de la lumière de Cycles.
+Les passes supplémentaires consomment de la mémoire et augmentent les écritures. Comparez la même image à échantillonnage identique, écriture EXR incluse. Activez uniquement les composantes utiles.
 
 ## Gestionnaire de ViewLayer
 

@@ -24,7 +24,7 @@ Les paramètres d'overscan sont situés dans l'onglet **Propriétés de sortie (
 
 1. Définissez le moteur de rendu (**Render Engine**) sur `Cycles`.
 2. Désactivez l'option **Render Region** dans le panneau Format (l'overscan est désactivé lorsque la région de rendu est active).
-3. Définissez le format de fichier sur `OpenEXR`, `OpenEXR Multilayer`, ou `Deep EXR`.
+3. Pour une image simple, choisissez **Media Type > Image** puis `OpenEXR` ou `Deep EXR`. Pour un fichier multicouche, sélectionnez **Media Type > Multi-Layer EXR**.
 4. Configurez vos marges d'overscan dans le panneau **Overscan**.
 
 <figure class="doc-screenshot doc-screenshot--wide">
@@ -65,10 +65,10 @@ Pour que les logiciels de compositing en aval (tels que Foundry Nuke ou Blackmag
     │         │                                              │         │
     │         │                                              │         │
     │         │                                              │         │
-    │         │                                  (1920, 1080)│         │
+    │         │                                  (1919, 1079)│         │
     │         └──────────────────────────────────────────────┘         │
     │                                                                  │
-    │                                                      (2112, 1272)│
+    │                                                      (2111, 1271)│
     └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -79,7 +79,7 @@ Lors de l'importation dans les logiciels de compositing, le fichier s'alignera n
 - **Pas de rendu en temps réel dans la vue (Viewport)** — Il n'y a pas de rendu en temps réel dans la vue caméra en dehors des limites du cadre. L'overscan de la vue se limite à la ligne guide de cadre de sécurité extérieure.
 - **Région de rendu exclusive** — L'activation de la région de rendu (Render Region) désactive le rendu d'overscan ainsi que les lignes guides de la vue.
 - **Cycles uniquement** — Les moteurs de rendu non-Cycles ne prennent pas en charge cette fonctionnalité.
-- **Une seule scène par rendu Overscan** — L'overscan prend en charge plusieurs View Layers au sein d'une même scène, mais un graphe de compositeur qui déclenche le rendu d'une autre scène avec Overscan activé renvoie une erreur avant le début du rendu.
+- **Une seule scène** — Plusieurs ViewLayers sont possibles dans une scène. Si le compositeur lance le rendu d’une seconde scène et que l’une des deux utilise Overscan, le rendu s’arrête avant le premier échantillon.
 
 ## Voir aussi
 

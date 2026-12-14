@@ -33,7 +33,7 @@ It is built on [BQt](https://github.com/techartorg/bqt) and ships as a bundled B
 </figure>
 
 ::: info
-On first click, the bundled BQt runtime extension is automatically enabled for the current session. You do not need to manually enable any extensions.
+The manager loads Qt automatically. The Windows GUI may preload it at startup.
 :::
 
 ## Manager Window Layout
@@ -52,7 +52,7 @@ Edits the currently selected ViewLayer with sections for:
 
 #### Basic
 
-Displays core per-ViewLayer controls: **Name**, **Use For Rendering**, **Deep** (intentionally English-only label), and **Samples**.
+**Name**, **Use For Rendering** and **Samples** apply to the selected ViewLayer. **Deep** marks that layer for node creation by Industrial AOV Connector. To render Deep data, configure a [Deep EXR output](/en/industrial-cg-platform/features/deep-exr).
 
 #### Passes
 
@@ -64,7 +64,7 @@ Organized in Blender-native subgroups (for Cycles):
 | **Light** | Diffuse (Direct/Indirect), Glossy (Direct/Indirect), Transmission (Direct/Indirect), Emission, Environment, Ambient Occlusion |
 | **Shader** | Diffuse Color, Glossy Color, Transmission Color |
 | **Effects / Utility** | Volume Direct, Volume Indirect, Shadow Catcher |
-| **Additional (Cycles)** | Dynamically discovered Cycles passes such as `Atmosphere`, Denoising Data, and Sample Count |
+| **Additional (Cycles)** | Extra passes detected in the build, including `Atmosphere` in the candidate |
 
 #### Cryptomatte
 

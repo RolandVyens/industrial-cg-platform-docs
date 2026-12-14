@@ -12,7 +12,7 @@ This page documents how Industrial CG Platform extends Blender's render pass and
 | --- | --- | --- |
 | `PASS_ATMOSPHERE` | `Atmosphere` | Dedicated RGBA pass delivering camera-visible `Atmosphere Volume` scattering contribution and opacity matte |
 
-Enabled via `view_layer.cycles.use_pass_atmosphere` (**View Layer Properties > Passes > Light > Atmosphere**). When Lightgroup Lobe Passes are active, `Atmosphere Volume` also writes each light's fog contribution into its lightgroup's `Combined_<lg>`, `volume_<lg>`, and `volume_direct_<lg>` passes.
+Enable `view_layer.cycles.use_pass_atmosphere` for the separate RGBA pass. Fog also contributes to `Combined_<lg>`. The RGB passes `volume_<lg>` and `volume_direct_<lg>` require the corresponding Volume toggles under Light Pass AOVs.
 
 ## Lightgroup Lobe Pass Registration
 
@@ -58,11 +58,11 @@ Per-lightgroup split passes are read back through their actual `PassType` identi
 Atmosphere and Lightgroup lobe passes are exposed as standard Blender render passes and appear in:
 - The Blender compositor as `Render Layers` node outputs.
 - The Image Editor's pass selector.
-- OpenEXR multilayer output as named layers.
+- Multi-Layer EXR as named layers. Set `scene.render.image_settings.media_type = "MULTI_LAYER_IMAGE"`. When reading multipart EXR, inspect all parts.
 
 ## Deep EXR Output Pipeline
 
-Deep EXR capture is demand-driven whenever scene output or a compositor `File Output` node targets `DEEP_EXR`:
+For each ViewLayer, connect exactly one `Render Layers` output directly to an unmuted `File Output` node set to `Deep EXR`. Use `Image` for RGBA + Z + ZBack or `Alpha` for A + Z + ZBack. Use separate nodes and paths for both. Keep denoising and grading on a separate flat branch.
 
 1. Cycles allocates per-tile deep sample storage controlled by `KernelFilm.use_deep_output` and `deep_simple_mode` (Simple vs. Physical) or Alpha-only mode.
 2. During path tracing, surface, object volume, World Volume, and `Atmosphere Volume` depth intervals are recorded into the tile deep buffer.

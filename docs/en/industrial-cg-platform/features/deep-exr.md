@@ -1,6 +1,6 @@
 ---
 title: How to Render Native Deep EXR in Blender Cycles for Nuke
-description: "Learn how to output native Deep EXR from Blender Cycles for lossless deep compositing in Nuke, and how it differs from standard Z-Depth."
+description: "Render Deep EXR in Blender Cycles for Nuke. Choose between color and alpha-only output, set merge tolerances and check depth intervals."
 cover: "/features/deep-exr.webp"
 ---
 # Deep EXR Output
@@ -9,15 +9,15 @@ cover: "/features/deep-exr.webp"
 
 ## What Is It
 
-Deep EXR is a rendering output format that stores per-sample depth information alongside color data. Unlike standard "flat" EXR files that only store the closest visible surface, Deep EXR preserves every depth sample that contributes to the final pixel. This enables **lossless deep compositing** in tools like Nuke, where CG layers can be merged based on their actual depth rather than simple over operations.
+A flat EXR stores one value per channel at each pixel. A Deep EXR can store multiple samples there, each with a front depth (`Z`), back depth (`ZBack`) and opacity. Nuke can use these depths to place a new element inside a shot.
 
 Industrial CG Platform adds native Deep EXR output support to Blender Cycles, making it possible to write deep compositing data directly from Blender without external conversion tools.
 
 ## Why Use It
 
-- **Lossless deep merge** — Combine multiple CG render layers in Nuke using `DeepMerge` without edge artifacts or manual holdout mattes.
-- **Per-sample depth** — Each pixel carries full depth information, allowing downstream compositors to slice, resample, and relight at arbitrary depth ranges.
-- **Volume, World Volume & Environment Fog support** — Object volumes, native Blender World Volume shaders, and [Environment Fog (Atmosphere Volume)](/en/industrial-cg-platform/features/atmosphere-volume) are all supported in Deep EXR output (Alpha-only, Simple, and Physical modes on CPU and NVIDIA RTX OptiX). Finite fog preserves depth intervals while remaining unbounded fog is recorded in a far-depth sample for lossless Nuke insertion.
+- **Depth compositing** — Use `DeepMerge` to combine overlapping elements and check the result with `DeepToImage`.
+- **Depth intervals** — Finite volumes carry depth intervals. The remaining unbounded World Volume contribution is stored in a far-depth sample.
+- **Volumes** — CPU and NVIDIA RTX OptiX support object volumes and native World Volume. Candidate builds also support [Atmosphere Volume](/en/industrial-cg-platform/features/atmosphere-volume).
 - **Direct scene output and compositor** — Works both as direct render output and through the Blender compositor.
 
 ## Choose an Output Path
@@ -28,10 +28,10 @@ Deep EXR is enabled automatically when either the scene output or a compositor F
 
 Use this path when the render should write one Deep EXR directly from the scene output settings.
 
-1. Open **Output Properties > Output**.
-2. Set **File Format** to `Deep EXR`.
+1. Open **Output Properties > Output** and enable **Save Output**. If an add-on disabled it, the format controls will be greyed out.
+2. Select **Media Type > Image**, then **File Format > Deep EXR**.
 3. Configure the color channels, color depth, codec, and merge tolerances in the same panel.
-4. Set the output path and render normally.
+4. Set the path and render the animation.
 
 <figure class="doc-screenshot doc-screenshot--compact">
 <a href="/screenshots/deep-exr/output-format-menu.webp" target="_blank" rel="noopener"><img src="/screenshots/deep-exr/output-format-menu.webp" alt="Blender Output Properties file format menu with Deep EXR selected" loading="lazy"></a>
@@ -48,13 +48,13 @@ Use this path when the render should write one Deep EXR directly from the scene 
 | Control | What it changes | Beginner guidance |
 | --- | --- | --- |
 | **File Format** | Selects native Deep EXR output and enables Deep rendering automatically. | Choose `Deep EXR`. |
-| **Color** | Selects which color channels are stored. It does not change `Z` or `ZBack`. | Must use `RGBA`. Deep EXR compositing requires the Alpha channel. |
+| **Color** | Choose `RGBA` for color and opacity. | For Alpha-only, use the compositor connection below. |
 | **Color Depth** | Controls RGBA storage only. `16-bit` uses half-float; `32-bit` uses full-float. `Z` and `ZBack` always remain 32-bit float. | Use 16-bit for smaller output or 32-bit for greater color and alpha precision. |
 | **Codec** | Compresses the Deep EXR file. Deep EXR supports None, RLE, and ZIPS. | `ZIPS` is the general lossless choice. |
 | **Deep Merge Tolerance** | Depth-distance threshold for merging compatible surface or volume samples, evaluated independently of alpha difference. Set `0` to disable depth-based compression. | Default `0.010`. Smaller values preserve more separate depth samples. |
 | **Alpha Merge Tolerance** | Local alpha-difference threshold (within the projected depth neighborhood), evaluated independently of depth tolerance. Set `0` to disable alpha-based compression. | Default `0.010`. Smaller values preserve more opacity detail. |
 
-`Deep Merge Tolerance` and `Alpha Merge Tolerance` operate independently — setting either to `0` disables only that respective compression rule. Color Depth does not change sample count or depth position; it only changes RGBA storage precision.
+Setting either tolerance to `0` disables only that merge rule. Even with both at zero, channel precision and the omission of samples that encode to all zeros can affect the result. A colored sample with zero alpha is retained.
 
 ### Option B: Compositor File Output
 
@@ -63,7 +63,7 @@ Use this path when the compositor must control the file path, naming, or image s
 1. Add a **File Output** node in the compositor.
 2. In **Node Format**, select `Image`, then set **File Format** to `Deep EXR`.
 3. Configure the node's color depth, codec, and merge tolerances.
-4. Add the required image sockets, connect the render data, and set the output paths.
+4. For each ViewLayer, connect exactly one `Render Layers` output directly to an unmuted `File Output` node set to `Deep EXR`. Use `Image` for RGBA + Z + ZBack or `Alpha` for A + Z + ZBack. Use separate nodes and paths for both. Keep denoising and grading on a separate flat branch.
 
 <figure class="doc-screenshot doc-screenshot--wide">
 <a href="/screenshots/deep-exr/compositor-file-output.webp" target="_blank" rel="noopener"><img src="/screenshots/deep-exr/compositor-file-output.webp" alt="Blender compositor File Output node configured to write Deep EXR" loading="lazy"></a>
@@ -73,7 +73,7 @@ Use this path when the compositor must control the file path, naming, or image s
 #### File Output Node Panels
 
 - **Node Format** — Contains the node-specific Deep EXR format, color depth, codec, and merge tolerances.
-- **Images** — Defines the image sockets written by this node.
+- **Images** — Keep one connected input per Deep node.
 - **Output Paths** — Controls the destination and naming for the node output.
 
 The File Output node stores its own format settings. Changing the scene Output panel does not configure this node.

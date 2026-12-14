@@ -33,7 +33,7 @@ ViewLayer 管理器是一个专用的、基于 Qt 的工具窗口，提供了一
 </figure>
 
 ::: info
-首次点击时，捆绑的 BQt 运行时扩展会在当前会话中自动启用。您无需手动前往偏好设置启用任何扩展。
+管理器自动加载 Qt 运行时。Windows 图形界面可能在启动时就完成预加载。
 :::
 
 ## 管理器窗口布局
@@ -52,7 +52,7 @@ ViewLayer 管理器是一个专用的、基于 Qt 的工具窗口，提供了一
 
 #### 基础设置 (Basic)
 
-集中显示当前 ViewLayer 的核心开关与设置：**Name**、**Use For Rendering**、**Deep**（按设计保持纯英文标签）以及 **Samples**。
+**Name**、**Use For Rendering** 和 **Samples** 作用于当前 ViewLayer。**Deep** 只标记需要 Industrial AOV Connector 创建 Deep 节点的层。实际渲染还要配置 [Deep EXR 输出](/zh/industrial-cg-platform/features/deep-exr)。
 
 #### 通道 (Passes)
 
@@ -64,7 +64,7 @@ ViewLayer 管理器是一个专用的、基于 Qt 的工具窗口，提供了一
 | **灯光 (Light)** | Diffuse (Direct/Indirect), Glossy (Direct/Indirect), Transmission (Direct/Indirect), Emission, Environment, Ambient Occlusion |
 | **着色器 (Shader)** | Diffuse Color, Glossy Color, Transmission Color |
 | **效果/实用工具 (Effects / Utility)** | Volume Direct, Volume Indirect, Shadow Catcher |
-| **附加通道 (Additional (Cycles))** | 自动发现的扩展 Cycles 通道，如 `Atmosphere`、Denoising Data 与 Sample Count 等 |
+| **Additional (Cycles)** | 按当前构建动态发现的额外通道，例如候选版的 `Atmosphere` |
 
 #### Cryptomatte
 

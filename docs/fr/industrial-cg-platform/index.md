@@ -35,13 +35,13 @@ cover: /splash.webp
   <a href="/fr/industrial-cg-platform/features/deep-exr" class="feature-bg-card" style="background-image: url('/features/deep-exr.webp')">
     <div class="feature-bg-overlay">
       <h3>Sortie Deep EXR</h3>
-      <p>Sortie de compositing profond native pour Cycles — écrit des données de profondeur par échantillon pour des fusions profondes sans perte dans Nuke et d'autres outils de compositing.</p>
+      <p>Exportez la couleur ou l’opacité avec les intervalles de profondeur pour le compositing dans Nuke.</p>
     </div>
   </a>
   <a href="/fr/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
     <div class="feature-bg-overlay">
       <h3>Brouillard lumineux atmosphérique</h3>
-      <p>Diffusion atmosphérique rapide et faisceaux volumétriques pour lumières Point, Spot, Area et Sun — avec Density/Color procéduraux, passes Volume par lightgroup et Deep EXR natif.</p>
+      <p>Version candidate · Diffusion atmosphérique rapide et faisceaux volumétriques pour lumières Point, Spot, Area et Sun — avec Density/Color procéduraux, passes Volume par lightgroup et Deep EXR natif.</p>
     </div>
   </a>
   <a href="/fr/industrial-cg-platform/features/exr-overscan" class="feature-bg-card" style="background-image: url('/features/overscan.webp')">
@@ -53,7 +53,7 @@ cover: /splash.webp
   <a href="/fr/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
     <div class="feature-bg-overlay">
       <h3>Correctif Light Motion Blur</h3>
-      <p>Corrige l'absence de flou de mouvement des lumières dans Blender officiel — échantillonnage temporel des lumières Point, Spot, Area et Sun avec Light Tree et obturateur Constant.</p>
+      <p>Version candidate · Corrige l'absence de flou de mouvement des lumières dans Blender officiel — échantillonnage temporel des lumières Point, Spot, Area et Sun avec Light Tree et obturateur Constant.</p>
     </div>
   </a>
   <a href="/fr/industrial-cg-platform/features/shadow-color" class="feature-bg-card" style="background-image: url('/features/shadow-color.webp'); background-position: 15% center;">
@@ -77,7 +77,7 @@ cover: /splash.webp
   <a href="/fr/industrial-cg-platform/features/mcp-server" class="feature-bg-card" style="background-image: url('/features/mcp-server.webp')">
     <div class="feature-bg-overlay">
       <h3>Serveur MCP (icp-blender-mcp)</h3>
-      <p>Serveur MCP léger dédié à Industrial CG Platform — documentation API Python ICP intégrée, diagnostics, contrôle TCP en direct et outils CLI en arrière-plan.</p>
+      <p>Version candidate · Connectez un client IA depuis le menu MCP pour examiner une scène active ou un fichier enregistré.</p>
     </div>
   </a>
 </div>
