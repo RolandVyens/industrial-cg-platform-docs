@@ -64,7 +64,7 @@ ViewLayer 管理器是一个专用的、基于 Qt 的工具窗口，提供了一
 | **灯光 (Light)** | Diffuse (Direct/Indirect), Glossy (Direct/Indirect), Transmission (Direct/Indirect), Emission, Environment, Ambient Occlusion |
 | **着色器 (Shader)** | Diffuse Color, Glossy Color, Transmission Color |
 | **效果/实用工具 (Effects / Utility)** | Volume Direct, Volume Indirect, Shadow Catcher |
-| **Additional (Cycles)** | 按当前构建动态发现的额外通道，例如候选版的 `Atmosphere` |
+| **Additional (Cycles)** | 按当前构建动态发现的额外通道，例如 `Atmosphere` |
 
 #### Cryptomatte
 

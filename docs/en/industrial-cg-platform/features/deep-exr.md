@@ -17,7 +17,7 @@ Industrial CG Platform adds native Deep EXR output support to Blender Cycles, ma
 
 - **Depth compositing** — Use `DeepMerge` to combine overlapping elements and check the result with `DeepToImage`.
 - **Depth intervals** — Finite volumes carry depth intervals. The remaining unbounded World Volume contribution is stored in a far-depth sample.
-- **Volumes** — CPU and NVIDIA RTX OptiX support object volumes and native World Volume. Candidate builds also support [Atmosphere Volume](/en/industrial-cg-platform/features/atmosphere-volume).
+- **Volumes** — CPU and NVIDIA RTX OptiX support object volumes and native World Volume. It also supports [Atmosphere Volume](/en/industrial-cg-platform/features/atmosphere-volume).
 - **Direct scene output and compositor** — Works both as direct render output and through the Blender compositor.
 
 ## Choose an Output Path

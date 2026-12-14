@@ -76,7 +76,7 @@ Combined_<lg> ≈ Σ (Lobe_Direct_<lg> + Lobe_Indirect_<lg>)
 - **自发光网格灯光组 (Emissive mesh lightgroups)** 在设计上为仅合并模式（不进行分量拆分）。
 - **解析灯光** — 在降噪、调色前核对 Area、Point、Spot 和 Sun 的贡献。
 - **世界/环境灯光组 (World/environment lightgroups)** 即使在视图层中禁用了 `Background pass` 和 `Emission pass`，也能正确写入分量通道。
-- **Atmosphere Volume** — 候选版将雾光计入组内 Combined，以及已启用的 Volume Combined 和 Volume Direct 通道。
+- **Atmosphere Volume** — 将雾光计入组内 Combined，以及已启用的 Volume Combined 和 Volume Direct 通道。
 
 ## 合成器与 Nuke 工作流程
 

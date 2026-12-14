@@ -64,7 +64,7 @@ Organisé en sous-groupes natifs de Blender (pour Cycles) :
 | **Lumière (Light)** | Diffuse (Direct/Indirect), Glossy (Direct/Indirect), Transmission (Direct/Indirect), Emission, Environment, Ambient Occlusion |
 | **Shader** | Diffuse Color, Glossy Color, Transmission Color |
 | **Effets / Utilitaires** | Volume Direct, Volume Indirect, Shadow Catcher |
-| **Additional (Cycles)** | Passes supplémentaires détectées, dont `Atmosphere` dans la version candidate |
+| **Additional (Cycles)** | Passes supplémentaires détectées, dont `Atmosphere` |
 
 #### Cryptomatte
 

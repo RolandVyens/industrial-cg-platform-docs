@@ -41,7 +41,7 @@ scripts/startup/bl_ui/space_topbar.py
 
 ### `wm.icp_mcp`
 
-Dans la version candidate, `bpy.ops.wm.icp_mcp(action="CONFIGURE")` ouvre la [configuration MCP](/fr/industrial-cg-platform/features/mcp-server). Les autres actions sont `START`, `STOP`, `CHECK`, `COPY` et `INSTALL`. Les identifiants client sont `claude`, `cursor`, `vscode` et `codex`.
+`bpy.ops.wm.icp_mcp(action="CONFIGURE")` ouvre la [configuration MCP](/fr/industrial-cg-platform/features/mcp-server). Les autres actions sont `START`, `STOP`, `CHECK`, `COPY` et `INSTALL`. Les identifiants client sont `claude`, `cursor`, `vscode` et `codex`.
 
 ## API d'exécution Qt partagée
 
@@ -137,7 +137,7 @@ if qt_window_is_alive(my_window):
 
 ## Pile d'exécution intégrée
 
-Ce tableau décrit les paquets Windows. La version candidate Linux utilise une variante X11 de bQt et des paquets Qt 6.9.3.
+Ce tableau décrit les paquets Windows. La version bêta Linux utilise une variante X11 de bQt et des paquets Qt 6.9.3.
 
 | Paquet | Version | Licence |
 | --- | --- | --- |

@@ -5,7 +5,7 @@ cover: "/features/atmosphere-volume.webp"
 ---
 # Real-Time Atmosphere Light Fog
 
-<Badge type="warning" text="Release candidate" />
+<Badge type="tip" text="Shipped" />
 
 ## What Is It
 

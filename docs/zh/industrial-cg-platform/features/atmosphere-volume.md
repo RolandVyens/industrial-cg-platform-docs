@@ -5,7 +5,7 @@ cover: "/features/atmosphere-volume.webp"
 ---
 # 实时大气灯光雾
 
-<Badge type="warning" text="候选版" />
+<Badge type="tip" text="已发布" />
 
 ## 功能介绍
 

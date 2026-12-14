@@ -41,7 +41,7 @@ scripts/startup/bl_ui/space_topbar.py
 
 ### `wm.icp_mcp`
 
-在候选版中，`bpy.ops.wm.icp_mcp(action="CONFIGURE")` 会打开 [MCP 配置窗口](/zh/industrial-cg-platform/features/mcp-server)。其他操作包括 `START`、`STOP`、`CHECK`、`COPY` 和 `INSTALL`。客户端标识为 `claude`、`cursor`、`vscode` 和 `codex`。
+`bpy.ops.wm.icp_mcp(action="CONFIGURE")` 会打开 [MCP 配置窗口](/zh/industrial-cg-platform/features/mcp-server)。其他操作包括 `START`、`STOP`、`CHECK`、`COPY` 和 `INSTALL`。客户端标识为 `claude`、`cursor`、`vscode` 和 `codex`。
 
 ## 共享 Qt 运行时 API
 
@@ -137,7 +137,7 @@ if qt_window_is_alive(my_window):
 
 ## 捆绑的运行时栈
 
-下表列出 Windows 包的依赖。Linux 候选版使用单独的 X11 bQt 构建及 Qt 6.9.3 依赖包。
+下表列出 Windows 包的依赖。Linux Beta 版使用单独的 X11 bQt 构建及 Qt 6.9.3 依赖包。
 
 | 包名 | 版本 | 许可证 |
 | --- | --- | --- |

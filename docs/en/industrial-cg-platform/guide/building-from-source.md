@@ -20,7 +20,7 @@ This guide follows the current **Industrial CG Platform** Windows x64 Release bu
 
 ## Clone & Fetch Dependencies
 
-The commands below use the full-history candidate branch. Check its [checkout notes](https://github.com/RolandVyens/industrial-cg-platform/blob/history/5.3.1/doc/readme/source-history.md) when changing branches. A source ZIP omits the Git history needed here.
+The commands below use the full-history source branch. Check its [checkout notes](https://github.com/RolandVyens/industrial-cg-platform/blob/history/5.3.1/doc/readme/source-history.md) when changing branches. A source ZIP omits the Git history needed here.
 
 ```powershell
 $previousSmudge = $env:GIT_LFS_SKIP_SMUDGE

@@ -5,7 +5,7 @@ cover: "/features/light-motion-blur.webp"
 ---
 # Correctif Light Motion Blur
 
-<Badge type="warning" text="Version candidate" />
+<Badge type="tip" text="Publié" />
 
 ## Qu'est-ce que c'est
 

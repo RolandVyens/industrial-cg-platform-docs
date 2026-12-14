@@ -24,7 +24,7 @@ faq: true
 | **[ViewLayer 管理器](/zh/industrial-cg-platform/features/viewlayer-manager)** | 需在属性面板逐层手动勾选通道，无内置批量预设管理器（基础批处理需自行写 Python 脚本）。 | 独立 Qt 窗口集中管理 ViewLayer、渲染通道、Shader AOV 与灯光组，支持多图层一键套用批量预设。 |
 | **[内置 Qt 运行时 (bQt)](/zh/industrial-cg-platform/api/bqt-usage)** | 原版 Blender 未内置 Qt 集成（需手动配置第三方 Python 包与事件循环）。 | 运行时内置 Qt 6（通过 bQt 系统扩展集成），开箱驱动 ViewLayer 管理器及工作室 Qt 工具。 |
 
-候选版新增[实时大气灯光雾](/zh/industrial-cg-platform/features/atmosphere-volume)、[灯光运动模糊修复](/zh/industrial-cg-platform/features/light-motion-blur)和[内置 MCP Server](/zh/industrial-cg-platform/features/mcp-server)。公开下载包的功能请以[发布说明](/zh/industrial-cg-platform/releases/)为准。
+平台同时提供[实时大气灯光雾](/zh/industrial-cg-platform/features/atmosphere-volume)、[灯光运动模糊修复](/zh/industrial-cg-platform/features/light-motion-blur)和[内置 MCP Server](/zh/industrial-cg-platform/features/mcp-server)。公开下载包的功能请以[发布说明](/zh/industrial-cg-platform/releases/)为准。
 ## 2. 为什么必须做成分支，而不是普通插件？
 
 Blender 的 Python API 很适合搭建界面、场景批处理或合成器连线，但它无法改写 Cycles 追踪光线的方式、积分器累加渲染通道的逻辑、OpenEXR 深度/画幅元数据的写出，也无法自带一套免配置的 Qt 运行时。Industrial CG Platform 的所有扩展都落在分支层面，原因如下：

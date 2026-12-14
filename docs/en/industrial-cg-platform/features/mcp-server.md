@@ -5,7 +5,7 @@ cover: "/features/mcp-server.webp"
 ---
 # Industrial CG Platform MCP Server (`icp-blender-mcp`)
 
-<Badge type="warning" text="Release candidate" />
+<Badge type="tip" text="Shipped" />
 
 ## What Is It
 

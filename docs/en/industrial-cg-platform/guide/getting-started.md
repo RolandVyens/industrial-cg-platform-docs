@@ -13,7 +13,7 @@ description: "Get started with Industrial CG Platform, a VFX fork of stock Blend
 
 It is not a general Blender fork with random extras. It is a production-oriented Blender platform for VFX studios, artists, TDs, pipeline developers, and small teams who need VFX-style rendering behavior directly inside a Blender-based toolchain.
 
-The candidate builds add [Atmosphere Volume](/en/industrial-cg-platform/features/atmosphere-volume), [Light Motion Blur](/en/industrial-cg-platform/features/light-motion-blur) and the [bundled MCP server](/en/industrial-cg-platform/features/mcp-server). Check [Releases](/en/industrial-cg-platform/releases/) for the features available in your download.
+Industrial CG Platform also includes [Atmosphere Volume](/en/industrial-cg-platform/features/atmosphere-volume), [Light Motion Blur](/en/industrial-cg-platform/features/light-motion-blur) and the [bundled MCP server](/en/industrial-cg-platform/features/mcp-server). Check [Releases](/en/industrial-cg-platform/releases/) for the features available in your download.
 
 ## Who Is It For?
 

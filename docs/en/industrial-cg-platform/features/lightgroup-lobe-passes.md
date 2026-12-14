@@ -76,7 +76,7 @@ for each lightgroup. This means:
 - **Emissive mesh lightgroups** are combined-only by design (no lobe split).
 - **Analytical lights** — Check Area, Point, Spot and Sun contributions before denoising or grading.
 - **World/environment lightgroups** correctly write lobe passes even when `Background pass` and `Emission pass` are disabled in the view layer.
-- **Atmosphere Volume** — In the candidate, fog contributes to the group’s Combined pass and the enabled Volume Combined and Volume Direct passes.
+- **Atmosphere Volume** — Fog contributes to the group’s Combined pass and the enabled Volume Combined and Volume Direct passes.
 
 ## Compositor & Nuke Workflow
 

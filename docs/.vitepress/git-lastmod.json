@@ -8,7 +8,7 @@
     "blob": "49d187c4051de5f15dcec82d61c88e07daa261be"
   },
   "blog/posts/2026-07-22-deep-exr-compositing.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "469a746775f02ebccd39367988a24795b4fe85c4"
   },
   "blog/posts/2026-07-22-lightgroup-lobe-passes.md": {
@@ -24,11 +24,11 @@
     "blob": "442d9996f4844826765016782f9147c889389514"
   },
   "blog/posts/2026-11-26-atmosphere-volume-devlog.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "8b141b850a2bc66793b8d7c7b21e973c94204c86"
   },
   "blog/posts/2026-11-27-world-volume-deep-exr.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "ec6ae5b8918d7de06e0fea7e62ac3752b37e758a"
   },
   "en/aio-ocio/index.md": {
@@ -52,11 +52,11 @@
     "blob": "0291a1c1d53af6f13cc4e58614a91e893fc0a999"
   },
   "en/blender-to-nuke-workflow/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "2ebf474bcbdfe50af966bd0c65a39603573f0d29"
   },
   "en/blender-vfx-pipeline/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "4b7a34f025b1db251afdeab647eb1f220d4ff95d"
   },
   "en/donate.md": {
@@ -64,7 +64,7 @@
     "blob": "243180297921654f80b4e822769625e94b0ddf81"
   },
   "en/feature-tracking.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "aae8775a124b4e033b35c5914ff8aaadc0d79e48"
   },
   "en/index.md": {
@@ -76,7 +76,7 @@
     "blob": "1732513ce3c5f115ccac0abc89e971929bf6d916"
   },
   "en/industrial-aov-connector/manual/advanced-mode.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "4ed161865a06a26997193eb116bf881eaf127e3b"
   },
   "en/industrial-aov-connector/manual/basic-mode.md": {
@@ -100,80 +100,80 @@
     "blob": "709c3b6523978e431a6befbf6302cd84e8c3b3a1"
   },
   "en/industrial-cg-platform/api/bqt-usage.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "25c118ba43045317e130be37d978610f93ce790f"
   },
   "en/industrial-cg-platform/api/cycles-kernel.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "d5a788d92fc6f164bf64434af8685e15e15e78c7"
   },
   "en/industrial-cg-platform/api/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "7bb318b53adbbf0654bf7e808f38e152a2945d84"
   },
   "en/industrial-cg-platform/api/pass-system.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "da84d4085d015d2c94a834c71e3efb032c689cf6"
   },
   "en/industrial-cg-platform/api/python-operators.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "742206ee1590cef8b55ae27e8f2de494d8ead3ea"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "ec727dd3af7b864f25b2add90511676b383eeac7"
   },
   "en/industrial-cg-platform/api/rna-properties.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "c5dbdbda5b324cb604a348083bf3b27b1df085bd"
   },
   "en/industrial-cg-platform/features/atmosphere-volume.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "0f77ed51283d86c160d7886d1e4701ccb3515cf0"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "9045faf744bd9bcd4fb2660197951fb1da457131"
   },
   "en/industrial-cg-platform/features/deep-exr.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "1898da0bb342c52f1ebbdb1289bb405c4c96c233"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "9a6924b953a17a452d6de2d0bfb8d8f344201b9a"
   },
   "en/industrial-cg-platform/features/exr-overscan.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "041fa4475f84e44b7cb4ec3d951d84c5079990a5"
   },
   "en/industrial-cg-platform/features/light-motion-blur.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "c4bde5c95fdae091a245639ad0e3b4ed2b0d36b6"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "bdcd4e5c96d8c677ebd2764c5848035d7cbe8378"
   },
   "en/industrial-cg-platform/features/lightgroup-lobe-passes.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "485566afe10e1e049343485b2439f85f8e5914f6"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "0bae456dc1a6ab424813f47fc6aa648ff37dfdad"
   },
   "en/industrial-cg-platform/features/mcp-server.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "5e3c9f41b99ff722c53d7987f601828f9f3629a4"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "41eda58a1e267301c6b2c60029c15507b91c79e7"
   },
   "en/industrial-cg-platform/features/shadow-color.md": {
     "lastmod": "2026-12-12T16:12:13.000Z",
     "blob": "58eae9d1613f78a602da409aac4c9aa719958b9c"
   },
   "en/industrial-cg-platform/features/viewlayer-manager.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "a3858d864c931f3e75de519a2037bb61accc3ccb"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "f37adffee25660c962baea44d069b448939af70f"
   },
   "en/industrial-cg-platform/guide/building-from-source.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "534c04bcb655f30c0d83b016571937542108ba71"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "51be0638acfa4c83609b91507424bef69d5ff94c"
   },
   "en/industrial-cg-platform/guide/faq.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "3f7bcd04da2312a79e76ee116d504433b1c8b100"
   },
   "en/industrial-cg-platform/guide/getting-started.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "0df1f440e9e2440c65503e87735bbc65e48e03e1"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "d1707f7ef1ebd4d0245c85fa3f83871efab4f9f0"
   },
   "en/industrial-cg-platform/guide/installation.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "c00b94924068a653ba2ab5934cad87ef7cb6e0a8"
   },
   "en/industrial-cg-platform/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "d8fd9c7bf94cdaf9c756b781aaa891df4fa6289c"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "597db891f6dd3310b9ae11323484e5b6284ee79c"
   },
   "en/industrial-cg-platform/releases/5.2.0-2026-05-19.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -184,8 +184,8 @@
     "blob": "e04f4a323b21d861f3f9f85589e326868a14ce1d"
   },
   "en/industrial-cg-platform/releases/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "787ccd8e451df09c83d51a8cad7d6ae2fe347b94"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "b9bc4db53ed826edcf344ca43ee75cd3e21e0bcf"
   },
   "en/industrial-light-aov-splitter/index.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -212,8 +212,8 @@
     "blob": "9cf248d8fe4e6415de07bda4f8f2c505eb35fde7"
   },
   "en/vs-stock-blender/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "6d33ea6a7bbe6ac59120f89dba37d5173a865f10"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "64b525562be0d7c0955ba80ef90e7ebc5db652d7"
   },
   "fr/aio-ocio/index.md": {
     "lastmod": "2026-11-28T07:47:24.000Z",
@@ -236,11 +236,11 @@
     "blob": "f0a3b36da6bb48c54b790abfdbdb029172a4224b"
   },
   "fr/blender-to-nuke-workflow/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "17bdb3afa3a788849c0a2b4cf6895208b68d437a"
   },
   "fr/blender-vfx-pipeline/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "9a3707d772ed2fdeac3627c408f51985dbfd71ba"
   },
   "fr/donate.md": {
@@ -248,7 +248,7 @@
     "blob": "9274924829a46942afb6272b1b3a3e5581087afc"
   },
   "fr/feature-tracking.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "5aa952d935f4b169a3a80c4d95ca7355eb2316e6"
   },
   "fr/index.md": {
@@ -260,7 +260,7 @@
     "blob": "6241805941aaa679964668fcf425550bcdd207b3"
   },
   "fr/industrial-aov-connector/manual/advanced-mode.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "cef75377bbc7cc2f4a2425b71252dbf9c0cf1ea0"
   },
   "fr/industrial-aov-connector/manual/basic-mode.md": {
@@ -284,80 +284,80 @@
     "blob": "3a6fbb16e62aee38fcf78909333e38eeadca97eb"
   },
   "fr/industrial-cg-platform/api/bqt-usage.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "1f8783e1114514b166568fc482eeae84cac8c4a7"
   },
   "fr/industrial-cg-platform/api/cycles-kernel.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "2d3275ae1ff976df82a61cfecba61d37e302159c"
   },
   "fr/industrial-cg-platform/api/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "ea6a19c915c5c2355a47370fa5dbeae6256c6d52"
   },
   "fr/industrial-cg-platform/api/pass-system.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "8bb4278a1937c657ff4f6bd03fafa108a607b378"
   },
   "fr/industrial-cg-platform/api/python-operators.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "b0c84c7c76a9b426472e8f48f54fdc0907097d85"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "546ef8189216cd9c08d756fa60534d9f89e33fc7"
   },
   "fr/industrial-cg-platform/api/rna-properties.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "ed10dfdab3aed71e2e4d13b45b9d649d99c4dc98"
   },
   "fr/industrial-cg-platform/features/atmosphere-volume.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "818a2ba9c3ca6241621620dfea358aacf090682c"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "3c43b911ee9ac9cdb57ef978b59d3a170c4c97e8"
   },
   "fr/industrial-cg-platform/features/deep-exr.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "039dedbf5d456d10874332f6d56ac195c6c858bd"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "e22fb78bc01b53f8b9b64dbdf84e5f1f9e1a93d7"
   },
   "fr/industrial-cg-platform/features/exr-overscan.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "78f81077af2a56681785e2ece5ac4daf70d6f869"
   },
   "fr/industrial-cg-platform/features/light-motion-blur.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "757b6b910bbb2ff2d3ac852e1bf32540fa6c68ed"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "f334aef1ede51392c49e8ae46f85907ec69cede7"
   },
   "fr/industrial-cg-platform/features/lightgroup-lobe-passes.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "eea7953865b7a3b40520fd7970a68dd8d0275d61"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "5f36868b29f637214a6338bfba66c996d1f078dd"
   },
   "fr/industrial-cg-platform/features/mcp-server.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "ec5b85919c5bcc7be1cfb9decb3678da7c44c6b1"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "a16d9bca37c8406c93299d16c78ed5d265d8fa0e"
   },
   "fr/industrial-cg-platform/features/shadow-color.md": {
     "lastmod": "2026-12-12T16:12:13.000Z",
     "blob": "30385da1792cba7d07d3e4b9b4ca90390a8ed143"
   },
   "fr/industrial-cg-platform/features/viewlayer-manager.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "5c6f7aa6d62d4ce2695014b648cd01013bc86615"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "8ea6abe8fec398eef590507b10aea205c5f5d9d7"
   },
   "fr/industrial-cg-platform/guide/building-from-source.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "c3d68961c6052ecffdc7b2e47fb730e187a6de9b"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "ce273afbc64f2f8904faa5d695996be1dc6e9f17"
   },
   "fr/industrial-cg-platform/guide/faq.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "f5899849dfc32fcc5c1b4a6626cb69199a5170b1"
   },
   "fr/industrial-cg-platform/guide/getting-started.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "0b276c04dfad2c3c606afce5eb0cb1fafe89129d"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "b555af5de4b652a757c1b81af9fba905f38de13e"
   },
   "fr/industrial-cg-platform/guide/installation.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "a3e6caf7c690b94e63248bde2794d6399606f1ac"
   },
   "fr/industrial-cg-platform/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "a04762b22cf54be58bac25c1e7c55349d3bd04c3"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "6337f48d971b6483064852f76cb071d215440f9d"
   },
   "fr/industrial-cg-platform/releases/5.2.0-2026-05-19.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -368,8 +368,8 @@
     "blob": "eccc5901bc9ec8fc76dd6d6e7d08fab6418d7fdb"
   },
   "fr/industrial-cg-platform/releases/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "5ceeee0b1c19fa4f07d162a762320837dc20b433"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "ef09ba18f5c5df899f2ddc627a72a29e427d1784"
   },
   "fr/industrial-light-aov-splitter/index.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -396,8 +396,8 @@
     "blob": "cefd64a44a764cba0f4a55e4e1497b9c29be082e"
   },
   "fr/vs-stock-blender/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "3ecab5faec54c6216df51571d474e4f900e650c4"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "52b58ef5a59edbb4c88f9f3195344c0427a8da18"
   },
   "index.md": {
     "lastmod": "2026-11-28T07:47:24.000Z",
@@ -424,11 +424,11 @@
     "blob": "3e8f361b08d8aa7952b505837170f532b66c6e1d"
   },
   "zh/blender-to-nuke-workflow/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "6fe168de7a271530c0b234c4100ef9f0b1813561"
   },
   "zh/blender-vfx-pipeline/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "083868a73e425ac2c442f0308004f1ffb2335265"
   },
   "zh/donate.md": {
@@ -436,7 +436,7 @@
     "blob": "dc93562aced942d1bfe1db83e4923594ae2b15a9"
   },
   "zh/feature-tracking.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "697ce85d872c5e3000a07f8aa1a63680c9b0428f"
   },
   "zh/index.md": {
@@ -448,7 +448,7 @@
     "blob": "7caaa0a918b5a4c2e18f8ea6fb16871e504d121f"
   },
   "zh/industrial-aov-connector/manual/advanced-mode.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "5f88acbfc92352a5cac9f7f916e50af845e062bb"
   },
   "zh/industrial-aov-connector/manual/basic-mode.md": {
@@ -472,80 +472,80 @@
     "blob": "ddb83f416c71efacc27c8cfef15d418ccbdc1d4e"
   },
   "zh/industrial-cg-platform/api/bqt-usage.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "002baabbbfff753c73ff12159a574c7396479b05"
   },
   "zh/industrial-cg-platform/api/cycles-kernel.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "899cc3cec8e41568778c4d29f879144a687647ec"
   },
   "zh/industrial-cg-platform/api/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "fe63ef5363c2b28ac6e46119a8fd7d7e214def82"
   },
   "zh/industrial-cg-platform/api/pass-system.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "2b4dbe42821cb855bfa89ae0a85fddf609cd49a6"
   },
   "zh/industrial-cg-platform/api/python-operators.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "e05476c42c452ac85f074b5d3c38e21fa2d542bf"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "6441d66f0550164b9008373197337efc3733ee13"
   },
   "zh/industrial-cg-platform/api/rna-properties.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "98b0b990bd24c1ef20d0037dc9ee435227dae098"
   },
   "zh/industrial-cg-platform/features/atmosphere-volume.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "816d837b01cc71780a03b8276a742cee503fa342"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "973f1b9bbd56bc3211250293cd10850533389f3c"
   },
   "zh/industrial-cg-platform/features/deep-exr.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "3bcb22db7c9203a8f7852273d69ed94e8ffd4bb8"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "a7c56fce9a1c33f9d7f2e0ba3679b72daabad1c7"
   },
   "zh/industrial-cg-platform/features/exr-overscan.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "9e1e4f95fe913a5fb83888a7ab7f2409252c4247"
   },
   "zh/industrial-cg-platform/features/light-motion-blur.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "8b3b1ab5e4b71bdeb05a885177ede764f0b59589"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "4c9b032bfb70901bddbdb2d0c350241dc8e1f6fc"
   },
   "zh/industrial-cg-platform/features/lightgroup-lobe-passes.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "83027e654595b4aa473a1a9584c4784bb9f0de5e"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "8c777bcbc5b15befdde76459f0cc5c06cf500c7c"
   },
   "zh/industrial-cg-platform/features/mcp-server.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "3ae14caadcbc5c87d6832505a62044268ce87100"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "48d2abb81d67469b94e9fc83cbee5957c2e88ec5"
   },
   "zh/industrial-cg-platform/features/shadow-color.md": {
     "lastmod": "2026-12-12T16:12:13.000Z",
     "blob": "79f548d018c94a451ae402aa90b2d6fb8b05c4c7"
   },
   "zh/industrial-cg-platform/features/viewlayer-manager.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "c4c3aa357dd3b50704a50a7cd5db771db7077d1f"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "d45b9682d4671af0973d1f493ff5a4bcd110d0c0"
   },
   "zh/industrial-cg-platform/guide/building-from-source.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "905cfa4f5f2283460c81f88e18b8e00c48196c31"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "23fdc044f523269737981a89fefd1f48a68c232b"
   },
   "zh/industrial-cg-platform/guide/faq.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "af4e8ec8480c709e84d74976d60f8b9af8cc3585"
   },
   "zh/industrial-cg-platform/guide/getting-started.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "beedd50e72862d79a8a6392e6ccb1b019dd49221"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "a95b8594dab8ff709a7415a240d61d9733d72d44"
   },
   "zh/industrial-cg-platform/guide/installation.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
+    "lastmod": "2026-12-14T15:03:10.000Z",
     "blob": "2e6f349f32cf1578916eec8f062ed1ee3c878ce8"
   },
   "zh/industrial-cg-platform/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "e660591375a408462782a48c014550e0a652ca59"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "fa569ef90680ef99b13d86d813411a789bf5952b"
   },
   "zh/industrial-cg-platform/releases/5.2.0-2026-05-19.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -556,8 +556,8 @@
     "blob": "7606cf06e9927d840e13be79dcab5afc1e8d54cc"
   },
   "zh/industrial-cg-platform/releases/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "e61ca945087c5106b67687dca6411abdf6812f94"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "458c89994dd2908f36e7e77b68394e33101bde9d"
   },
   "zh/industrial-light-aov-splitter/index.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -584,7 +584,7 @@
     "blob": "23dd5ee5e7ea2a9f7d5e9e740386013e10f0e34e"
   },
   "zh/vs-stock-blender/index.md": {
-    "lastmod": "2026-12-14T15:03:01.000Z",
-    "blob": "92c360943d1ac758e77fe42ae5b20cf0d3c1d08b"
+    "lastmod": "2026-12-14T15:10:53.000Z",
+    "blob": "59f31f2a6efb31bd53c036676399006bd15a6ec5"
   }
 }

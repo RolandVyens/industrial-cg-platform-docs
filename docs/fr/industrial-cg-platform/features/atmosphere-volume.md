@@ -5,7 +5,7 @@ cover: "/features/atmosphere-volume.webp"
 ---
 # Brouillard lumineux atmosphérique
 
-<Badge type="warning" text="Version candidate" />
+<Badge type="tip" text="Publié" />
 
 ## Qu'est-ce que c'est
 

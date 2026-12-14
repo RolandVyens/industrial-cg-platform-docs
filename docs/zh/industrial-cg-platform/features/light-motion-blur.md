@@ -5,7 +5,7 @@ cover: "/features/light-motion-blur.webp"
 ---
 # 灯光运动模糊 Fix (Light Motion Blur Fix)
 
-<Badge type="warning" text="候选版" />
+<Badge type="tip" text="已发布" />
 
 ## 功能介绍
 

@@ -13,7 +13,7 @@ description: "快速上手 Industrial CG Platform：面向影视特效工作室�
 
 它不是一个随意堆砌额外功能的普通 Blender 分支。它是一个面向生产的 Blender 平台，专为需要直接在基于 Blender 的工具链中获得 VFX 风格渲染行为的 VFX 工作室、艺术家、技术总监（TD）、流程开发人员和小型团队而设计。
 
-候选版新增[实时大气灯光雾](/zh/industrial-cg-platform/features/atmosphere-volume)、[灯光运动模糊修复](/zh/industrial-cg-platform/features/light-motion-blur)和[内置 MCP Server](/zh/industrial-cg-platform/features/mcp-server)。公开下载包的功能请以[发布说明](/zh/industrial-cg-platform/releases/)为准。
+平台同时提供[实时大气灯光雾](/zh/industrial-cg-platform/features/atmosphere-volume)、[灯光运动模糊修复](/zh/industrial-cg-platform/features/light-motion-blur)和[内置 MCP Server](/zh/industrial-cg-platform/features/mcp-server)。公开下载包的功能请以[发布说明](/zh/industrial-cg-platform/releases/)为准。
 
 ## 适用人群
 

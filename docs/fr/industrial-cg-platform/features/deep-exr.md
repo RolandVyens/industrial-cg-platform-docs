@@ -17,7 +17,7 @@ Industrial CG Platform ajoute une prise en charge native de la sortie Deep EXR �
 
 - **Compositing en profondeur** — Assemblez les éléments avec `DeepMerge` et vérifiez le résultat avec `DeepToImage`.
 - **Intervalles** — Les volumes finis conservent leurs intervalles. La contribution restante du World Volume infini est stockée dans un échantillon lointain.
-- **Volumes** — Le CPU et NVIDIA RTX OptiX prennent en charge les volumes d’objets et le World Volume natif. La version candidate prend aussi en charge [Atmosphere Volume](/fr/industrial-cg-platform/features/atmosphere-volume).
+- **Volumes** — Le CPU et NVIDIA RTX OptiX prennent en charge les volumes d’objets et le World Volume natif. Il prend également en charge [Atmosphere Volume](/fr/industrial-cg-platform/features/atmosphere-volume).
 - **Sortie directe et compositeur** — Fonctionne à la fois comme sortie de rendu de scène directe et via le nœud de sortie de fichier du compositeur Blender.
 
 ## Choisir un mode de sortie

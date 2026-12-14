@@ -20,7 +20,7 @@ description: "在 Windows 上按最新 Release 构建流程编译 Industrial CG 
 
 ## 克隆仓库与获取依赖
 
-以下命令使用保留完整历史的候选分支。切换分支时请核对相应的[源码恢复说明](https://github.com/RolandVyens/industrial-cg-platform/blob/history/5.3.1/doc/readme/source-history.md)。源码 ZIP 缺少这套流程需要的 Git 历史。
+以下命令使用保留完整历史的源码分支。切换分支时请核对相应的[源码恢复说明](https://github.com/RolandVyens/industrial-cg-platform/blob/history/5.3.1/doc/readme/source-history.md)。源码 ZIP 缺少这套流程需要的 Git 历史。
 
 ```powershell
 $previousSmudge = $env:GIT_LFS_SKIP_SMUDGE

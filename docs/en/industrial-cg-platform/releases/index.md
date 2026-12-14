@@ -11,7 +11,7 @@ import { data as releases } from '../../../releases.data.js'
 
 <div class="releases-container">
   <p style="color: var(--vp-c-text-3); font-size: 0.9rem; margin-bottom: 1.5rem;">
-    This snapshot lists public releases. The 5.3.1 candidate documentation also covers features under review.
+    Compiled statically from the main repository. Updated on build.
   </p>
   <div v-for="release in releases" :key="release.tag_name" class="release-card">
     <div class="release-card-content">

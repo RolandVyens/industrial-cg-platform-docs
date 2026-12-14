@@ -76,7 +76,7 @@ Pour chaque groupe de lumières, cela signifie :
 - **Les groupes de maillages émissifs** sont uniquement combinés par conception (pas de décomposition par lobe).
 - **Sources analytiques** — Vérifiez les contributions Area, Point, Spot et Sun avant débruitage ou étalonnage.
 - **Les groupes de monde/environnement** écrivent correctement les passes de lobe même si `Background pass` et `Emission pass` sont désactivés dans le view layer.
-- **Atmosphere Volume** — Dans la version candidate, le brouillard contribue à Combined et aux passes Volume Combined et Volume Direct activées.
+- **Atmosphere Volume** — Le brouillard contribue à Combined et aux passes Volume Combined et Volume Direct activées.
 
 ## Flux de travail Compositeur & Nuke
 

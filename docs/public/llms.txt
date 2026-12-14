@@ -1,6 +1,6 @@
 # Industrial CG Platform
 
-> Industrial CG Platform extends Blender Cycles with Deep EXR, EXR Overscan, lightgroup lobe passes, Shadow Color and a Qt ViewLayer Manager. Candidate builds add Atmosphere Volume, Light Motion Blur and a bundled MCP server. Check release notes before relying on a candidate feature.
+> Industrial CG Platform extends Blender Cycles with Deep EXR, EXR Overscan, lightgroup lobe passes, Shadow Color and a Qt ViewLayer Manager. It also provides Atmosphere Volume, Light Motion Blur, and a bundled MCP server.
 
 - Stable releases: Windows x64 portable ZIP (see Releases for current stable and LTS builds)
 - Linux support: Public Linux Beta pre-release available (Rocky Linux 8.10 / EL8 baseline, glibc 2.28+; pre-release for testing, not yet a stable release)
@@ -21,13 +21,13 @@
 ## Core Platform Features
 
 - [Deep EXR](https://cgweave.com/en/industrial-cg-platform/features/deep-exr): Cycles writes Deep EXR for surfaces, object volumes and native World Volume. On a Deep File Output node, connect one Render Layers output directly. Image gives RGBA, Z and ZBack. Alpha gives A, Z and ZBack. Simple redistributes undenoised Beauty. Physical records color by depth.
-- [Real-Time Atmosphere Light Fog (Atmosphere Volume)](https://cgweave.com/en/industrial-cg-platform/features/atmosphere-volume): Candidate feature. Fast atmospheric scattering and absorption for Point, Spot, Area, and Sun lights with procedural Density/Color inputs, dedicated `Atmosphere` pass, lightgroup Volume pass routing, and CPU/OptiX Deep EXR support.
-- [Light Motion Blur](https://cgweave.com/en/industrial-cg-platform/features/light-motion-blur): Candidate feature. Shutter-time world-space motion and parameter sampling for animated Point, Spot, Area, and Sun lights (ported from Blender QCycles by `qishao176`) with Light Tree and Constant shutter support.
+- [Real-Time Atmosphere Light Fog (Atmosphere Volume)](https://cgweave.com/en/industrial-cg-platform/features/atmosphere-volume): Fast atmospheric scattering and absorption for Point, Spot, Area, and Sun lights with procedural Density/Color inputs, dedicated `Atmosphere` pass, lightgroup Volume pass routing, and CPU/OptiX Deep EXR support.
+- [Light Motion Blur](https://cgweave.com/en/industrial-cg-platform/features/light-motion-blur): Shutter-time world-space motion and parameter sampling for animated Point, Spot, Area, and Sun lights (ported from Blender QCycles by `qishao176`) with Light Tree and Constant shutter support.
 - [EXR Overscan](https://cgweave.com/en/industrial-cg-platform/features/exr-overscan): Cycles overscan rendering preserving `displayWindow` and expanding `dataWindow` in OpenEXR metadata.
 - [Lightgroup Lobe Passes](https://cgweave.com/en/industrial-cg-platform/features/lightgroup-lobe-passes): Per-lightgroup direct and indirect diffuse, glossy, transmission, and volume passes in Cycles.
 - [Shadow Color](https://cgweave.com/en/industrial-cg-platform/features/shadow-color): Per-light and per-world artistic shadow tinting in Cycles.
 - [ViewLayer Manager](https://cgweave.com/en/industrial-cg-platform/features/viewlayer-manager): Standalone Qt/BQt window for ViewLayers, render passes, Shader AOVs, lightgroups, and batch presets.
-- [MCP Server (`icp-blender-mcp`)](https://cgweave.com/en/industrial-cg-platform/features/mcp-server): Candidate builds include the MCP server, Python dependencies and Blender bridge. Use MCP > Configure..., Start and Add or Update. Verify the live session with `get_icp_environment_info`. Use `get_icp_environment_info_for_cli` for saved projects. Connect trusted clients only.
+- [MCP Server (`icp-blender-mcp`)](https://cgweave.com/en/industrial-cg-platform/features/mcp-server): Includes the bundled MCP server, Python dependencies, and Blender bridge. Use MCP > Configure..., Start and Add or Update. Verify the live session with `get_icp_environment_info`. Use `get_icp_environment_info_for_cli` for saved projects. Connect trusted clients only.
 
 ## Pipeline Plugins & Color Management
 

@@ -24,7 +24,7 @@ Chaque ligne résume ce que chaque version fait réellement en sortie d'installa
 | **[Gestionnaire de ViewLayer](/fr/industrial-cg-platform/features/viewlayer-manager)** | Activation manuelle des passes couche par couche dans l'éditeur de propriétés, sans gestionnaire de préréglages par lots intégré (le traitement par lots doit être scripté en Python). | Fenêtre Qt autonome centralisant les ViewLayers, passes de rendu, Shader AOV, lightgroups et préréglages appliqués en un clic sur plusieurs couches. |
 | **[Runtime Qt intégré (bQt)](/fr/industrial-cg-platform/api/bqt-usage)** | Aucune intégration Qt fournie dans Blender officiel (nécessite une installation manuelle de paquets Python tiers et de la boucle d'événements). | Qt 6 intégré directement au runtime Blender via l'extension système bQt — alimente le gestionnaire de ViewLayer et les outils Qt studio prêts à l'emploi. |
 
-Les versions candidates ajoutent [Atmosphere Volume](/fr/industrial-cg-platform/features/atmosphere-volume), [Light Motion Blur](/fr/industrial-cg-platform/features/light-motion-blur) et le [serveur MCP intégré](/fr/industrial-cg-platform/features/mcp-server). Consultez les [notes de version](/fr/industrial-cg-platform/releases/) du paquet téléchargé.
+La plateforme inclut également [Atmosphere Volume](/fr/industrial-cg-platform/features/atmosphere-volume), [Light Motion Blur](/fr/industrial-cg-platform/features/light-motion-blur) et le [serveur MCP intégré](/fr/industrial-cg-platform/features/mcp-server). Consultez les [notes de version](/fr/industrial-cg-platform/releases/) du paquet téléchargé.
 
 ## 2. Pourquoi un fork plutôt qu'une simple extension ?
 

@@ -17,7 +17,7 @@ Industrial CG Platform 为 Blender Cycles 添加了原生 Deep EXR 输出支持�
 
 - **深度合成** — 使用 `DeepMerge` 合并重叠元素，再通过 `DeepToImage` 检查展平结果。
 - **深度区间** — 有限体积保留深度区间，无界 World Volume 的剩余贡献存入远端样本。
-- **体积支持** — CPU 和 NVIDIA RTX OptiX 支持物体体积与原生 World Volume。候选版还支持 [Atmosphere Volume](/zh/industrial-cg-platform/features/atmosphere-volume)。
+- **体积支持** — CPU 和 NVIDIA RTX OptiX 支持物体体积与原生 World Volume。同时支持 [Atmosphere Volume](/zh/industrial-cg-platform/features/atmosphere-volume)。
 - **合成器集成** — 同时支持直接场景渲染输出和 Blender 合成器节点输出。
 
 ## 选择输出方式

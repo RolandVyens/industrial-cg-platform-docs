@@ -20,7 +20,7 @@ Ce guide suit le workflow actuel de compilation Release Windows x64 d'**Industri
 
 ## Cloner le dépôt et récupérer les dépendances
 
-Ces commandes ciblent la branche candidate avec historique complet. Consultez les [instructions de récupération](https://github.com/RolandVyens/industrial-cg-platform/blob/history/5.3.1/doc/readme/source-history.md) lors d’un changement de branche. Le ZIP source ne contient pas l’historique Git requis.
+Ces commandes ciblent la branche source avec historique complet. Consultez les [instructions de récupération](https://github.com/RolandVyens/industrial-cg-platform/blob/history/5.3.1/doc/readme/source-history.md) lors d’un changement de branche. Le ZIP source ne contient pas l’historique Git requis.
 
 ```powershell
 $previousSmudge = $env:GIT_LFS_SKIP_SMUDGE

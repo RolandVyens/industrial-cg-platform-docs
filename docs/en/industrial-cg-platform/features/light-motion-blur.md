@@ -5,7 +5,7 @@ cover: "/features/light-motion-blur.webp"
 ---
 # Light Motion Blur Fix
 
-<Badge type="warning" text="Release candidate" />
+<Badge type="tip" text="Shipped" />
 
 ## What Is It
 

@@ -12,3 +12,6 @@ yarn-error.log*
 # Agent transient files (logs, screenshots, scratch scripts)
 .agents/tmp/
 .codex-remote-attachments/
+
+# Local media asset library (collected test renders & comparisons)
+media-library/

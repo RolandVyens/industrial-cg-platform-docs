@@ -41,7 +41,7 @@ scripts/startup/bl_ui/space_topbar.py
 
 ### `wm.icp_mcp`
 
-In candidate builds, `bpy.ops.wm.icp_mcp(action="CONFIGURE")` opens the [MCP configuration window](/en/industrial-cg-platform/features/mcp-server). Actions include `START`, `STOP`, `CHECK`, `COPY` and `INSTALL`. Client identifiers are `claude`, `cursor`, `vscode` and `codex`.
+`bpy.ops.wm.icp_mcp(action="CONFIGURE")` opens the [MCP configuration window](/en/industrial-cg-platform/features/mcp-server). Actions include `START`, `STOP`, `CHECK`, `COPY` and `INSTALL`. Client identifiers are `claude`, `cursor`, `vscode` and `codex`.
 
 ## Shared Qt Runtime API
 
@@ -137,7 +137,7 @@ if qt_window_is_alive(my_window):
 
 ## Bundled Runtime Stack
 
-The table lists the Windows wheels. The Linux candidate uses a separate X11 bQt build and Qt 6.9.3 wheels.
+The table lists the Windows wheels. The Linux Beta build uses a separate X11 bQt build and Qt 6.9.3 wheels.
 
 | Package | Version | License |
 | --- | --- | --- |

@@ -11,7 +11,7 @@ import { data as releases } from '../../../releases.data.js'
 
 <div class="releases-container">
   <p style="color: var(--vp-c-text-3); font-size: 0.9rem; margin-bottom: 1.5rem;">
-    Cette liste recense les versions publiques. La documentation de la version candidate 5.3.1 couvre aussi des fonctionnalités en cours de validation.
+    Compilé statiquement depuis le dépôt principal. Mis à jour lors du build.
   </p>
   <div v-for="release in releases" :key="release.tag_name" class="release-card">
     <div class="release-card-content">

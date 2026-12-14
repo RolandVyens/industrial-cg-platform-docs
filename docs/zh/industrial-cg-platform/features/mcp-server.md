@@ -5,7 +5,7 @@ cover: "/features/mcp-server.webp"
 ---
 # 专属 MCP 服务 (`icp-blender-mcp`)
 
-<Badge type="warning" text="候选版" />
+<Badge type="tip" text="已发布" />
 
 ## 功能介绍
 

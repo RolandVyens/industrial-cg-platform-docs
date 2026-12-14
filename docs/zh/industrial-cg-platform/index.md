@@ -40,7 +40,7 @@ cover: /splash.webp
   <a href="/zh/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
     <div class="feature-bg-overlay">
       <h3>实时大气灯光雾</h3>
-      <p>候选版 · 支持 Point、Spot、Area 与 Sun 光源的快速大气散射与体积光束，原生支持程序化 Density/Color、灯光组体积通道与 Deep EXR 输出。</p>
+      <p>支持 Point、Spot、Area 与 Sun 光源的快速大气散射与体积光束，原生支持程序化 Density/Color、灯光组体积通道与 Deep EXR 输出。</p>
     </div>
   </a>
   <a href="/zh/industrial-cg-platform/features/exr-overscan" class="feature-bg-card" style="background-image: url('/features/overscan.webp')">
@@ -52,7 +52,7 @@ cover: /splash.webp
   <a href="/zh/industrial-cg-platform/features/light-motion-blur" class="feature-bg-card" style="background-image: url('/features/light-motion-blur.webp')">
     <div class="feature-bg-overlay">
       <h3>灯光运动模糊 Fix</h3>
-      <p>候选版 · 修复了官方不支持的灯光运动模糊 — 在快门时间内支持 Point、Spot、Area 与 Sun 光源运动采样，兼容 Light Tree 与 Constant 快门。</p>
+      <p>修复了官方不支持的灯光运动模糊 — 在快门时间内支持 Point、Spot、Area 与 Sun 光源运动采样，兼容 Light Tree 与 Constant 快门。</p>
     </div>
   </a>
   <a href="/zh/industrial-cg-platform/features/shadow-color" class="feature-bg-card" style="background-image: url('/features/shadow-color.webp'); background-position: 15% center;">
@@ -76,7 +76,7 @@ cover: /splash.webp
   <a href="/zh/industrial-cg-platform/features/mcp-server" class="feature-bg-card" style="background-image: url('/features/mcp-server.webp')">
     <div class="feature-bg-overlay">
       <h3>专属 MCP 服务 (icp-blender-mcp)</h3>
-      <p>候选版 · 从 MCP 菜单连接 AI 客户端，检查实时场景或已保存的工程。</p>
+      <p>从 MCP 菜单连接 AI 客户端，检查实时场景或已保存的工程。</p>
     </div>
   </a>
 </div>

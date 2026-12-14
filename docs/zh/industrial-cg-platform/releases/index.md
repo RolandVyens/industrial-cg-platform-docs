@@ -11,7 +11,7 @@ import { data as releases } from '../../../releases.data.js'
 
 <div class="releases-container">
   <p style="color: var(--vp-c-text-3); font-size: 0.9rem; margin-bottom: 1.5rem;">
-    此处列出公开发布的安装包。5.3.1 候选版文档还包含正在验收的功能。
+    从主仓库静态编译生成，随站点构建自动更新。
   </p>
   <div v-for="release in releases" :key="release.tag_name" class="release-card">
     <div class="release-card-content">
