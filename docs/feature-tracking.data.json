@@ -8,197 +8,24 @@
   },
   "features": [
     {
-      "id": "atmosphere-volume",
-      "status": "in_progress",
-      "progress": 95,
-      "module": "World Shader · Cycles Volume",
-      "thumb": null,
-      "thumbPosition": null,
-      "releaseTrack": null,
-      "releaseTag": null,
-      "syncedHash": "9a89e8b2c1aae0a5",
-      "links": [
-        {
-          "href": "/{locale}/industrial-cg-platform/features/atmosphere-volume",
-          "external": false,
-          "primary": true,
-          "label": {
-            "en": "Feature Manual →",
-            "zh": "阅读功能手册 →",
-            "fr": "Manuel de la fonctionnalité →"
-          }
-        }
-      ],
-      "i18n": {
-        "en": {
-          "titleHtml": "Real-Time World Light Fog (<code>Atmosphere Volume</code>)",
-          "badge": "In Progress · Viewport & Deep Verified",
-          "descHtml": "The Cycles <code>Atmosphere Volume</code> World shader adds light beams and distance absorption. The candidate supports Point, Spot, Area and Sun lights, procedural Density and Color, a separate <code>Atmosphere</code> pass, lightgroup volume passes and Deep EXR.",
-          "progressLabel": "The 5.2.5 and 5.3.1 candidates include Sun lighting, moving lights and Deep output. Windows CPU and OptiX checks include Nuke flattening and depth insertion. Weak, heavily occluded lights may require more samples. Public release is pending.",
-          "milestones": [
-            {
-              "done": true,
-              "html": "<code>Atmosphere Volume</code> World Node &amp; Dedicated <code>Atmosphere</code> Pass"
-            },
-            {
-              "done": true,
-              "html": "Artist Controls (Density / Scatter &amp; Attenuation Color / Anisotropy)"
-            },
-            {
-              "done": true,
-              "html": "Point, Spot &amp; Area Light Volumetric Beam Support"
-            },
-            {
-              "done": true,
-              "html": "Tested thin-beam stability at 128 and 512 spp in the original 4K scene with 1,000 lights on OptiX"
-            },
-            {
-              "done": true,
-              "html": "Wired Per-Light Sampling to Camera Sampling &amp; Completed Key Fixes from Two Review Rounds on Both Candidates"
-            },
-            {
-              "done": true,
-              "html": "Atmosphere Deep Passed Windows CPU / OptiX, Nuke Flatten / Insert &amp; 4K 1,000-Light Same-Frame Parity on Both Candidates"
-            },
-            {
-              "done": true,
-              "html": "Completed Windows OptiX Interactive Viewport Fog Toggle Benchmarks on the 1,000-Light Scene (~10–12 Updates/s)"
-            },
-            {
-              "done": false,
-              "html": "Interactive Viewport &amp; Render Performance Validation on Other Supported GPU Backends"
-            },
-            {
-              "done": false,
-              "html": "Large Multi-Light &amp; Area Light Denoising &amp; Convergence Qualification"
-            },
-            {
-              "done": false,
-              "html": "5.2.5 / 5.3.1 Production Merge, Target-Version Verification &amp; Public Release"
-            }
-          ]
-        },
-        "zh": {
-          "titleHtml": "实时世界灯光雾 (<code>Atmosphere Volume</code>)",
-          "badge": "视口与 Deep 已验证 · In Progress",
-          "descHtml": "Cycles 世界着色器节点 <code>Atmosphere Volume</code> 可生成体积光束与距离吸收效果。候选版支持 Point、Spot、Area 和 Sun，支持程序化 Density 与 Color、独立 <code>Atmosphere</code> 通道、灯光组体积通道及 Deep EXR。",
-          "progressLabel": "5.2.5 与 5.3.1 候选版已接入 Sun、运动灯光与 Deep 输出。Windows CPU 和 OptiX 样例已做 Nuke 展平和插片检查。强遮挡下的弱光可能需要更高采样。尚待公开发布。",
-          "milestones": [
-            {
-              "done": true,
-              "html": "<code>Atmosphere Volume</code> 世界节点与独立 <code>Atmosphere</code> 渲染通道"
-            },
-            {
-              "done": true,
-              "html": "美术参数面板（浓度 / 散射与衰减色彩 / 各向异性）"
-            },
-            {
-              "done": true,
-              "html": "点光源、聚光灯与面光源体积光束支持"
-            },
-            {
-              "done": true,
-              "html": "在原始 4K 千灯场景中用 OptiX 验证 128 和 512 spp 下的细光束稳定性"
-            },
-            {
-              "done": true,
-              "html": "两条版本候选接通逐灯采样设置与相机采样，并完成两轮评审发现的关键修复"
-            },
-            {
-              "done": true,
-              "html": "两条版本候选的 Atmosphere Deep 通过 Windows CPU / OptiX 与 Nuke 展平和插片验证，并完成原始千灯 4K 同帧对照"
-            },
-            {
-              "done": true,
-              "html": "原始千灯场景完成 Windows OptiX 交互视口开关雾实测（开雾拖动约 10–12 次/秒）"
-            },
-            {
-              "done": false,
-              "html": "完成其他支持的 GPU 后端的交互视口与渲染性能验证"
-            },
-            {
-              "done": false,
-              "html": "完成大规模多灯光与面光源场景的降噪与收敛验收"
-            },
-            {
-              "done": false,
-              "html": "完成 5.2.5 / 5.3.1 生产合入、目标版本验证和正式发布"
-            }
-          ]
-        },
-        "fr": {
-          "titleHtml": "Brouillard lumineux mondial en temps réel (<code>Atmosphere Volume</code>)",
-          "badge": "En cours · Viewport & Deep validés",
-          "descHtml": "Le nœud World <code>Atmosphere Volume</code> de Cycles produit des faisceaux et une absorption selon la distance. La version candidate gère Point, Spot, Area et Sun, les entrées procédurales Density et Color, la passe <code>Atmosphere</code>, les passes de volume par groupe et le Deep EXR.",
-          "progressLabel": "Les versions candidates 5.2.5 et 5.3.1 intègrent Sun, les lumières animées et la sortie Deep. Les tests Windows CPU et OptiX incluent la mise à plat et l’insertion dans Nuke. Les sources faibles très occultées peuvent demander plus d’échantillons. Publication en attente.",
-          "milestones": [
-            {
-              "done": true,
-              "html": "Nœud mondial <code>Atmosphere Volume</code> &amp; passe dédiée <code>Atmosphere</code>"
-            },
-            {
-              "done": true,
-              "html": "Contrôles artistiques (Densité / Diffusion &amp; Atténuation / Anisotropie)"
-            },
-            {
-              "done": true,
-              "html": "Support des faisceaux pour lumières ponctuelles, spots et zones"
-            },
-            {
-              "done": true,
-              "html": "Stabilité des faisceaux fins vérifiée sous OptiX à 128 et 512 spp sur la scène 4K à 1 000 lumières"
-            },
-            {
-              "done": true,
-              "html": "Connexion de l'échantillonnage par lumière à l'échantillonnage caméra et correctifs clés issus de deux revues sur les deux candidats"
-            },
-            {
-              "done": true,
-              "html": "Validation Windows CPU / OptiX, Nuke (aplatissement et insertion) et parité 4K à 1 000 lumières d'Atmosphere Deep sur les deux candidats"
-            },
-            {
-              "done": true,
-              "html": "Tests viewport interactif Windows OptiX avec/sans brouillard sur la scène à 1 000 lumières (~10–12 mises à jour/s)"
-            },
-            {
-              "done": false,
-              "html": "Validation des performances viewport interactif et rendu sur les autres backends GPU pris en charge"
-            },
-            {
-              "done": false,
-              "html": "Validation du débruitage et de la convergence sur scènes multi-lumières et lumières de zone"
-            },
-            {
-              "done": false,
-              "html": "Fusion production 5.2.5 / 5.3.1, validation des versions cibles et publication officielle"
-            }
-          ]
-        }
-      }
-    },
-    {
       "id": "linux-platform-support",
       "status": "in_progress",
       "progress": 90,
       "module": "bQt · Platform · Build Pipeline",
       "thumb": null,
       "thumbPosition": null,
-      "releaseTrack": {
-        "tagPattern": "-linux-(alpha|beta|rc)\\.",
-        "includePrerelease": true
-      },
-      "releaseTag": "industrial-cg-platform-5.2.4-linux-beta.2",
-      "syncedHash": "7be7f9b0c6dfe7ab",
+      "releaseTrack": null,
+      "releaseTag": "industrial-cg-platform-5.3.1-r4",
+      "syncedHash": "5c34fa9f320f5d85",
       "links": [
         {
-          "href": "https://github.com/RolandVyens/industrial-cg-platform/releases/tag/industrial-cg-platform-5.2.4-linux-beta.2",
+          "href": "https://github.com/RolandVyens/industrial-cg-platform/releases/tag/industrial-cg-platform-5.3.1-r4",
           "external": true,
           "primary": true,
-          "trackReleaseLink": true,
           "label": {
-            "en": "Linux Beta 2 Pre-release →",
-            "zh": "Linux Beta 2 预发布页 →",
-            "fr": "Pré-version Linux Bêta 2 →"
+            "en": "5.3.1 Linux Beta Download →",
+            "zh": "5.3.1 Linux Beta 下载 →",
+            "fr": "Télécharger Linux Bêta 5.3.1 →"
           }
         },
         {
@@ -215,9 +42,9 @@
       "i18n": {
         "en": {
           "titleHtml": "Linux Platform Support",
-          "badge": "Beta 2 · Pre-release",
-          "descHtml": "Extending the Industrial CG Platform build pipeline, Cycles GPU/Deep EXR runtime, and bQt ViewLayer Manager window integration to Linux x86-64 studio environments (built on Rocky Linux 8.10 / EL8 baseline, glibc 2.28+, X11/XWayland). Public Linux Beta 2 pre-release is now available with the mainline EXR Overscan multilayer pass fix.",
-          "progressLabel": "Development Progress (Public Linux Beta 2 Available; Native Linux GPU/OptiX & Desktop Acceptance Pending)",
+          "badge": "Linux Beta · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "Extending the Industrial CG Platform build pipeline, Cycles GPU/Deep EXR runtime, Atmosphere Volume, Light Motion Blur, MCP integration, and bQt ViewLayer Manager to Linux x86-64 studio environments (built on Rocky Linux 8.10 / EL8 baseline, glibc 2.28+, X11/XWayland). Public Linux x64 Beta archives (<code>.tar.xz</code>, launched via <code>industrial-cg-platform</code>) now ship alongside both <strong>5.3.1</strong> and <strong>5.2.5 LTS</strong>.",
+          "progressLabel": "5.3.1 & 5.2.5 LTS Linux x64 Beta archives are live (launcher, icons, ELF dependencies & MCP verified). Native Linux GPU/OptiX & desktop qualification pending.",
           "milestones": [
             {
               "done": true,
@@ -229,7 +56,7 @@
             },
             {
               "done": true,
-              "html": "Public Linux Beta 2 Pre-release (<code>.tar.xz</code> + <code>SHA256SUMS</code>; includes EXR Overscan multilayer pass fix)"
+              "html": "Public Linux x64 Beta Archives Shipped in 5.3.1 &amp; 5.2.5 LTS (<code>.tar.xz</code>, <code>industrial-cg-platform</code> launcher, MCP &amp; new features included)"
             },
             {
               "done": false,
@@ -243,9 +70,9 @@
         },
         "zh": {
           "titleHtml": "Linux 生产环境支持",
-          "badge": "Beta 2 · 公开测试中",
-          "descHtml": "将 Industrial CG Platform 编译打包管线、Cycles GPU/Deep EXR 运行时与 bQt 视图层管理器窗口运行环境扩展至 Linux x86-64 工作室生产系统（基于 Rocky Linux 8.10 / EL8 基线，glibc 2.28+，X11/XWayland）。公开 Linux Beta 2 预发布版现已上线，并合入 EXR Overscan 多层通道保留修复。",
-          "progressLabel": "当前研发进度（公开 Linux Beta 2 已上线；原生 Linux GPU/OptiX 与桌面验收待完成）",
+          "badge": "Linux Beta · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "将 Industrial CG Platform 编译打包管线、Cycles GPU/Deep EXR 运行时、Atmosphere Volume、灯光运动模糊、MCP 集成与 bQt 视图层管理器扩展至 Linux x86-64 工作室系统（基于 Rocky Linux 8.10 / EL8 基线，glibc 2.28+，X11/XWayland）。公开 Linux x64 Beta 包（<code>.tar.xz</code>，通过内置 <code>industrial-cg-platform</code> 启动器运行）现已随 <strong>5.3.1</strong> 与 <strong>5.2.5 LTS</strong> 同步发布。",
+          "progressLabel": "5.3.1 与 5.2.5 LTS 双版 Linux x64 Beta 已公开发布（启动器、图标、依赖与 MCP 准入通过）；原生 Linux GPU/OptiX 与桌面验收待完成。",
           "milestones": [
             {
               "done": true,
@@ -257,7 +84,7 @@
             },
             {
               "done": true,
-              "html": "发布公开 Linux Beta 2 预发布包（<code>.tar.xz</code> + <code>SHA256SUMS</code>；含 EXR Overscan 多层修复）"
+              "html": "随 5.3.1 与 5.2.5 LTS 同步发布公开 Linux x64 Beta 包（<code>.tar.xz</code>，内置 <code>industrial-cg-platform</code> 启动器与 MCP）"
             },
             {
               "done": false,
@@ -271,9 +98,9 @@
         },
         "fr": {
           "titleHtml": "Prise en charge de la plateforme Linux",
-          "badge": "Bêta 2 · Pré-version",
-          "descHtml": "Extension du pipeline de compilation Industrial CG Platform, du runtime Cycles GPU/Deep EXR et du gestionnaire de ViewLayer bQt aux environnements Linux x86-64 (compilé sur Rocky Linux 8.10 / base EL8, glibc 2.28+, X11/XWayland). La pré-version publique Linux Bêta 2 est désormais disponible avec le correctif EXR Overscan multicouche.",
-          "progressLabel": "Progression (Bêta 2 Linux publique disponible ; validation GPU/OptiX et bureau Linux natif en attente)",
+          "badge": "Linux Bêta · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "Extension du pipeline Industrial CG Platform, du runtime Cycles GPU/Deep EXR, d'Atmosphere Volume, du flou de mouvement des lumières, de l'intégration MCP et du gestionnaire bQt aux environnements Linux x86-64 (Rocky Linux 8.10 / base EL8, glibc 2.28+, X11/XWayland). Les archives publiques Linux x64 Bêta (<code>.tar.xz</code>, lanceur <code>industrial-cg-platform</code>) accompagnent désormais <strong>5.3.1</strong> et <strong>5.2.5 LTS</strong>.",
+          "progressLabel": "Archives Linux x64 Bêta 5.3.1 et 5.2.5 LTS publiées (lanceur, icônes, dépendances ELF et MCP validés). Validation GPU/OptiX et bureau Linux natif en attente.",
           "milestones": [
             {
               "done": true,
@@ -285,7 +112,7 @@
             },
             {
               "done": true,
-              "html": "Pré-version publique Linux Bêta 2 (<code>.tar.xz</code> + <code>SHA256SUMS</code> ; inclut le correctif EXR Overscan multicouche)"
+              "html": "Archives publiques Linux x64 Bêta publiées dans 5.3.1 &amp; 5.2.5 LTS (<code>.tar.xz</code>, lanceur <code>industrial-cg-platform</code> et MCP inclus)"
             },
             {
               "done": false,
@@ -294,6 +121,325 @@
             {
               "done": false,
               "html": "Qualification bureau Linux natif, DPI/Wayland complet et performances sur scènes de production"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "atmosphere-volume",
+      "status": "released",
+      "progress": 100,
+      "module": "World Shader · Cycles Volume",
+      "thumb": "/features/atmosphere-volume.webp",
+      "thumbPosition": null,
+      "releaseTrack": null,
+      "releaseTag": "industrial-cg-platform-5.3.1-r4",
+      "syncedHash": "ac78f041ab8ab680",
+      "links": [
+        {
+          "href": "/{locale}/industrial-cg-platform/features/atmosphere-volume",
+          "external": false,
+          "primary": true,
+          "label": {
+            "en": "Feature Manual →",
+            "zh": "阅读功能手册 →",
+            "fr": "Manuel de la fonctionnalité →"
+          }
+        },
+        {
+          "href": "/{locale}/industrial-cg-platform/releases/",
+          "external": false,
+          "primary": false,
+          "label": {
+            "en": "5.3.1 / 5.2.5 LTS Release Notes",
+            "zh": "5.3.1 / 5.2.5 LTS 发布记录",
+            "fr": "Notes de version 5.3.1 / 5.2.5 LTS"
+          }
+        }
+      ],
+      "i18n": {
+        "en": {
+          "titleHtml": "Real-Time World Light Fog (<code>Atmosphere Volume</code>)",
+          "thumbAlt": "Real-Time World Light Fog (Atmosphere Volume)",
+          "badge": "Released · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "The Cycles <code>Atmosphere Volume</code> World shader adds volumetric light beams and distance absorption for Point, Spot, Area, and Sun lights, with procedural Density and Color inputs, a dedicated <code>Atmosphere</code> pass, lightgroup Volume pass routing, and Alpha-only / Simple / Physical Deep EXR. Achieves <strong>10–12 FPS viewport rendering</strong> in the 1,000-light test scene on an RTX 4080 SUPER (1048 × 695, 16 viewport samples).",
+          "milestones": [
+            {
+              "done": true,
+              "html": "<code>Atmosphere Volume</code> World node, dedicated <code>Atmosphere</code> pass &amp; lightgroup Volume pass routing"
+            },
+            {
+              "done": true,
+              "html": "Point, Spot, Area &amp; Sun volumetric beams with procedural Density/Color inputs &amp; 10–12 FPS viewport rendering (1,000 lights, RTX 4080 SUPER)"
+            },
+            {
+              "done": true,
+              "html": "Alpha-only, Simple &amp; Physical Deep EXR output verified in Nuke on CPU and NVIDIA RTX OptiX"
+            },
+            {
+              "done": true,
+              "html": "Shipped in Industrial CG Platform 5.3.1 &amp; 5.2.5 LTS (Windows &amp; Linux Beta)"
+            }
+          ]
+        },
+        "zh": {
+          "titleHtml": "实时世界灯光雾 (<code>Atmosphere Volume</code>)",
+          "thumbAlt": "实时世界灯光雾 (Atmosphere Volume)",
+          "badge": "已发布 · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "Cycles 世界着色器节点 <code>Atmosphere Volume</code> 为 Point、Spot、Area 和 Sun 光源提供体积光束与距离吸收，支持程序化 Density 与 Color、独立 <code>Atmosphere</code> 通道、灯光组体积通道及 Alpha-only / Simple / Physical Deep EXR。千灯测试场景在 RTX 4080 SUPER（1048 × 695，16 视口采样）下可达 <strong>10–12 FPS 实时视口渲染</strong>。",
+          "milestones": [
+            {
+              "done": true,
+              "html": "<code>Atmosphere Volume</code> 世界节点、独立 <code>Atmosphere</code> 通道与灯光组体积通道输出"
+            },
+            {
+              "done": true,
+              "html": "支持 Point / Spot / Area / Sun 体积光束与程序化 Density/Color，千灯场景 RTX 4080 SUPER 视口达 10–12 FPS"
+            },
+            {
+              "done": true,
+              "html": "支持 Alpha-only / Simple / Physical Deep EXR，通过 CPU 与 NVIDIA RTX OptiX 及 Nuke 深度合成验证"
+            },
+            {
+              "done": true,
+              "html": "随 Industrial CG Platform 5.3.1 与 5.2.5 LTS（Windows 及 Linux Beta）正式公开发布"
+            }
+          ]
+        },
+        "fr": {
+          "titleHtml": "Brouillard lumineux mondial en temps réel (<code>Atmosphere Volume</code>)",
+          "thumbAlt": "Brouillard lumineux mondial en temps réel (Atmosphere Volume)",
+          "badge": "Publié · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "Le nœud World <code>Atmosphere Volume</code> de Cycles génère des faisceaux volumétriques et une absorption selon la distance pour Point, Spot, Area et Sun, avec entrées procédurales Density et Color, passe dédiée <code>Atmosphere</code>, passes de volume par groupe et Deep EXR Alpha-only / Simple / Physical. Atteint <strong>10–12 FPS en viewport</strong> sur la scène à 1 000 lumières avec une RTX 4080 SUPER (1048 × 695, 16 échantillons).",
+          "milestones": [
+            {
+              "done": true,
+              "html": "Nœud mondial <code>Atmosphere Volume</code>, passe dédiée <code>Atmosphere</code> &amp; passes de volume par Lightgroup"
+            },
+            {
+              "done": true,
+              "html": "Faisceaux Point / Spot / Area / Sun avec entrées procédurales Density/Color et 10–12 FPS en viewport (1 000 lumières, RTX 4080 SUPER)"
+            },
+            {
+              "done": true,
+              "html": "Deep EXR Alpha-only, Simple &amp; Physical vérifié dans Nuke sur CPU et NVIDIA RTX OptiX"
+            },
+            {
+              "done": true,
+              "html": "Publié dans Industrial CG Platform 5.3.1 &amp; 5.2.5 LTS (Windows et Linux Bêta)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mcp-server",
+      "status": "released",
+      "progress": 100,
+      "module": "MCP · AI Integration · Pipeline",
+      "thumb": "/features/mcp-server.webp",
+      "thumbPosition": null,
+      "releaseTrack": null,
+      "releaseTag": "industrial-cg-platform-5.3.1-r4",
+      "syncedHash": null,
+      "links": [
+        {
+          "href": "/{locale}/industrial-cg-platform/features/mcp-server",
+          "external": false,
+          "primary": true,
+          "label": {
+            "en": "Feature Manual →",
+            "zh": "阅读功能手册 →",
+            "fr": "Manuel de la fonctionnalité →"
+          }
+        },
+        {
+          "href": "https://github.com/RolandVyens/industrial-cg-platform-mcp",
+          "external": true,
+          "primary": false,
+          "label": {
+            "en": "GitHub Repository ↗",
+            "zh": "GitHub 仓库 ↗",
+            "fr": "Dépôt GitHub ↗"
+          }
+        }
+      ],
+      "i18n": {
+        "en": {
+          "titleHtml": "Built-in MCP Server (<code>icp-blender-mcp</code>)",
+          "thumbAlt": "Built-in MCP Server",
+          "badge": "Released · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "Built-in Model Context Protocol (MCP) integration bundled with the server, Python dependencies, and Blender bridge (<strong>MCP → Configure...</strong>, default port <code>9877</code>) for Claude Desktop, Cursor, VS Code Copilot, and Codex—supporting live TCP and headless CLI scene inspection, Python execution, API/manual search, and ICP diagnostics.",
+          "milestones": [
+            {
+              "done": true,
+              "html": "Bundled <code>icp-blender-mcp</code> server, Python dependencies &amp; <strong>MCP → Configure...</strong> UI (default port <code>9877</code>)"
+            },
+            {
+              "done": true,
+              "html": "Built-in client setup for Claude Desktop, Cursor, VS Code Copilot &amp; Codex"
+            },
+            {
+              "done": true,
+              "html": "Live TCP &amp; headless CLI (<code>*_for_cli</code>) scene inspection, Python execution, API search &amp; ICP diagnostics"
+            },
+            {
+              "done": true,
+              "html": "Shipped in Industrial CG Platform 5.3.1 &amp; 5.2.5 LTS (Windows &amp; Linux Beta)"
+            }
+          ]
+        },
+        "zh": {
+          "titleHtml": "内置 MCP 服务器 (<code>icp-blender-mcp</code>)",
+          "thumbAlt": "内置 MCP 服务器",
+          "badge": "已发布 · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "内置 Model Context Protocol（MCP）集成，随包附带服务器、Python 依赖与 Blender 桥接插件（<strong>MCP → Configure...</strong>，默认端口 <code>9877</code>），支持一键接入 Claude Desktop、Cursor、VS Code Copilot 与 Codex，提供实时 TCP 与后台 CLI 场景检查、Python 执行、API/手册检索及平台诊断。",
+          "milestones": [
+            {
+              "done": true,
+              "html": "随包内置 <code>icp-blender-mcp</code> 服务器、Python 依赖与 <strong>MCP → Configure...</strong> 配置窗口（默认端口 <code>9877</code>）"
+            },
+            {
+              "done": true,
+              "html": "内置 Claude Desktop、Cursor、VS Code Copilot 与 Codex 客户端快捷配置"
+            },
+            {
+              "done": true,
+              "html": "支持实时 TCP 与后台 CLI（<code>*_for_cli</code>）场景检查、Python 执行、API 检索与 ICP 环境诊断"
+            },
+            {
+              "done": true,
+              "html": "随 Industrial CG Platform 5.3.1 与 5.2.5 LTS（Windows 及 Linux Beta）正式公开发布"
+            }
+          ]
+        },
+        "fr": {
+          "titleHtml": "Serveur MCP intégré (<code>icp-blender-mcp</code>)",
+          "thumbAlt": "Serveur MCP intégré",
+          "badge": "Publié · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "Intégration native Model Context Protocol (MCP) livrée avec le serveur, ses dépendances Python et le pont Blender (<strong>MCP → Configure...</strong>, port par défaut <code>9877</code>) pour Claude Desktop, Cursor, VS Code Copilot et Codex : inspection de scène en direct ou CLI sans tête, exécution Python, recherche API/manuel et diagnostics ICP.",
+          "milestones": [
+            {
+              "done": true,
+              "html": "Serveur <code>icp-blender-mcp</code>, dépendances Python et fenêtre <strong>MCP → Configure...</strong> inclus (port <code>9877</code>)"
+            },
+            {
+              "done": true,
+              "html": "Configuration directe pour Claude Desktop, Cursor, VS Code Copilot et Codex"
+            },
+            {
+              "done": true,
+              "html": "Outils TCP en direct et CLI (<code>*_for_cli</code>) : inspection de scène, exécution Python, recherche API et diagnostics ICP"
+            },
+            {
+              "done": true,
+              "html": "Publié dans Industrial CG Platform 5.3.1 &amp; 5.2.5 LTS (Windows et Linux Bêta)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "light-motion-blur",
+      "status": "released",
+      "progress": 100,
+      "module": "Cycles Lighting · Motion Blur",
+      "thumb": "/features/light-motion-blur.webp",
+      "thumbPosition": null,
+      "releaseTrack": null,
+      "releaseTag": "industrial-cg-platform-5.3.1-r4",
+      "syncedHash": "be4dfd0873ab02f9",
+      "links": [
+        {
+          "href": "/{locale}/industrial-cg-platform/features/light-motion-blur",
+          "external": false,
+          "primary": true,
+          "label": {
+            "en": "Feature Manual →",
+            "zh": "阅读功能手册 →",
+            "fr": "Manuel de la fonctionnalité →"
+          }
+        },
+        {
+          "href": "/{locale}/industrial-cg-platform/releases/",
+          "external": false,
+          "primary": false,
+          "label": {
+            "en": "5.3.1 / 5.2.5 LTS Release Notes",
+            "zh": "5.3.1 / 5.2.5 LTS 发布记录",
+            "fr": "Notes de version 5.3.1 / 5.2.5 LTS"
+          }
+        },
+        {
+          "href": "https://github.com/qishao176/Blender_QCycles",
+          "external": true,
+          "primary": false,
+          "label": {
+            "en": "Credit: Blender QCycles (qishao176) ↗",
+            "zh": "致谢来源：Blender QCycles (qishao176) ↗",
+            "fr": "Crédit : Blender QCycles (qishao176) ↗"
+          }
+        }
+      ],
+      "i18n": {
+        "en": {
+          "titleHtml": "Light Motion Blur",
+          "thumbAlt": "Light Motion Blur",
+          "badge": "Released · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "Enables world-space transform and supported light/shader parameter motion interpolation across the shutter interval for Point, Spot, Area, and Sun lights—reusing Blender's native Motion Blur and Steps controls (Area portals excluded). Ported from <strong>Blender QCycles</strong> (credit: <code>qishao176</code>).",
+          "milestones": [
+            {
+              "done": true,
+              "html": "World-space transform &amp; parameter interpolation for Point, Spot, Area &amp; Sun lights (Area portals excluded)"
+            },
+            {
+              "done": true,
+              "html": "Integrated with Light Tree, Constant shutter sampling &amp; animated lights in Atmosphere Volume"
+            },
+            {
+              "done": true,
+              "html": "Shipped in Industrial CG Platform 5.3.1 &amp; 5.2.5 LTS (Windows &amp; Linux Beta)"
+            }
+          ]
+        },
+        "zh": {
+          "titleHtml": "灯光运动模糊 (<code>Light Motion Blur</code>)",
+          "thumbAlt": "灯光运动模糊",
+          "badge": "已发布 · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "为 Point、Spot、Area 与 Sun 光源提供快门区间内的世界空间位移及受支持的灯光/着色器参数插值，直接复用 Blender 原生 Motion Blur 与 Steps 步数控制（不含 Area Portal）。移植自 <strong>Blender QCycles</strong>（Credit：<code>qishao176</code>）。",
+          "milestones": [
+            {
+              "done": true,
+              "html": "支持 Point、Spot、Area 与 Sun 光源世界空间变换与参数插值（不含 Area Portal）"
+            },
+            {
+              "done": true,
+              "html": "接通 Light Tree、Constant 快门采样与 Atmosphere Volume 运动灯光支持"
+            },
+            {
+              "done": true,
+              "html": "随 Industrial CG Platform 5.3.1 与 5.2.5 LTS（Windows 及 Linux Beta）正式公开发布"
+            }
+          ]
+        },
+        "fr": {
+          "titleHtml": "Flou de mouvement des lumières (<code>Light Motion Blur</code>)",
+          "thumbAlt": "Flou de mouvement des lumières",
+          "badge": "Publié · 5.3.1 / 5.2.5 LTS",
+          "descHtml": "Active l'interpolation dans l'espace monde des transformations et paramètres lumière/shader pris en charge sur l'intervalle d'obturation pour Point, Spot, Area et Sun, via les contrôles natifs Motion Blur et Steps de Blender (hors portails Area). Porté depuis <strong>Blender QCycles</strong> (crédit : <code>qishao176</code>).",
+          "milestones": [
+            {
+              "done": true,
+              "html": "Interpolation de transformation et de paramètres pour Point, Spot, Area et Sun (hors portails Area)"
+            },
+            {
+              "done": true,
+              "html": "Prise en charge de Light Tree, de l'obturateur Constant et des lumières animées dans Atmosphere Volume"
+            },
+            {
+              "done": true,
+              "html": "Publié dans Industrial CG Platform 5.3.1 &amp; 5.2.5 LTS (Windows et Linux Bêta)"
             }
           ]
         }
@@ -890,7 +1036,7 @@
       "thumbPosition": null,
       "releaseTrack": null,
       "releaseTag": "industrial-cg-platform-5.2.0",
-      "syncedHash": "09292cae8b646bb5",
+      "syncedHash": "80f8151cb90ae1c9",
       "links": [
         {
           "href": "/{locale}/industrial-cg-platform/features/viewlayer-manager",
@@ -1164,62 +1310,6 @@
           "titleHtml": "Jeux de tracé de rayons (<code>Rendering Trace Set</code>)",
           "badge": "Prévu",
           "descHtml": "Mécanisme de Trace Sets de niveau studio permettant d'inclure ou d'exclure finement des collections d'objets par type de rayon (réflexion, réfraction, ombre et rebonds indirects).",
-          "milestones": []
-        }
-      }
-    },
-    {
-      "id": "light-motion-blur",
-      "status": "in_progress",
-      "progress": 95,
-      "module": "Cycles Lighting · Motion Blur",
-      "thumb": null,
-      "thumbPosition": null,
-      "releaseTrack": null,
-      "releaseTag": null,
-      "syncedHash": "993c43c84a902db2",
-      "links": [
-        {
-          "href": "/{locale}/industrial-cg-platform/features/light-motion-blur",
-          "external": false,
-          "primary": true,
-          "label": {
-            "en": "Feature Manual →",
-            "zh": "阅读功能手册 →",
-            "fr": "Manuel de la fonctionnalité →"
-          }
-        },
-        {
-          "href": "https://github.com/qishao176/Blender_QCycles",
-          "external": true,
-          "primary": false,
-          "label": {
-            "en": "Credit: Blender QCycles (qishao176) ↗",
-            "zh": "致谢来源：Blender QCycles (qishao176) ↗",
-            "fr": "Crédit : Blender QCycles (qishao176) ↗"
-          }
-        }
-      ],
-      "i18n": {
-        "en": {
-          "titleHtml": "Light Motion Blur",
-          "badge": "In Progress · Combined Candidate Verified",
-          "descHtml": "Addresses stock Cycles' limitation where lights remain stationary in world coordinates during a frame—enabling world-space light motion interpolation across the shutter interval so moving or camera-attached lights produce accurate motion blur. Ported from <strong>Blender QCycles</strong> (credit: <code>qishao176</code>).",
-          "progressLabel": "The 5.2.5 and 5.3.1 candidates include Light Tree, Constant shutter sampling and animated lights in Atmosphere Volume. Public release is pending.",
-          "milestones": []
-        },
-        "zh": {
-          "titleHtml": "灯光 Motion Blur (<code>Light Motion Blur</code>)",
-          "badge": "双线组合候选已验证 · In Progress",
-          "descHtml": "解决原版 Cycles 运动模糊未计算灯光在世界坐标中位移的问题（当前帧渲染期间灯光保持静止，导致随相机或载具同步移动的灯光产生错误拖影），在快门区间内支持灯光世界空间运动插值。移植自 <strong>Blender QCycles</strong>（Credit：<code>qishao176</code>）。",
-          "progressLabel": "5.2.5 与 5.3.1 候选版已接入 Light Tree、Constant 快门采样和 Atmosphere Volume 中的运动灯光，尚待公开发布。",
-          "milestones": []
-        },
-        "fr": {
-          "titleHtml": "Flou de mouvement des lumières (<code>Light Motion Blur</code>)",
-          "badge": "En cours · Candidats combinés validés",
-          "descHtml": "Corrige la limitation de Cycles standard où les lumières restent fixes en coordonnées monde durant l'obturation — prenant en charge l'interpolation du mouvement des lumières dans l'espace monde sur l'intervalle d'obturation pour éviter tout flou erroné lorsque les lumières se déplacent ou suivent la caméra. Porté depuis <strong>Blender QCycles</strong> (crédit : <code>qishao176</code>).",
-          "progressLabel": "Les versions candidates 5.2.5 et 5.3.1 gèrent Light Tree, l’obturateur Constant et les sources animées dans Atmosphere Volume. Publication en attente.",
           "milestones": []
         }
       }

@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Releases
-description: "Industrial CG Platform downloads and release notes for Windows x64, including 5.3.0 and 5.2.4 LTS, and the Linux Beta 2 pre-release."
+description: "Industrial CG Platform downloads and release notes for Windows x64 ZIP and Linux x64 Beta, including 5.3.1 and 5.2.5 LTS."
 ---
 # Releases
 
@@ -33,7 +33,7 @@ import { data as releases } from '../../../releases.data.js'
       <!-- Assets Downloader -->
       <div v-if="release.assets && release.assets.length" class="assets-box">
         <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.6rem; color: var(--vp-c-text-1);">
-          📦 Downloader Packages (Windows x64 ZIP)
+          📦 Download Packages (Windows x64 ZIP / Linux x64 Beta)
         </div>
         <div v-for="asset in release.assets" :key="asset.id" class="asset-item">
           <a v-if="asset.browser_download_url" :href="asset.browser_download_url" target="_blank" class="asset-link">

@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: Versions
-description: "Téléchargements et notes de version d’Industrial CG Platform pour Windows x64, dont 5.3.0 et 5.2.4 LTS, et préversion Linux Beta 2."
+description: "Téléchargements et notes de version d’Industrial CG Platform (Windows x64 ZIP et Linux x64 Bêta), dont 5.3.1 et 5.2.5 LTS."
 ---
 # Versions
 
@@ -33,7 +33,7 @@ import { data as releases } from '../../../releases.data.js'
       <!-- Téléchargement des actifs -->
       <div v-if="release.assets && release.assets.length" class="assets-box">
         <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.6rem; color: var(--vp-c-text-1);">
-          📦 Paquets de téléchargement (Windows x64 ZIP)
+          📦 Paquets de téléchargement (Windows x64 ZIP / Linux x64 Bêta)
         </div>
         <div v-for="asset in release.assets" :key="asset.id" class="asset-item">
           <a v-if="asset.browser_download_url" :href="asset.browser_download_url" target="_blank" class="asset-link">

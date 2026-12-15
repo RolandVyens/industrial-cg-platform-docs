@@ -1,7 +1,7 @@
 ---
 layout: doc
 title: 版本发布
-description: "Industrial CG Platform 下载与更新说明，包括 Windows x64 的 5.3.0、5.2.4 LTS 及 Linux Beta 2 预发布包。"
+description: "Industrial CG Platform 下载与更新说明，包括 5.3.1、5.2.5 LTS 的 Windows x64 ZIP 与 Linux x64 Beta 预发布包。"
 ---
 # 版本发布
 
@@ -33,7 +33,7 @@ import { data as releases } from '../../../releases.data.js'
       <!-- 资源包下载区 -->
       <div v-if="release.assets && release.assets.length" class="assets-box">
         <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 0.6rem; color: var(--vp-c-text-1);">
-          📦 运行程序下载包 (Windows x64 ZIP)
+          📦 运行程序下载包 (Windows x64 ZIP / Linux x64 Beta)
         </div>
         <div v-for="asset in release.assets" :key="asset.id" class="asset-item">
           <a v-if="asset.browser_download_url" :href="asset.browser_download_url" target="_blank" class="asset-link">
