@@ -1,5 +1,29 @@
 [
   {
+    "tag_name": "industrial-cg-platform-5.2.5-r4",
+    "name": "Industrial CG Platform 5.2.5 LTS",
+    "published_at": "2026-12-15T03:49:13Z",
+    "prerelease": false,
+    "body": "# Industrial CG Platform 5.2.5 LTS\n\n## English\n\n- Updated to official Blender 5.2.5 LTS. Added **Linux x86_64 support (Beta)** for glibc 2.28 and newer. Start Blender on Linux with the included `industrial-cg-platform` launcher.\n- Added **Environment Fog** through the World shader's **Atmosphere Volume** node, with Point, Spot, Area and Sun scattering, absorption, procedural Density/Color inputs and lightgroup volume passes. Supports Alpha-only, Simple and Physical Deep EXR. Achieves **10–12 FPS viewport rendering** in our thousand-light test scene on an **NVIDIA GeForce RTX 4080 SUPER** (1048 × 695, 16 viewport samples).\n- Added **Light Motion Blur** for Point, Spot, Area and Sun lights, including transform and supported light/shader parameter animation. Uses Blender's existing Motion Blur and Steps controls. Area portals are excluded.\n- Added built-in **MCP integration** for Claude Desktop, Cursor, VS Code Copilot and Codex. Open **MCP → Configure...** to start the bridge and add clients. The server and dependencies are included; the default port is **9877**.\n",
+    "html_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/tag/industrial-cg-platform-5.2.5-r4",
+    "assets": [
+      {
+        "id": 883111625,
+        "name": "industrial-cg-platform-5.2.5-linux-x64-beta.tar.xz",
+        "size": 757055448,
+        "download_count": 0,
+        "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.2.5-r4/industrial-cg-platform-5.2.5-linux-x64-beta.tar.xz"
+      },
+      {
+        "id": 883111629,
+        "name": "industrial-cg-platform-5.2.5.zip",
+        "size": 752981279,
+        "download_count": 0,
+        "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.2.5-r4/industrial-cg-platform-5.2.5.zip"
+      }
+    ]
+  },
+  {
     "tag_name": "industrial-cg-platform-5.3.0",
     "name": "Industrial CG Platform 5.3.0",
     "published_at": "2026-11-23T15:27:05Z",
@@ -11,7 +35,7 @@
         "id": 783447448,
         "name": "industrial-cg-platform-5.3.0.zip",
         "size": 753564994,
-        "download_count": 5,
+        "download_count": 61,
         "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.3.0/industrial-cg-platform-5.3.0.zip"
       }
     ]
@@ -28,7 +52,7 @@
         "id": 770455156,
         "name": "industrial-cg-platform-5.2.4.zip",
         "size": 724402384,
-        "download_count": 6,
+        "download_count": 15,
         "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.2.4/industrial-cg-platform-5.2.4.zip"
       }
     ]
@@ -45,14 +69,14 @@
         "id": 771062344,
         "name": "industrial-cg-platform-5.2.4-linux-x64-beta.2.tar.xz",
         "size": 755639668,
-        "download_count": 2,
+        "download_count": 12,
         "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.2.4-linux-beta.2/industrial-cg-platform-5.2.4-linux-x64-beta.2.tar.xz"
       },
       {
         "id": 771062346,
         "name": "SHA256SUMS",
         "size": 119,
-        "download_count": 2,
+        "download_count": 7,
         "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.2.4-linux-beta.2/SHA256SUMS"
       }
     ]
@@ -86,7 +110,7 @@
         "id": 572484348,
         "name": "industrial-cg-platform-5.2.2.zip",
         "size": 593968234,
-        "download_count": 54,
+        "download_count": 55,
         "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.2.2/industrial-cg-platform-5.2.2.zip"
       }
     ]
@@ -188,7 +212,7 @@
         "id": 425165351,
         "name": "industrial-cg-platform-5.2.0-2026-05-20.zip",
         "size": 559590825,
-        "download_count": 8,
+        "download_count": 9,
         "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.2.0-2026-05-20/industrial-cg-platform-5.2.0-2026-05-20.zip"
       }
     ]
@@ -365,7 +389,7 @@
         "id": 360251584,
         "name": "shadow-color-test.blend",
         "size": 311413127,
-        "download_count": 6,
+        "download_count": 8,
         "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/blender-vfx-5.2-2026-02-22/shadow-color-test.blend"
       }
     ]
