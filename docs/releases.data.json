@@ -1,5 +1,29 @@
 [
   {
+    "tag_name": "industrial-cg-platform-5.3.1-r4",
+    "name": "Industrial CG Platform 5.3.1",
+    "published_at": "2026-12-15T03:49:20Z",
+    "prerelease": false,
+    "body": "# Industrial CG Platform 5.3.1\n\n## English\n\n- Updated to official Blender 5.3.1. Added **Linux x86_64 support (Beta)** for glibc 2.28 and newer. Start Blender on Linux with the included `industrial-cg-platform` launcher.\n- Added **Environment Fog** through the World shader's **Atmosphere Volume** node, with Point, Spot, Area and Sun scattering, absorption, procedural Density/Color inputs and lightgroup volume passes. Supports Alpha-only, Simple and Physical Deep EXR. Achieves **10–12 FPS viewport rendering** in our thousand-light test scene on an **NVIDIA GeForce RTX 4080 SUPER** (1048 × 695, 16 viewport samples).\n- Added **Light Motion Blur** for Point, Spot, Area and Sun lights, including transform and supported light/shader parameter animation. Uses Blender's existing Motion Blur and Steps controls. Area portals are excluded.\n- Added built-in **MCP integration** for Claude Desktop, Cursor, VS Code Copilot and Codex. Open **MCP → Configure...** to start the bridge and add clients. The server and dependencies are included; the default port is **9877**.\n",
+    "html_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/tag/industrial-cg-platform-5.3.1-r4",
+    "assets": [
+      {
+        "id": 883127781,
+        "name": "industrial-cg-platform-5.3.1-linux-x64-beta.tar.xz",
+        "size": 773832268,
+        "download_count": 0,
+        "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.3.1-r4/industrial-cg-platform-5.3.1-linux-x64-beta.tar.xz"
+      },
+      {
+        "id": 883124918,
+        "name": "industrial-cg-platform-5.3.1.zip",
+        "size": 769645922,
+        "download_count": 0,
+        "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.3.1-r4/industrial-cg-platform-5.3.1.zip"
+      }
+    ]
+  },
+  {
     "tag_name": "industrial-cg-platform-5.2.5-r4",
     "name": "Industrial CG Platform 5.2.5 LTS",
     "published_at": "2026-12-15T03:49:13Z",
