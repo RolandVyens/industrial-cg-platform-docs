@@ -30,3 +30,7 @@ Use your file reading tool to load specific rule files below based on your activ
 5. READ BEFORE WRITING NEW CONTENT OR TRANSLATIONS:
    - path: .agents/rules/05-seo-guidelines.md
    - purpose: Mandatory Hreflang file symmetry and Implicit SEO/Metadata constraints.
+
+6. READ WHEN COLLECTING, GENERATING, OR PROMOTING MEDIA ASSETS:
+   - path: .agents/rules/06-media-assets.md
+   - purpose: Gitignored `media-library/` workflow, promotional redlines, 4-track split, and `docs/public/` promotion rules.

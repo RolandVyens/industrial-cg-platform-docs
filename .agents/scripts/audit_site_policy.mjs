@@ -50,6 +50,10 @@ for (const full of contentFiles) {
   const raw = fs.readFileSync(full, 'utf8')
   const lines = raw.split(/\r?\n/)
 
+  const isHistorical = rel.includes('/releases/') || rel.includes('/blog/posts/')
+  let inFence = false
+  let htmlDepth = 0
+
   lines.forEach((line, idx) => {
     const lineNo = idx + 1
     if (/\bcuda\b/i.test(line)) {
@@ -60,6 +64,29 @@ for (const full of contentFiles) {
     }
     if (!gpl2Allowlist.has(rel) && /GPL-2\.0|\bGPL\s*v2\b/i.test(line)) {
       errors.push(`[LICENSE] docs/${rel}:${lineNo} mentions GPL-2.0 (platform license is GPL-3.0-or-later)`)
+    }
+
+    if (rel.endsWith('.md')) {
+      if (/^\s*```/.test(line)) {
+        inFence = !inFence
+        return
+      }
+      if (inFence) return
+
+      if (/\]\(\.\.?\/[^)]+\)/.test(line)) {
+        errors.push(`[LINKS] docs/${rel}:${lineNo} uses a relative link (use absolute /en/... paths per 03-code-pitfalls.md)`)
+      }
+
+      if (htmlDepth > 0 && line.trim() === '') {
+        errors.push(`[HTML] docs/${rel}:${lineNo} has an empty line inside a raw HTML block (03-code-pitfalls.md)`)
+      }
+      const opens = (line.match(/<(div|article|section|figure)\b[^>]*>/gi) || []).length
+      const closes = (line.match(/<\/(div|article|section|figure)>/gi) || []).length
+      htmlDepth = Math.max(0, htmlDepth + opens - closes)
+
+      if (!isHistorical && /holdout\s+re-?renders?|re-?render\s+holdouts?|(?:反复|无需|免)重渲[^\s，。|]*遮罩/i.test(line)) {
+        errors.push(`[DEEP-CLAIM] docs/${rel}:${lineNo} makes an overbroad holdout re-render claim (emphasize per-sample depth instead)`)
+      }
     }
   })
 
@@ -163,6 +190,76 @@ if (!fs.existsSync(distRoot)) {
     const faqBlock = ldBlocks.find((b) => b['@type'] === 'FAQPage')
     if (!faqBlock || !Array.isArray(faqBlock.mainEntity) || faqBlock.mainEntity.length === 0) {
       errors.push(`[FAQPage] ${htmlRel} declares FAQ but built FAQPage JSON-LD is missing or has 0 questions`)
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Gate D: _redirects & llms*.txt route integrity against built dist/
+  // -------------------------------------------------------------------------
+  const builtRoutes = new Set()
+  const walkDistHtml = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) walkDistHtml(full)
+      else if (entry.name.endsWith('.html')) {
+        const rel = path.relative(distRoot, full).replace(/\\/g, '/')
+        if (rel === '404.html') continue
+        if (rel === 'index.html') builtRoutes.add('/')
+        else if (rel.endsWith('/index.html')) builtRoutes.add('/' + rel.slice(0, -10))
+        else builtRoutes.add('/' + rel.slice(0, -5))
+      }
+    }
+  }
+  walkDistHtml(distRoot)
+
+  const redirectsPath = path.join(docsRoot, 'public/_redirects')
+  if (fs.existsSync(redirectsPath)) {
+    const redirectSources = new Set()
+    const redirectLines = fs.readFileSync(redirectsPath, 'utf8').split(/\r?\n/)
+    redirectLines.forEach((rawLine, idx) => {
+      const line = rawLine.trim()
+      if (!line || line.startsWith('#')) return
+      const parts = line.split(/\s+/)
+      if (parts.length < 3) {
+        errors.push(`[REDIRECTS] docs/public/_redirects:${idx + 1} malformed rule: ${line}`)
+        return
+      }
+      const [src, dst] = parts
+      redirectSources.add(src)
+      if (dst.startsWith('/') && !builtRoutes.has(dst)) {
+        errors.push(`[REDIRECTS] docs/public/_redirects:${idx + 1} target "${dst}" does not match any built route in dist/`)
+      }
+    })
+    for (const src of redirectSources) {
+      if (src === '/' || src.includes('*') || /\.[a-z0-9]+$/i.test(src)) continue
+      const peer = src.endsWith('/') ? src.slice(0, -1) : `${src}/`
+      if (!redirectSources.has(peer)) {
+        errors.push(`[REDIRECTS] docs/public/_redirects missing slash-variant pair for "${src}" (expected "${peer}")`)
+      }
+    }
+  }
+
+  const enDir = path.join(docsRoot, 'en')
+  const topLevelEnHubs = fs
+    .readdirSync(enDir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && fs.existsSync(path.join(enDir, e.name, 'index.md')))
+    .map((e) => `/en/${e.name}/`)
+
+  for (const llmName of ['llms.txt', 'llms-full.txt']) {
+    const llmPath = path.join(docsRoot, 'public', llmName)
+    if (!fs.existsSync(llmPath)) continue
+    const llmText = fs.readFileSync(llmPath, 'utf8')
+    for (const m of llmText.matchAll(/https:\/\/cgweave\.com(\/[^\s)\]]*)/g)) {
+      const route = m[1]
+      if (route === '/sitemap.xml' || route === '/llms.txt' || route === '/llms-full.txt') continue
+      if (!builtRoutes.has(route)) {
+        errors.push(`[LLMS] docs/public/${llmName} links to non-existent route "${route}"`)
+      }
+    }
+    for (const hub of topLevelEnHubs) {
+      if (!llmText.includes(`https://cgweave.com${hub}`)) {
+        errors.push(`[LLMS] docs/public/${llmName} is missing top-level hub "https://cgweave.com${hub}"`)
+      }
     }
   }
 }
