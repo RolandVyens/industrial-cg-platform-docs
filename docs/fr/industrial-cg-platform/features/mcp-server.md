@@ -26,16 +26,48 @@ MCP Client  <== MCP / stdio ==>  icp-blender-mcp  <== TCP socket ==>  Blender IC
 
 ## Installation et configuration
 
-### Connecter un client
+### Menu `MCP` de la barre supérieure
 
-1. Ouvrez **MCP > Configure...** dans la barre supérieure. Si le menu manque, consultez les [notes de version](/fr/industrial-cg-platform/releases/).
-2. Autorisez **Online Access** dans les préférences de Blender. Conservez une adresse locale et cliquez sur **Start**. Cliquez sur **Stop** avant de modifier l’adresse ou le port. Fermer la fenêtre laisse la passerelle active.
-3. Choisissez **Add** ou **Update** pour Claude Desktop, Cursor, VS Code Copilot local ou Codex. Pour une configuration manuelle, **MCP > Copy Configuration** fournit les chemins de cette installation. Après un déplacement du dossier, utilisez **Update**.
-4. Rechargez le client et vérifiez les autorisations demandées. Réservez l’accès aux clients de confiance qui peuvent exécuter du Python et lire les fichiers du projet.
+Ouvrez le menu **MCP** à côté de **Help** dans la barre supérieure de Blender pour vérifier l'état de la passerelle ou accéder directement à la configuration. Si le menu manque, consultez les [notes de version](/fr/industrial-cg-platform/releases/) de votre build.
+
+<figure class="doc-screenshot">
+<a href="/screenshots/mcp-server/topbar-mcp-menu.webp" target="_blank" rel="noopener"><img src="/screenshots/mcp-server/topbar-mcp-menu.webp" alt="Menu déroulant MCP ouvert dans la barre supérieure de Blender affichant Bridge listening, Stop Bridge, Configure, Add to AI, Copy Configuration, Check Connection et MCP Help" loading="lazy"></a>
+<figcaption>Le menu MCP de la barre supérieure offre le démarrage/arrêt rapide de la passerelle, l'ajout aux clients IA, la copie de configuration et le test de connexion.</figcaption>
+</figure>
+
+- **État de la passerelle (`Bridge listening` / `Bridge stopped`)** — Indique si la passerelle TCP locale de Blender est active.
+- **`Start Bridge` / `Stop Bridge`** — Démarre ou arrête directement la passerelle sans ouvrir la fenêtre de configuration.
+- **`Configure...`** — Ouvre la fenêtre Qt autonome de configuration **MCP**.
+- **`Add to AI`** — Sous-menu rapide pour ajouter ou mettre à jour l'entrée MCP pour **Claude Desktop**, **Cursor**, **VS Code** ou **Codex**.
+- **`Copy Configuration`** — Copie la configuration prête à coller pointant vers le serveur intégré de cette installation.
+- **`Check Connection`** — Vérifie que le serveur MCP intégré communique bien avec la passerelle Blender active.
+- **`MCP Help`** — Ouvre la documentation du dépôt `industrial-cg-platform-mcp`.
+
+### Fenêtre de configuration MCP
+
+Cliquer sur **MCP > Configure...** ouvre une boîte de dialogue Qt dédiée à la gestion de la passerelle et des clients IA.
+
+<figure class="doc-screenshot doc-screenshot--wide">
+<a href="/screenshots/mcp-server/mcp-config-window.webp" target="_blank" rel="noopener"><img src="/screenshots/mcp-server/mcp-config-window.webp" alt="Fenêtre Qt de configuration MCP d'Industrial CG Platform affichant Listening on localhost:9877, Host, Port, Auto Start, Advanced, la liste AI Clients avec Add/Update et Copy Config, et Check Connection" loading="lazy"></a>
+<figcaption>La fenêtre autonome MCP regroupe l'état de la passerelle, les réglages Host/Port, Auto Start, les paramètres Advanced et l'enregistrement des clients en un clic.</figcaption>
+</figure>
+
+- **État et bouton Start / Stop** — La barre supérieure affiche l'adresse d'écoute (`Listening on localhost:9877` ou `Bridge stopped`) et le bouton **Start / Stop**. Fermer la fenêtre laisse la passerelle active.
+- **Host, Port et Auto Start** — Conservez **Host** en local (`localhost` / `127.0.0.1`) ; le **Port** par défaut est `9877` (`1024–65535`). Cliquez sur **Stop** avant de modifier Host ou Port. Activez **Auto Start** pour lancer automatiquement la passerelle au démarrage de Blender.
+- **Advanced** — Déplie les intervalles (`Auto Start Delay`, `Timer Interval`, `Idle Delay`, `Timer Interval Idle`) et l'option **Log** pour le diagnostic.
+- **AI Clients (`Configuration only`)** — Affiche l'état détecté (`Not configured`, `Configured`, `Update required`) pour **Claude Desktop**, **Cursor**, **VS Code** et **Codex**. Cliquez sur **Add** ou **Update** pour écrire automatiquement les chemins de ce build, ou sur **Copy Config** pour une installation manuelle. Relancez **Update** après avoir déplacé le dossier d'installation.
+- **Barre inférieure** — **Check Connection** teste le serveur intégré et la passerelle Blender, **Help** affiche l'aide intégrée et **Close** ferme la fenêtre.
+
+### Étapes de connexion d'un client
+
+1. Dans Blender, ouvrez **Edit > Preferences > System** et activez **Online Access** (ou lancez Blender avec `--online-mode`) afin d'autoriser la passerelle TCP locale.
+2. Ouvrez **MCP > Configure...** dans la barre supérieure, vérifiez que **Host** est local (`localhost`) et **Port** sur `9877`, puis cliquez sur **Start** jusqu'à afficher `Listening on localhost:9877`.
+3. Sous **AI Clients**, cliquez sur **Add** (ou **Update**) pour Claude Desktop, Cursor, VS Code Copilot local ou Codex. Pour un autre client ou une configuration manuelle, utilisez **Copy Config** (ou **MCP > Copy Configuration**).
+4. Rechargez le client IA et vérifiez les autorisations demandées. Réservez l'accès aux clients de confiance pouvant exécuter du Python et lire les fichiers du projet.
 
 ### Vérifier la connexion
 
-**Check Connection** teste le serveur intégré et la passerelle Blender. La présence d’une configuration ne garantit pas la connexion du client. Appelez `get_icp_environment_info` depuis le client pour vérifier la version et la scène. Si plusieurs instances tournent, attribuez un port distinct à chaque passerelle et actualisez le client.
+**Check Connection** teste uniquement le serveur intégré et la passerelle Blender : la présence d'une configuration ne garantit pas que le client externe est connecté. Appelez `get_icp_environment_info` depuis le client pour vérifier la version et la scène active. Si plusieurs instances Blender tournent en parallèle, attribuez un **Port** distinct à chaque passerelle et mettez à jour le client correspondant.
 
 ### Fichiers en arrière-plan
 

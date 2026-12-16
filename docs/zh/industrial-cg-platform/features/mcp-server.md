@@ -26,16 +26,48 @@ MCP Client  <== MCP / stdio ==>  icp-blender-mcp  <== TCP socket ==>  Blender IC
 
 ## 安装与配置
 
-### 连接客户端
+### 顶栏 `MCP` 菜单
 
-1. 在顶栏打开 **MCP > Configure...**。若找不到菜单，先核对当前安装包的[发布说明](/zh/industrial-cg-platform/releases/)。
-2. 在 Blender 偏好设置中允许 **Online Access**，保留本机监听地址，点击 **Start**。更改地址或端口前先点 **Stop**。关闭配置窗口后桥接仍在运行。
-3. 为 Claude Desktop、Cursor、本机 VS Code Copilot 或 Codex 选择 **Add** 或 **Update**。手动配置可用 **MCP > Copy Configuration** 复制本机路径。移动安装目录后再执行一次 **Update**。
-4. 重新加载客户端并检查授权提示。接入的客户端可以执行 Python、访问项目文件，请只连接受信任的客户端。
+在 Blender 顶栏 **Help** 右侧打开 **MCP** 菜单，即可查看桥接状态或直接进入配置。若找不到该菜单，请先核对当前安装包的[发布说明](/zh/industrial-cg-platform/releases/)。
+
+<figure class="doc-screenshot">
+<a href="/screenshots/mcp-server/topbar-mcp-menu.webp" target="_blank" rel="noopener"><img src="/screenshots/mcp-server/topbar-mcp-menu.webp" alt="Blender 顶栏展开 MCP 菜单截图，包含 Bridge listening、Stop Bridge、Configure、Add to AI、Copy Configuration、Check Connection 与 MCP Help" loading="lazy"></a>
+<figcaption>顶栏 MCP 菜单支持一键启停桥接、快捷写入 AI 客户端配置、复制配置片段与连接检测。</figcaption>
+</figure>
+
+- **桥接状态（`Bridge listening` / `Bridge stopped`）** — 实时显示 Blender 内部本地 TCP 桥接是否处于监听状态。
+- **`Start Bridge` / `Stop Bridge`** — 无需打开配置窗口即可直接启动或停止桥接服务。
+- **`Configure...`** — 打开独立的 Qt **MCP** 配置窗口。
+- **`Add to AI`** — 快捷子菜单，直接为 **Claude Desktop**、**Cursor**、**VS Code** 或 **Codex** 写入/更新 MCP 配置。
+- **`Copy Configuration`** — 复制指向当前安装目录内置服务端的配置片段，便于手动粘贴到其他客户端。
+- **`Check Connection`** — 检测内置 MCP Server 与当前 Blender 桥接的连通性。
+- **`MCP Help`** — 打开 `industrial-cg-platform-mcp` 官方仓库说明文档。
+
+### MCP 配置窗口说明
+
+点击 **MCP > Configure...** 将打开独立的 Qt 配置窗口，集中管理本地桥接与各 AI 客户端配置。
+
+<figure class="doc-screenshot doc-screenshot--wide">
+<a href="/screenshots/mcp-server/mcp-config-window.webp" target="_blank" rel="noopener"><img src="/screenshots/mcp-server/mcp-config-window.webp" alt="Industrial CG Platform 独立 Qt MCP 配置窗口截图，显示 Listening on localhost:9877、Host、Port、Auto Start、Advanced 折叠项、四款 AI 客户端的 Add/Update 与 Copy Config 按钮以及 Check Connection" loading="lazy"></a>
+<figcaption>独立 MCP 配置窗口集中提供桥接启停、Host/Port 端口设置、Auto Start、Advanced 轮询参数以及一键客户端配置功能。</figcaption>
+</figure>
+
+- **顶部状态栏与启停按钮** — 显示当前监听地址（`Listening on localhost:9877` 或 `Bridge stopped`）和 **Start / Stop** 按钮。关闭配置窗口后，桥接服务仍在后台运行。
+- **连接参数（`Host`、`Port`、`Auto Start`）** — **Host** 保持本机地址（`localhost` / `127.0.0.1`），默认 **Port** 为 `9877`（范围 `1024–65535`）；修改 Host 或 Port 前需先点击 **Stop**。勾选 **Auto Start** 可在启动 Blender 时自动拉起桥接。
+- **`Advanced` 折叠面板** — 展开后可微调 `Auto Start Delay`、`Timer Interval`、`Idle Delay`、`Timer Interval Idle` 轮询间隔，并可勾选 **Log** 输出调试日志。
+- **`AI Clients`（`Configuration only`）** — 列出 **Claude Desktop**、**Cursor**、**VS Code** 与 **Codex** 的本地配置状态（如 `Not configured`、`Configured`、`Update required`）。点击 **Add** 或 **Update** 自动写入当前构建的路径，点击 **Copy Config** 复制配置用于手动设置。若移动过软件安装目录，请重新执行一次 **Update**。
+- **底部工具栏** — **Check Connection** 测试内置 Server 与 Blender 桥接连通性，**Help** 在窗口内显示简要引导，**Close** 关闭窗口。
+
+### 分步连接操作
+
+1. 在 Blender 中打开 **Edit > Preferences > System**，勾选允许 **Online Access**（或在启动命令行附加 `--online-mode`），授权本地 TCP 桥接端口监听。
+2. 在顶栏打开 **MCP > Configure...**，确认 **Host** 为本机地址（`localhost`）、**Port** 为 `9877`，点击 **Start** 直到顶部状态显示 `Listening on localhost:9877`。
+3. 在 **AI Clients** 列表中，为 Claude Desktop、Cursor、本机 VS Code Copilot 或 Codex 点击 **Add**（或 **Update**）；如需手动配置其他 MCP 客户端，点击 **Copy Config**（或使用顶栏 **MCP > Copy Configuration**）。
+4. 重新加载对应的 AI 客户端并确认授权提示。接入的客户端可执行 Python 并访问项目文件，请仅连接受信任的客户端。
 
 ### 确认连接到正确的 Blender
 
-**Check Connection** 检查内置 Server 与 Blender 桥接。配置已写入时，客户端仍可能尚未连接。在客户端调用 `get_icp_environment_info`，核对构建和场景。同时运行多个 Blender 实例时，请为每个桥接分配独立端口并更新客户端配置。
+**Check Connection** 仅用于检查内置 Server 与 Blender 桥接本身，配置写入成功并不代表外部客户端已完成握手。请在 AI 客户端中调用 `get_icp_environment_info`，核对返回的构建版本与当前场景。同时运行多个 Blender 实例时，请为每个实例分配独立的 **Port** 端口并同步更新客户端配置。
 
 ### 后台读取工程
 

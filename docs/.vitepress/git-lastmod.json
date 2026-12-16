@@ -44,7 +44,7 @@
     "blob": "bc147e979d8ed991117ad2d0c3d9ad7b92b7138e"
   },
   "en/aio-ocio/manual/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "de8698a482caa473797da1fe55b217552a544b53"
   },
   "en/auto-light-shuffle/index.md": {
@@ -52,7 +52,7 @@
     "blob": "0291a1c1d53af6f13cc4e58614a91e893fc0a999"
   },
   "en/blender-to-nuke-workflow/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "7f3166f24d9269598918e134d2e3eb3af04c632f"
   },
   "en/blender-vfx-pipeline/index.md": {
@@ -60,7 +60,7 @@
     "blob": "4b7a34f025b1db251afdeab647eb1f220d4ff95d"
   },
   "en/donate.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "4edc8e74ecd4ad0f6333eb02e080ba6853880486"
   },
   "en/feature-tracking.md": {
@@ -88,7 +88,7 @@
     "blob": "4a505c30ba1ac58d342151e0bd911abc011674d1"
   },
   "en/industrial-aov-connector/manual/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "90b9bcca49c33e41b01ce2b58a8f4b20824d92d0"
   },
   "en/industrial-aov-connector/manual/preference.md": {
@@ -144,8 +144,8 @@
     "blob": "0bae456dc1a6ab424813f47fc6aa648ff37dfdad"
   },
   "en/industrial-cg-platform/features/mcp-server.md": {
-    "lastmod": "2026-12-14T15:11:03.000Z",
-    "blob": "41eda58a1e267301c6b2c60029c15507b91c79e7"
+    "lastmod": "2026-12-16T15:51:45.000Z",
+    "blob": "d9bc459ced52b5cb93ac48725cbac8134e07239a"
   },
   "en/industrial-cg-platform/features/shadow-color.md": {
     "lastmod": "2026-12-12T16:12:13.000Z",
@@ -192,7 +192,7 @@
     "blob": "a9aa20e56f11bdeed0594162e7ea46b005573fef"
   },
   "en/industrial-light-aov-splitter/manual/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "106691861c3b01f1cb692ef2510370457df8faf0"
   },
   "en/industrial-light-aov-splitter/manual/nuke-setup.md": {
@@ -204,7 +204,7 @@
     "blob": "99d135966ae63903fcc1fa0ec95c33f393c2ac9e"
   },
   "en/industrial-pipeline-tools.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "9d89009b14e4ee7809e5afe6ab4bcd56bfdf97ad"
   },
   "en/tutorials/index.md": {
@@ -228,7 +228,7 @@
     "blob": "719c3f85295939b7a51d9fad3c3fb5409cce7103"
   },
   "fr/aio-ocio/manual/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "e350032fa636e1bbc7814becf5c0c5d56563ce9c"
   },
   "fr/auto-light-shuffle/index.md": {
@@ -236,7 +236,7 @@
     "blob": "f0a3b36da6bb48c54b790abfdbdb029172a4224b"
   },
   "fr/blender-to-nuke-workflow/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "5ee896e9f5a61fe9386b8a693eab35e2233ec4bb"
   },
   "fr/blender-vfx-pipeline/index.md": {
@@ -244,7 +244,7 @@
     "blob": "9a3707d772ed2fdeac3627c408f51985dbfd71ba"
   },
   "fr/donate.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "dad44ff70c9ac1227aa34526f741095d6be9fcdd"
   },
   "fr/feature-tracking.md": {
@@ -272,7 +272,7 @@
     "blob": "64567aef5e591504b0653e1839f606c4bbd50e6a"
   },
   "fr/industrial-aov-connector/manual/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "ce0be212a3a1109b39ee58ac4f0c7fe85c825fd8"
   },
   "fr/industrial-aov-connector/manual/preference.md": {
@@ -328,8 +328,8 @@
     "blob": "5f36868b29f637214a6338bfba66c996d1f078dd"
   },
   "fr/industrial-cg-platform/features/mcp-server.md": {
-    "lastmod": "2026-12-14T15:11:03.000Z",
-    "blob": "a16d9bca37c8406c93299d16c78ed5d265d8fa0e"
+    "lastmod": "2026-12-16T15:51:45.000Z",
+    "blob": "dc22a5822e45848d2a445fe747d56e36b2908325"
   },
   "fr/industrial-cg-platform/features/shadow-color.md": {
     "lastmod": "2026-12-12T16:12:13.000Z",
@@ -376,7 +376,7 @@
     "blob": "67c6a7baeca432a9b52d325ef99a03eca29243c5"
   },
   "fr/industrial-light-aov-splitter/manual/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "9cf2bf16466a25a9d40ae049a2f845ebe7b1d888"
   },
   "fr/industrial-light-aov-splitter/manual/nuke-setup.md": {
@@ -388,7 +388,7 @@
     "blob": "e760ca6bc267555b2b57d1d49be293de7471bf65"
   },
   "fr/industrial-pipeline-tools.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "f385dac82170854a318fe4b865fec462f2aa15d4"
   },
   "fr/tutorials/index.md": {
@@ -416,7 +416,7 @@
     "blob": "3b8fe5e6489f93cdcd4dfa2e091e3df0b754a27f"
   },
   "zh/aio-ocio/manual/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "45aa2077b2a5947ec769753748866aec3b982f66"
   },
   "zh/auto-light-shuffle/index.md": {
@@ -424,7 +424,7 @@
     "blob": "3e8f361b08d8aa7952b505837170f532b66c6e1d"
   },
   "zh/blender-to-nuke-workflow/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "e0b8497a071513c97148e52fddd9b4689437a50c"
   },
   "zh/blender-vfx-pipeline/index.md": {
@@ -432,7 +432,7 @@
     "blob": "083868a73e425ac2c442f0308004f1ffb2335265"
   },
   "zh/donate.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "6ffec34312c3e852c5f7ea763e87be57024bdc7a"
   },
   "zh/feature-tracking.md": {
@@ -460,7 +460,7 @@
     "blob": "8b5cb94bfade5d9c3aad5da4a4fac7bf9c94b23f"
   },
   "zh/industrial-aov-connector/manual/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "b74ddc83cab1a68660a30aa9294e0e1c5fe71dd6"
   },
   "zh/industrial-aov-connector/manual/preference.md": {
@@ -516,8 +516,8 @@
     "blob": "8c777bcbc5b15befdde76459f0cc5c06cf500c7c"
   },
   "zh/industrial-cg-platform/features/mcp-server.md": {
-    "lastmod": "2026-12-14T15:11:03.000Z",
-    "blob": "48d2abb81d67469b94e9fc83cbee5957c2e88ec5"
+    "lastmod": "2026-12-16T15:51:45.000Z",
+    "blob": "ea71456c38c03d152f56b9c67e81c25f88c3c501"
   },
   "zh/industrial-cg-platform/features/shadow-color.md": {
     "lastmod": "2026-12-12T16:12:13.000Z",
@@ -564,7 +564,7 @@
     "blob": "a473cdb8025dee9092f1ce024946620dc1773249"
   },
   "zh/industrial-light-aov-splitter/manual/index.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "9f7941116dc86bb4faf6808a949aca82c00ec556"
   },
   "zh/industrial-light-aov-splitter/manual/nuke-setup.md": {
@@ -576,7 +576,7 @@
     "blob": "a2983a5f56b44122c09c1524993f9d81cae4317c"
   },
   "zh/industrial-pipeline-tools.md": {
-    "lastmod": "2026-12-16T14:05:27.000Z",
+    "lastmod": "2026-12-16T14:05:37.000Z",
     "blob": "240fff072e23988fc3917c8d9da4aaa114208199"
   },
   "zh/tutorials/index.md": {

@@ -26,18 +26,50 @@ MCP Client  <== MCP / stdio ==>  icp-blender-mcp  <== TCP socket ==>  Blender IC
 
 ## Installation & Setup
 
-### Connect a client
+### Top-Bar `MCP` Menu
 
-1. Open **MCP > Configure...** in the top bar. If the menu is missing, check the [release notes](/en/industrial-cg-platform/releases/) for your build.
-2. Allow **Online Access** in Blender Preferences. Keep the bridge local and click **Start**. Stop the bridge before changing its address or port. Closing the window leaves the bridge running.
-3. Choose **Add** or **Update** for Claude Desktop, Cursor, local VS Code Copilot or Codex. For manual setup, use **MCP > Copy Configuration** to get the paths for this installation. Run **Update** after moving the folder.
-4. Reload the client and review its trust prompts. Only connect clients you trust with Python execution and access to your project files.
+Open the **MCP** menu next to **Help** in Blender's top bar to check bridge status or jump straight into configuration. If the menu is missing, check the [release notes](/en/industrial-cg-platform/releases/) for your build.
 
-### Verify the connection
+<figure class="doc-screenshot">
+<a href="/screenshots/mcp-server/topbar-mcp-menu.webp" target="_blank" rel="noopener"><img src="/screenshots/mcp-server/topbar-mcp-menu.webp" alt="Blender top bar with the MCP dropdown menu open, showing Bridge listening, Stop Bridge, Configure, Add to AI, Copy Configuration, Check Connection, and MCP Help" loading="lazy"></a>
+<figcaption>The top-bar MCP menu provides one-click bridge start/stop, client registration shortcuts, configuration copying, and connection checks.</figcaption>
+</figure>
 
-**Check Connection** tests the bundled server and Blender bridge. A saved entry does not confirm that the client has connected. In the client, call `get_icp_environment_info` and check the build and scene. Assign a different port to each running bridge and update the matching client entry.
+- **Bridge status (`Bridge listening` / `Bridge stopped`)** — Displays whether the local TCP bridge inside Blender is active.
+- **`Start Bridge` / `Stop Bridge`** — Starts or stops the bridge directly without opening the configuration window.
+- **`Configure...`** — Opens the standalone Qt **MCP** configuration window.
+- **`Add to AI`** — Quick submenu to add or update the MCP entry for **Claude Desktop**, **Cursor**, **VS Code**, or **Codex**.
+- **`Copy Configuration`** — Copies the ready-to-paste client configuration pointing to this installation's bundled server.
+- **`Check Connection`** — Verifies the bundled MCP server can reach the active Blender bridge.
+- **`MCP Help`** — Opens the upstream `industrial-cg-platform-mcp` documentation.
 
-### Background files
+### MCP Configuration Window
+
+Clicking **MCP > Configure...** opens a standalone Qt dialog for managing the bridge and AI client entries.
+
+<figure class="doc-screenshot doc-screenshot--wide">
+<a href="/screenshots/mcp-server/mcp-config-window.webp" target="_blank" rel="noopener"><img src="/screenshots/mcp-server/mcp-config-window.webp" alt="Industrial CG Platform MCP Qt configuration window showing Listening on localhost:9877, Host, Port, Auto Start, Advanced toggle, AI Clients list with Add/Update and Copy Config buttons, and Check Connection" loading="lazy"></a>
+<figcaption>The standalone MCP configuration window centralizes bridge status, Host/Port settings, Auto Start, Advanced polling timers, and one-click client registration.</figcaption>
+</figure>
+
+- **Bridge Status & Toggle** — The top bar shows the live listener address (`Listening on localhost:9877` or `Bridge stopped`) alongside the **Start / Stop** button. Closing the window leaves the bridge running.
+- **Host, Port & Auto Start** — Keep **Host** local (`localhost` / `127.0.0.1`); the default **Port** is `9877` (`1024–65535`). Click **Stop** before changing Host or Port. Enable **Auto Start** to start the bridge automatically when Blender launches.
+- **Advanced** — Expands timing controls (`Auto Start Delay`, `Timer Interval`, `Idle Delay`, `Timer Interval Idle`) and a **Log** checkbox for troubleshooting.
+- **AI Clients (`Configuration only`)** — Lists **Claude Desktop**, **Cursor**, **VS Code**, and **Codex** with detected config status (`Not configured`, `Configured`, `Update required`). Click **Add** or **Update** to write this build's paths automatically, or **Copy Config** for manual setup. Run **Update** again if you move the installation folder.
+- **Bottom Toolbar** — **Check Connection** tests the bundled server and Blender bridge, **Help** displays inline setup guidance, and **Close** dismisses the window.
+
+### Step-by-Step Client Setup
+
+1. Open **Edit > Preferences > System** and enable **Online Access** so Blender can open the local TCP bridge (or start Blender with `--online-mode`).
+2. Open **MCP > Configure...** in the top bar, confirm **Host** is local (`localhost`) and **Port** is `9877`, and click **Start** until the indicator reads `Listening on localhost:9877`.
+3. Under **AI Clients**, click **Add** (or **Update**) for Claude Desktop, Cursor, local VS Code Copilot, or Codex. For other MCP clients or manual edits, click **Copy Config** (or use **MCP > Copy Configuration**).
+4. Reload your AI client and review its trust prompts. Only connect clients you trust with Python execution and access to your project files.
+
+### Verify the Connection
+
+**Check Connection** tests the bundled server and Blender bridge only — a saved entry does not confirm that the external AI client has connected. Inside your AI client, call `get_icp_environment_info` and verify the reported build version and active scene. When running multiple Blender instances simultaneously, assign a unique **Port** to each bridge and update the matching client entry.
+
+### Background Files
 
 Use `get_icp_environment_info_for_cli` with a saved `.blend` path. The launcher sets `BLENDER_PATH`. A matching open file with unsaved changes can be read through a temporary snapshot. Blender may leave `bpy.data.is_dirty` unset after Python edits. Save a copy or inspect the live scene when those edits matter.
 
