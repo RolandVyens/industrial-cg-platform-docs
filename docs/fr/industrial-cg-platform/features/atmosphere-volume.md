@@ -12,17 +12,22 @@ cover: "/features/atmosphere-volume.webp"
 **Brouillard lumineux atmosphérique (`Atmosphere Volume`)** est un nœud de shader mondial dédié et un pipeline de rendu Cycles conçu pour générer rapidement des faisceaux lumineux volumétriques (God Rays), de la diffusion atmosphérique et de l'absorption sur la distance. Connecté directement à l'entrée `Volume` du nœud **World Output**, il évalue les lumières Point, Spot, Area et Sun le long des rayons caméra — offrant des faisceaux propres et un viewport interactif réactif sans le bruit ni les temps de rendu élevés du path tracing volumétrique mondial générique.
 
 <figure class="doc-screenshot doc-screenshot--wide">
-<a href="/features/atmosphere-volume.webp" target="_blank" rel="noopener"><img src="/features/atmosphere-volume.webp" alt="Scène urbaine 4K à 1 000 lumières rendue avec Atmosphere Volume dans Industrial CG Platform" loading="lazy"></a>
-<figcaption>Faisceaux volumétriques fins dans une scène urbaine 4K à 1 000 lumières rendue avec Atmosphere Volume sur Cycles OptiX.</figcaption>
+<a href="/features/atmosphere-volume.webp" target="_blank" rel="noopener"><img src="/features/atmosphere-volume.webp" alt="Rue urbaine avec rayons solaires volumétriques, brume atmosphérique de distance et néons rendue avec Atmosphere Volume dans Industrial CG Platform" loading="lazy"></a>
+<figcaption>Rayons solaires volumétriques (God Rays), ombres portées sous la passerelle et diffusion atmosphérique rendus avec Atmosphere Volume dans Cycles.</figcaption>
 </figure>
 
 ## Pourquoi l'utiliser
 
-- **Faisceaux volumétriques rapides à grande échelle** — Conçu pour les scènes VFX multi-lumières (d'un simple rayon de fenêtre à des centaines ou milliers de projecteurs) grâce à un échantillonnage par lumière couplé à l'échantillonnage caméra.
+- **Faisceaux volumétriques rapides à grande échelle** — Conçu pour les scènes VFX multi-lumières (d'un simple rayon de fenêtre à des centaines ou milliers de projecteurs) grâce à un échantillonnage par lumière couplé à l'échantillonnage caméra, atteignant **10–12 FPS en rendu viewport** sur la scène à 1 000 lumières avec une NVIDIA GeForce RTX 4080 SUPER (1048 × 695, 16 échantillons).
 - **Sources lumineuses** — Point, Spot et Area produisent des faisceaux locaux. Sun contribue à la diffusion directionnelle et aux ombres. L’absorption sur le trajet vers la caméra reste active, sans segment supplémentaire vers le soleil.
 - **Densité et couleur procédurales** — Connectez des graphes procéduraux (Noise, Gradient ou atténuation en hauteur via `Geometry > Position`) aux entrées `Density` et `Color`.
 - **Passe dédiée `Atmosphere` et intégration Lightgroup** — Extrayez le brouillard visible par la caméra et son masque d'opacité dans une passe `Atmosphere` dédiée, tout en routant automatiquement la contribution atmosphérique de chaque groupe de lumières vers les passes `volume_<lg>` / `volume_direct_<lg>` et `Combined_<lg>` existantes.
 - **Deep EXR** — Sur CPU et NVIDIA RTX OptiX, utilisez Alpha-only pour les masques ou Simple et Physical pour la couleur.
+
+<figure class="doc-screenshot doc-screenshot--wide">
+<a href="/screenshots/atmosphere-volume/thousand-lights-city.webp" target="_blank" rel="noopener"><img src="/screenshots/atmosphere-volume/thousand-lights-city.webp" alt="Scène urbaine 4K à 1 000 lumières rendue avec Atmosphere Volume dans Industrial CG Platform" loading="lazy"></a>
+<figcaption>Faisceaux volumétriques fins dans une scène urbaine 4K à 1 000 lumières rendue avec Atmosphere Volume sur Cycles OptiX.</figcaption>
+</figure>
 
 ## Comment l'activer
 

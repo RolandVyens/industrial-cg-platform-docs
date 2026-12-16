@@ -37,7 +37,7 @@ cover: /splash.webp
       <p>Render color or opacity with depth intervals for compositing in Nuke.</p>
     </div>
   </a>
-  <a href="/en/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
+  <a href="/en/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp'); background-size: 112% auto; background-position: center -24px; background-repeat: no-repeat; background-color: #0b0c10;">
     <div class="feature-bg-overlay">
       <h3>Real-Time Atmosphere Light Fog</h3>
       <p>Fast atmospheric scattering and volumetric light beams for Point, Spot, Area, and Sun lights — with procedural Density/Color, lightgroup Volume passes, and native Deep EXR output.</p>

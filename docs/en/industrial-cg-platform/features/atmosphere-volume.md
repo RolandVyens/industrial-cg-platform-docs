@@ -12,17 +12,22 @@ cover: "/features/atmosphere-volume.webp"
 **Real-Time Atmosphere Light Fog (`Atmosphere Volume`)** is a dedicated World shader node and Cycles rendering pipeline for fast volumetric light beams (God Rays), atmospheric scattering, and distance absorption. Connected directly to the **World Output** `Volume` socket, it evaluates Point, Spot, Area, and Sun lights directly along camera rays — delivering clean volumetric shafts and responsive interactive viewport feedback without the heavy noise and render times of generic heterogeneous World Volume path tracing.
 
 <figure class="doc-screenshot doc-screenshot--wide">
-<a href="/features/atmosphere-volume.webp" target="_blank" rel="noopener"><img src="/features/atmosphere-volume.webp" alt="4K 1,000-light city scene rendered with Atmosphere Volume in Industrial CG Platform" loading="lazy"></a>
-<figcaption>Thin volumetric light beams in a 1,000-light 4K city scene rendered with Atmosphere Volume in Cycles OptiX.</figcaption>
+<a href="/features/atmosphere-volume.webp" target="_blank" rel="noopener"><img src="/features/atmosphere-volume.webp" alt="City street scene with Sun volumetric god rays, atmospheric distance haze, and neon strip lights rendered with Atmosphere Volume in Industrial CG Platform" loading="lazy"></a>
+<figcaption>Volumetric Sun god rays, bridge shadow shafts, and atmospheric distance scattering rendered with Atmosphere Volume in Cycles.</figcaption>
 </figure>
 
 ## Why Use It
 
-- **Fast volumetric beams at scale** — Designed for multi-light VFX environments (from single window shafts to hundreds or thousands of spotlights) with per-light sampling directly coupled to camera samples.
+- **Fast volumetric beams at scale** — Designed for multi-light VFX environments (from single window shafts to hundreds or thousands of spotlights) with per-light sampling directly coupled to camera samples, achieving **10–12 FPS interactive viewport rendering** in the 1,000-light test scene on an NVIDIA GeForce RTX 4080 SUPER (1048 × 695, 16 viewport samples).
 - **Light types** — Point, Spot and Area lights produce local beams. Sun contributes directional scattering and shadows. Absorption applies along the view ray without an extra absorption segment toward the Sun.
 - **Procedural density and color** — Connect procedural shader trees (such as Noise, Gradient, or height falloff driven by `Geometry > Position`) into `Density` and `Color`.
 - **Dedicated `Atmosphere` pass & Lightgroup integration** — Output the camera-visible fog and its opacity matte as a dedicated `Atmosphere` render pass, and automatically route per-lightgroup fog contributions into existing `volume_<lg>` / `volume_direct_<lg>` and `Combined_<lg>` passes.
 - **Deep EXR** — On CPU and NVIDIA RTX OptiX, choose Alpha-only for mattes or Simple and Physical for color.
+
+<figure class="doc-screenshot doc-screenshot--wide">
+<a href="/screenshots/atmosphere-volume/thousand-lights-city.webp" target="_blank" rel="noopener"><img src="/screenshots/atmosphere-volume/thousand-lights-city.webp" alt="4K 1,000-light city scene rendered with Atmosphere Volume in Industrial CG Platform" loading="lazy"></a>
+<figcaption>Thin volumetric light beams in a 1,000-light 4K city scene rendered with Atmosphere Volume in Cycles OptiX.</figcaption>
+</figure>
 
 ## How To Enable
 

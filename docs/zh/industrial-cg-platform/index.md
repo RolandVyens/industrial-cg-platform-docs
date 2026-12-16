@@ -37,7 +37,7 @@ cover: /splash.webp
       <p>将颜色或不透明度与深度区间一起输出，供 Nuke 按深度合成。</p>
     </div>
   </a>
-  <a href="/zh/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
+  <a href="/zh/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp'); background-size: 112% auto; background-position: center -24px; background-repeat: no-repeat; background-color: #0b0c10;">
     <div class="feature-bg-overlay">
       <h3>实时大气灯光雾</h3>
       <p>支持 Point、Spot、Area 与 Sun 光源的快速大气散射与体积光束，原生支持程序化 Density/Color、灯光组体积通道与 Deep EXR 输出。</p>

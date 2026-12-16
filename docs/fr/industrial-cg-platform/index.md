@@ -38,7 +38,7 @@ cover: /splash.webp
       <p>Exportez la couleur ou l’opacité avec les intervalles de profondeur pour le compositing dans Nuke.</p>
     </div>
   </a>
-  <a href="/fr/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp')">
+  <a href="/fr/industrial-cg-platform/features/atmosphere-volume" class="feature-bg-card" style="background-image: url('/features/atmosphere-volume.webp'); background-size: 112% auto; background-position: center -24px; background-repeat: no-repeat; background-color: #0b0c10;">
     <div class="feature-bg-overlay">
       <h3>Brouillard lumineux atmosphérique</h3>
       <p>Diffusion atmosphérique rapide et faisceaux volumétriques pour lumières Point, Spot, Area et Sun — avec Density/Color procéduraux, passes Volume par lightgroup et Deep EXR natif.</p>

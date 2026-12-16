@@ -124,8 +124,8 @@
     "blob": "c5dbdbda5b324cb604a348083bf3b27b1df085bd"
   },
   "en/industrial-cg-platform/features/atmosphere-volume.md": {
-    "lastmod": "2026-12-14T15:11:03.000Z",
-    "blob": "9045faf744bd9bcd4fb2660197951fb1da457131"
+    "lastmod": "2026-12-16T16:38:45.000Z",
+    "blob": "7fe435c75eb14082820437b9e67165944547fd1f"
   },
   "en/industrial-cg-platform/features/deep-exr.md": {
     "lastmod": "2026-12-14T15:11:03.000Z",
@@ -144,7 +144,7 @@
     "blob": "0bae456dc1a6ab424813f47fc6aa648ff37dfdad"
   },
   "en/industrial-cg-platform/features/mcp-server.md": {
-    "lastmod": "2026-12-16T15:51:45.000Z",
+    "lastmod": "2026-12-16T15:51:52.000Z",
     "blob": "d9bc459ced52b5cb93ac48725cbac8134e07239a"
   },
   "en/industrial-cg-platform/features/shadow-color.md": {
@@ -172,8 +172,8 @@
     "blob": "c00b94924068a653ba2ab5934cad87ef7cb6e0a8"
   },
   "en/industrial-cg-platform/index.md": {
-    "lastmod": "2026-12-14T15:11:03.000Z",
-    "blob": "597db891f6dd3310b9ae11323484e5b6284ee79c"
+    "lastmod": "2026-12-16T16:38:45.000Z",
+    "blob": "c3aa92ba521ad65797c66f553d2969eb2d963577"
   },
   "en/industrial-cg-platform/releases/5.2.0-2026-05-19.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -308,8 +308,8 @@
     "blob": "ed10dfdab3aed71e2e4d13b45b9d649d99c4dc98"
   },
   "fr/industrial-cg-platform/features/atmosphere-volume.md": {
-    "lastmod": "2026-12-14T15:11:03.000Z",
-    "blob": "3c43b911ee9ac9cdb57ef978b59d3a170c4c97e8"
+    "lastmod": "2026-12-16T16:38:45.000Z",
+    "blob": "9d7a4fab59ce00a2603ded90de70ffe517d755fb"
   },
   "fr/industrial-cg-platform/features/deep-exr.md": {
     "lastmod": "2026-12-14T15:11:03.000Z",
@@ -328,7 +328,7 @@
     "blob": "5f36868b29f637214a6338bfba66c996d1f078dd"
   },
   "fr/industrial-cg-platform/features/mcp-server.md": {
-    "lastmod": "2026-12-16T15:51:45.000Z",
+    "lastmod": "2026-12-16T15:51:52.000Z",
     "blob": "dc22a5822e45848d2a445fe747d56e36b2908325"
   },
   "fr/industrial-cg-platform/features/shadow-color.md": {
@@ -356,8 +356,8 @@
     "blob": "a3e6caf7c690b94e63248bde2794d6399606f1ac"
   },
   "fr/industrial-cg-platform/index.md": {
-    "lastmod": "2026-12-14T15:11:03.000Z",
-    "blob": "6337f48d971b6483064852f76cb071d215440f9d"
+    "lastmod": "2026-12-16T16:38:45.000Z",
+    "blob": "26966ab66b15edbd56e382f85fc067873dc7b5b8"
   },
   "fr/industrial-cg-platform/releases/5.2.0-2026-05-19.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -496,8 +496,8 @@
     "blob": "98b0b990bd24c1ef20d0037dc9ee435227dae098"
   },
   "zh/industrial-cg-platform/features/atmosphere-volume.md": {
-    "lastmod": "2026-12-14T15:11:03.000Z",
-    "blob": "973f1b9bbd56bc3211250293cd10850533389f3c"
+    "lastmod": "2026-12-16T16:38:45.000Z",
+    "blob": "2e5223761356d561976ef21462176d7d407887a9"
   },
   "zh/industrial-cg-platform/features/deep-exr.md": {
     "lastmod": "2026-12-14T15:11:03.000Z",
@@ -516,7 +516,7 @@
     "blob": "8c777bcbc5b15befdde76459f0cc5c06cf500c7c"
   },
   "zh/industrial-cg-platform/features/mcp-server.md": {
-    "lastmod": "2026-12-16T15:51:45.000Z",
+    "lastmod": "2026-12-16T15:51:52.000Z",
     "blob": "ea71456c38c03d152f56b9c67e81c25f88c3c501"
   },
   "zh/industrial-cg-platform/features/shadow-color.md": {
@@ -544,8 +544,8 @@
     "blob": "2e6f349f32cf1578916eec8f062ed1ee3c878ce8"
   },
   "zh/industrial-cg-platform/index.md": {
-    "lastmod": "2026-12-14T15:11:03.000Z",
-    "blob": "fa569ef90680ef99b13d86d813411a789bf5952b"
+    "lastmod": "2026-12-16T16:38:45.000Z",
+    "blob": "219b48331d4d4a9a5f8988f3436cd83fb182d975"
   },
   "zh/industrial-cg-platform/releases/5.2.0-2026-05-19.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",

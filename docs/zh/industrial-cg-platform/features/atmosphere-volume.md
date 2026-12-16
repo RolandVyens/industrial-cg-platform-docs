@@ -12,17 +12,22 @@ cover: "/features/atmosphere-volume.webp"
 **实时大气灯光雾（`Atmosphere Volume`）**是 Industrial CG Platform 为 Cycles 打造的专用世界着色器节点与体积散射管线，用于快速生成体积光束（丁达尔光 / God Rays）、大气散射与距离吸收效果。将其直接连入 **World Output** 的 `Volume` 接口后，渲染器会沿相机视线直接对点光源（Point）、聚光灯（Spot）、面光源（Area）与太阳光（Sun）进行大气采样——在保持干净细光束与高交互视口响应的同时，避免传统通用世界体积路径追踪带来的高噪点与漫长渲染耗时。
 
 <figure class="doc-screenshot doc-screenshot--wide">
-<a href="/features/atmosphere-volume.webp" target="_blank" rel="noopener"><img src="/features/atmosphere-volume.webp" alt="Industrial CG Platform 中使用 Atmosphere Volume 渲染的 4K 千灯城市场景" loading="lazy"></a>
-<figcaption>在 Cycles OptiX 下使用 Atmosphere Volume 渲染的 4K 千灯城市场景体积细光束效果。</figcaption>
+<a href="/features/atmosphere-volume.webp" target="_blank" rel="noopener"><img src="/features/atmosphere-volume.webp" alt="Industrial CG Platform 中使用 Atmosphere Volume 渲染的城市街道太阳丁达尔光、天桥体积阴影与大气散射效果" loading="lazy"></a>
+<figcaption>在 Cycles 中使用 Atmosphere Volume 渲染的太阳丁达尔光束、天桥体积阴影与远景大气散射效果。</figcaption>
 </figure>
 
 ## 核心优势
 
-- **大规模多灯快速体积光** — 面向复杂多灯光 VFX 场景设计（从单扇窗户光柱到数百上千盏聚光灯），逐灯采样与相机采样直接联动，稳定呈现细光束。
+- **大规模多灯快速体积光** — 面向复杂多灯光 VFX 场景设计（从单扇窗户光柱到数百上千盏聚光灯），逐灯采样与相机采样直接联动，稳定呈现细光束；在千灯测试场景中（NVIDIA GeForce RTX 4080 SUPER，1048 × 695，16 视口采样）可实现 **10–12 FPS 实时视口渲染**。
 - **光源类型** — Point、Spot 和 Area 可产生局部光束。Sun 提供方向性散射与阴影，保留相机视线上的吸收，不额外计算到太阳的光程吸收。
 - **程序化浓度与色彩输入** — `Density` 与 `Color` 接口支持接入程序化节点树（例如通过 `Geometry > Position` 驱动高度衰减或噪波变化）。
 - **独立 `Atmosphere` 通道与灯光组联动** — 可将相机可见的雾贡献与不透明度遮罩输出为独立 `Atmosphere` 渲染通道，同时自动将各灯光组的雾光写入现有 `volume_<lg>` / `volume_direct_<lg>` 与 `Combined_<lg>` 通道。
 - **Deep EXR** — CPU 与 NVIDIA RTX OptiX 支持用 Alpha-only 输出遮罩，或用 Simple 和 Physical 输出带颜色的 Deep。
+
+<figure class="doc-screenshot doc-screenshot--wide">
+<a href="/screenshots/atmosphere-volume/thousand-lights-city.webp" target="_blank" rel="noopener"><img src="/screenshots/atmosphere-volume/thousand-lights-city.webp" alt="Industrial CG Platform 中使用 Atmosphere Volume 渲染的 4K 千灯城市场景" loading="lazy"></a>
+<figcaption>在 Cycles OptiX 下使用 Atmosphere Volume 渲染的 4K 千灯城市场景，展现大规模多光源环境中的稳定细光束。</figcaption>
+</figure>
 
 ## 如何启用
 
