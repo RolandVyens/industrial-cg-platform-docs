@@ -10,7 +10,7 @@ Merci de soutenir **Industrial 3D** ! Vos dons financent directement la recherch
 
 <div class="donation-grid">
   <!-- Patreon Card -->
-  <a href="https://www.patreon.com/cw/RolandVyens" target="_blank" class="donation-card patreon">
+  <a href="https://www.patreon.com/cw/RolandVyens" target="_blank" rel="noopener noreferrer" class="donation-card patreon">
     <div class="card-header">
       <span class="card-icon">🧡</span>
       <h3 class="card-title">Patreon</h3>
@@ -18,9 +18,8 @@ Merci de soutenir **Industrial 3D** ! Vos dons financent directement la recherch
     <p class="card-desc">Pour les donateurs internationaux. Prend en charge les abonnements mensuels, les actus exclusives et les récompenses en USD.</p>
     <div class="card-button">Soutenir sur Patreon</div>
   </a>
-
   <!-- Afdian Card -->
-  <a href="https://www.ifdian.net/a/mogubobi2" target="_blank" class="donation-card afdian">
+  <a href="https://www.ifdian.net/a/mogubobi2" target="_blank" rel="noopener noreferrer" class="donation-card afdian">
     <div class="card-header">
       <span class="card-icon">⚡</span>
       <h3 class="card-title">Afdian (爱发电)</h3>

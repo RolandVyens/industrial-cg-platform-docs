@@ -7,7 +7,7 @@ faq: true
 
 # Blender to Nuke Workflow: Native Deep EXR, Camera Overscan & Per-Light Relighting
 
-Stock Blender stops at flat EXR output—leaving compositors stuck with manual holdout re-renders, cropped black edges after lens distortion, and merged lighting layers that cannot be relit cleanly in 2D. **Industrial CG Platform** builds the missing studio render outputs directly into stock Blender: **native Deep EXR compositing**, **camera overscan rendering (EXR Overscan)**, **per-light direct/indirect passes**, and a **multi-layer pass manager** (Windows x64 stable; public Linux Beta pre-release available for testing).
+Stock Blender stops at flat EXR output—leaving compositors with flat-Z edge artifacts on overlapping transparency, volumetrics, hair, and motion blur, cropped black edges after lens distortion, and merged lighting layers that cannot be relit cleanly in 2D. **Industrial CG Platform** builds the missing studio render outputs directly into stock Blender: **native Deep EXR compositing**, **camera overscan rendering (EXR Overscan)**, **per-light direct/indirect passes**, and a **multi-layer pass manager** (Windows x64 stable; public Linux Beta pre-release available for testing).
 
 Using a real multi-layer VFX shot, this guide walks through the full pipeline from Cycles to Foundry Nuke—combining Industrial CG Platform with our open-source companion tools: automated EXR export ([Industrial AOV Connector](/en/industrial-aov-connector/)), one-click Nuke light rebuilding ([Auto Light Shuffle](/en/auto-light-shuffle/)), and shared cross-software color management ([AIO-OCIO](/en/aio-ocio/)).
 
@@ -104,7 +104,7 @@ Industrial 3D provides two separate solutions depending on whether your team run
 
 <figure class="doc-screenshot doc-screenshot--wide">
 <a href="/blog/nuke-deep-compositing.webp" target="_blank" rel="noopener"><img src="/blog/nuke-deep-compositing.webp" alt="Nuke deep compositing node graph merging multi-layer Blender Cycles Deep EXR renders" loading="lazy"></a>
-<figcaption>Merging independent Blender Cycles Deep EXR layers in Nuke with DeepRead, DeepMerge, and DeepToImage eliminates manual holdout re-renders.</figcaption>
+<figcaption>Merging independent Blender Cycles Deep EXR layers in Nuke with DeepRead, DeepMerge, and DeepToImage preserves per-sample depth across overlapping transparency, volumetrics, and fine edges.</figcaption>
 </figure>
 
 ### One-Click Lightgroup Rebuild (Auto Light Shuffle)

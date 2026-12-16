@@ -10,7 +10,7 @@ description: "感谢您对 Industrial 3D 的支持！您的赞助将直接驱动
 
 <div class="donation-grid">
   <!-- Patreon Card -->
-  <a href="https://www.patreon.com/cw/RolandVyens" target="_blank" class="donation-card patreon">
+  <a href="https://www.patreon.com/cw/RolandVyens" target="_blank" rel="noopener noreferrer" class="donation-card patreon">
     <div class="card-header">
       <span class="card-icon">🧡</span>
       <h3 class="card-title">Patreon</h3>
@@ -18,9 +18,8 @@ description: "感谢您对 Industrial 3D 的支持！您的赞助将直接驱动
     <p class="card-desc">适合海外赞助者。支持美元（USD）按月订阅档位或直接赞助，提供专属的开发动态和奖励。</p>
     <div class="card-button">在 Patreon 上支持</div>
   </a>
-
   <!-- Afdian Card -->
-  <a href="https://www.ifdian.net/a/mogubobi2" target="_blank" class="donation-card afdian">
+  <a href="https://www.ifdian.net/a/mogubobi2" target="_blank" rel="noopener noreferrer" class="donation-card afdian">
     <div class="card-header">
       <span class="card-icon">⚡</span>
       <h3 class="card-title">爱发电 (Afdian)</h3>

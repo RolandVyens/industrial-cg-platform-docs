@@ -8,8 +8,8 @@ Bienvenue dans le manuel d'utilisation officiel du module **Industrial Light AOV
 
 ## **Ordre de lecture recommandé**
 
-1. [Utilisation & Directives](./usage) — Configuration des collections de lumières, contraintes et tests.
-2. [Intégration Auto-Shuffle dans Nuke](./nuke-setup) — Configuration du script compagnon dans Nuke.
+1. [Utilisation & Directives](/fr/industrial-light-aov-splitter/manual/usage) — Configuration des collections de lumières, contraintes et tests.
+2. [Intégration Auto-Shuffle dans Nuke](/fr/industrial-light-aov-splitter/manual/nuke-setup) — Configuration du script compagnon dans Nuke.
 
 ---
 

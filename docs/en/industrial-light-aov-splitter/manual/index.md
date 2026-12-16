@@ -8,8 +8,8 @@ Welcome to the user manual for the **Industrial Light AOV Splitter** add-on for 
 
 ## **Recommended Reading Order**
 
-1. [Usage & Guidelines](./usage) — Setting up light collections, constraints, and testing.
-2. [Nuke Auto-Shuffle Integration](./nuke-setup) — Setting up the companion script inside Nuke.
+1. [Usage & Guidelines](/en/industrial-light-aov-splitter/manual/usage) — Setting up light collections, constraints, and testing.
+2. [Nuke Auto-Shuffle Integration](/en/industrial-light-aov-splitter/manual/nuke-setup) — Setting up the companion script inside Nuke.
 
 ---
 

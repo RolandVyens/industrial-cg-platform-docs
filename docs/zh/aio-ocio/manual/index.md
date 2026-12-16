@@ -8,8 +8,8 @@ description: "欢迎阅读 AIO-OCIO（多合一 OpenColorIO 色彩配置文件�
 
 ## **推荐阅读顺序**
 
-1. [通用三维/合成软件设置](./general-softwares) — 了解如何在 Maya、Nuke、Houdini 中加载配置及设置系统环境变量。
-2. [Blender 专项配置](./blender-setup) — 了解如何在 Blender 中覆盖默认的色彩管理文件并设置 Lin709 流程。
+1. [通用三维/合成软件设置](/zh/aio-ocio/manual/general-softwares) — 了解如何在 Maya、Nuke、Houdini 中加载配置及设置系统环境变量。
+2. [Blender 专项配置](/zh/aio-ocio/manual/blender-setup) — 了解如何在 Blender 中覆盖默认的色彩管理文件并设置 Lin709 流程。
 
 ---
 

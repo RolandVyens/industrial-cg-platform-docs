@@ -7,7 +7,7 @@ faq: true
 
 # Workflow Blender vers Nuke : Deep EXR natif, rendu hors-champ et rééclairage par lumière
 
-Blender officiel s'arrête aux fichiers EXR plats, obligeant les compositeurs à multiplier les rendus de masques manuels, à subir des bordures noires après distorsion d'objectif et à retourner en 3D pour ajuster une seule lumière. **Industrial CG Platform** intègre directement ces capacités de production dans Blender officiel : **sortie Deep EXR native**, **rendu hors-champ (EXR Overscan)**, **passes d'éclairage détaillées par lumière** et **gestionnaire de couches de rendu** (version stable Windows x64 ; préversion publique Linux Bêta disponible pour test).
+Blender officiel s'arrête aux fichiers EXR plats, exposant les compositeurs aux artefacts de profondeur 2D sur la transparence superposée, les volumes, la fourrure et le flou de mouvement, aux bordures noires après distorsion d'objectif et aux retours en 3D pour ajuster une seule lumière. **Industrial CG Platform** intègre directement ces capacités de production dans Blender officiel : **sortie Deep EXR native**, **rendu hors-champ (EXR Overscan)**, **passes d'éclairage détaillées par lumière** et **gestionnaire de couches de rendu** (version stable Windows x64 ; préversion publique Linux Bêta disponible pour test).
 
 À partir d'un véritable plan VFX multicouche, ce guide détaille la chaîne complète de Cycles vers Foundry Nuke en combinant Industrial CG Platform avec nos outils open-source compagnons : export EXR automatisé ([Industrial AOV Connector](/fr/industrial-aov-connector/)), reconstruction lumineuse en un clic dans Nuke ([Auto Light Shuffle](/fr/auto-light-shuffle/)) et configuration couleur partagée ([AIO-OCIO](/fr/aio-ocio/)).
 
@@ -104,7 +104,7 @@ Industrial 3D propose deux solutions distinctes selon que votre équipe utilise 
 
 <figure class="doc-screenshot doc-screenshot--wide">
 <a href="/blog/nuke-deep-compositing.webp" target="_blank" rel="noopener"><img src="/blog/nuke-deep-compositing.webp" alt="Graphe de compositing Deep dans Nuke fusionnant plusieurs couches Deep EXR issues de Blender Cycles" loading="lazy"></a>
-<figcaption>La fusion de couches Deep EXR Blender Cycles dans Nuke via DeepRead, DeepMerge et DeepToImage élimine les rendus manuels de masques.</figcaption>
+<figcaption>La fusion de couches Deep EXR Blender Cycles dans Nuke via DeepRead, DeepMerge et DeepToImage préserve la profondeur par échantillon sur la transparence, les volumes et les bords fins.</figcaption>
 </figure>
 
 ### Reconstruction lumineuse en un clic (Auto Light Shuffle)

@@ -8,8 +8,8 @@ Bienvenue dans le manuel d'utilisation officiel de l'**AIO-OCIO** (configuration
 
 ## **Ordre de lecture recommandé**
 
-1. [Configuration Générale des Logiciels](./general-softwares) — Intégration avec Maya, Nuke, Houdini, et configuration des variables d'environnement système.
-2. [Configuration pour Blender](./blender-setup) — Surcharges personnalisées pour Blender et configuration du flux de travail Lin709.
+1. [Configuration Générale des Logiciels](/fr/aio-ocio/manual/general-softwares) — Intégration avec Maya, Nuke, Houdini, et configuration des variables d'environnement système.
+2. [Configuration pour Blender](/fr/aio-ocio/manual/blender-setup) — Surcharges personnalisées pour Blender et configuration du flux de travail Lin709.
 
 ---
 

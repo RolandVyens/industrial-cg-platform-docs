@@ -7,10 +7,10 @@ description: "Bienvenue dans le manuel d'utilisation officiel du plugin Industri
 Bienvenue dans le manuel d'utilisation officiel du plugin **Industrial AOV Connector**.
 
 ## **Ordre de lecture recommandé**
-1. [Mode basique](./basic-mode) — Comprendre la configuration de base et les commandes principales.
-2. [Préférences](./preference) — Personnaliser les conventions de nommage, le débruitage et les paramètres de rendu.
-3. [Mode avancé](./advanced-mode) — Découvrir les formats de codecs EXR et les couches de DATA indépendantes.
-4. [Fake Deep](./fakedeep) — Utiliser la profondeur basée sur les matériaux pour les flux de travail de composition profonde.
+1. [Mode basique](/fr/industrial-aov-connector/manual/basic-mode) — Comprendre la configuration de base et les commandes principales.
+2. [Préférences](/fr/industrial-aov-connector/manual/preference) — Personnaliser les conventions de nommage, le débruitage et les paramètres de rendu.
+3. [Mode avancé](/fr/industrial-aov-connector/manual/advanced-mode) — Découvrir les formats de codecs EXR et les couches de DATA indépendantes.
+4. [Fake Deep](/fr/industrial-aov-connector/manual/fakedeep) — Utiliser la profondeur basée sur les matériaux pour les flux de travail de composition profonde.
 
 ---
 

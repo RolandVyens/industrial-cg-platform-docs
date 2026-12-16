@@ -7,7 +7,7 @@ faq: true
 
 # Blender 到 Nuke 影视合成工作流：原生 Deep EXR、Overscan 与材质通道灯光 AOV
 
-原版 Blender 默认只提供平面 EXR 输出，进到 Foundry Nuke 合成时常常要面对三大痛点：物体穿插全靠手画或反复重渲遮罩、做镜头畸变时画面边缘拉黑边、想在后期单独调一盏灯的高光或漫反射却只能退回三维重渲。**Industrial CG Platform** 直接在原版 Blender 渲染内核里原生补齐了这些生产能力——内置 **原生 Deep EXR**、**EXR Overscan**、**材质通道灯光 AOV** 与 **ViewLayer 批量管理器**（Windows x64 稳定版；另有面向 Linux 的公开 Beta 预发布版供测试）。
+原版 Blender 默认只提供平面 EXR 输出，进到 Foundry Nuke 合成时常常要面对三大痛点：半透明叠层、体积雾、毛发与运动模糊边缘在平面深度下极易出现黑边穿帮、做镜头畸变时画面边缘拉黑边、想在后期单独调一盏灯的高光或漫反射却只能退回三维重渲。**Industrial CG Platform** 直接在原版 Blender 渲染内核里原生补齐了这些生产能力——内置 **原生 Deep EXR**、**EXR Overscan**、**材质通道灯光 AOV** 与 **ViewLayer 批量管理器**（Windows x64 稳定版；另有面向 Linux 的公开 Beta 预发布版供测试）。
 
 本指南结合真实影视多 ViewLayer 镜头，串联 Industrial CG Platform 与配套开源工具——自动分层导出插件（[Industrial AOV Connector](/zh/industrial-aov-connector/)）、Nuke 灯光一键连线脚本（[Auto Light Shuffle](/zh/auto-light-shuffle/)）和跨软件统一色彩配置（[AIO-OCIO](/zh/aio-ocio/)），带你走通从 Cycles 渲染到 Nuke 最终合成的完整流程。
 
@@ -49,7 +49,7 @@ faq: true
 
 ## 4. Step 2 — 渲染原生 Deep EXR
 
-原生 Deep EXR 由 Cycles 直接在每个像素里记录多层三维深度与透明度（`Z` / `ZBack` / `RGBA`），完整覆盖表面、物体体积与原生 World Volume 世界体积。送进 Nuke 后，毛发、烟雾、世界环境雾和前后穿插的角色可以直接按真实空间位置合并，再也不用因为资产微调反复重渲遮罩。
+原生 Deep EXR 由 Cycles 直接在每个像素里记录多层三维深度与透明度（`Z` / `ZBack` / `RGBA`），完整覆盖表面、物体体积与原生 World Volume 世界体积。送进 Nuke 后，毛发、烟雾、世界环境雾和前后穿插的透明元素可以直接按真实每采样深度合并，避免平面 Z 合成常见的边缘穿帮。
 
 1. **选择输出方式**：
    - **场景直出** — 在 **Output Properties > Output** 启用 **Save Output**，选择 **Media Type > Image**，再选择 **File Format > Deep EXR**。建议使用 RGBA、16 位或 32 位色深和 ZIPS 压缩。
@@ -104,7 +104,7 @@ faq: true
 
 <figure class="doc-screenshot doc-screenshot--wide">
 <a href="/blog/nuke-deep-compositing.webp" target="_blank" rel="noopener"><img src="/blog/nuke-deep-compositing.webp" alt="Nuke 深度合成节点图，展示使用 DeepRead 与 DeepMerge 合并多层 Blender Cycles Deep EXR" loading="lazy"></a>
-<figcaption>在 Nuke 中通过 DeepRead、DeepMerge 与 DeepToImage 直接合并多层 Blender Cycles Deep EXR，资产微调时无需反复重渲遮罩。</figcaption>
+<figcaption>在 Nuke 中通过 DeepRead、DeepMerge 与 DeepToImage 合并多层 Blender Cycles Deep EXR，在半透明、体积雾与毛发边缘保留每像素多采样深度。</figcaption>
 </figure>
 
 ### 一键重建灯光组（Auto Light Shuffle）

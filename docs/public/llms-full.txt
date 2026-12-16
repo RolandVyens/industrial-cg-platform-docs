@@ -38,6 +38,12 @@ Windows full-history builds require restoring pinned Qt wheels and Blender upstr
 ### FAQ — https://cgweave.com/en/industrial-cg-platform/guide/faq
 FAQ on stock Blender file exchange, identifying the build, add-ons, CPU and OptiX, ViewLayer Manager and the Linux Beta.
 
+### Tutorials Hub — https://cgweave.com/en/tutorials/
+Unified video (`@CGWeave`) and written tutorials covering Cycles Deep EXR compositing, EXR Overscan, Lightgroup Lobe Passes, and Blender-to-Nuke VFX pipelines.
+
+### About the Project — https://cgweave.com/en/industrial-cg-platform/about/
+Explains the production motivation behind Industrial CG Platform, its relationship to upstream Blender, sponsorship options, credits, and GNU GPL v3 or later (`GPL-3.0-or-later`) licensing alongside bundled third-party Qt components.
+
 ### Development Tracking — https://cgweave.com/en/feature-tracking
 Tracks shipped production features (Real-Time World Light Fog `Atmosphere Volume`, Built-in MCP Server `icp-blender-mcp`, Light Motion Blur — ported from Blender QCycles, World Volume Deep Support, Native Cycles Deep EXR, Deep EXR Architecture Upgrade v2, EXR Overscan, Lightgroup Lobe Passes, Artistic Shadow Color, and Qt ViewLayer Manager), active R&D (Linux Platform Support — 5.3.1 & 5.2.5 LTS Linux x64 Beta on Rocky Linux 8.10 / EL8 baseline), and planned roadmap directions (No Direct Lighting, Collection Material Override, Arbitrary LPE, Collection Visibility Control Upgrade, High Performance Data Manipulation Layer / Script Engine, Rendering Trace Set, Per-Shader & Per-Object Extra Samples, High-Performance Animation Initiative (targeting 100× rig evaluation performance), Viewport Lightgroup Preview, Qt Light Manager, and Qt Override Manager). Provides milestone checklists and status cards across the platform lifecycle.
 

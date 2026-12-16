@@ -8,8 +8,8 @@ Welcome to the user manual for **AIO-OCIO** (All in 1 OpenColorIO configuration)
 
 ## **Recommended Reading Order**
 
-1. [General Software Setup](./general-softwares) — Integrating with Maya, Nuke, Houdini, and setting system environment variables.
-2. [Blender Setup](./blender-setup) — Custom overrides for Blender and setting up the Lin709 workflow.
+1. [General Software Setup](/en/aio-ocio/manual/general-softwares) — Integrating with Maya, Nuke, Houdini, and setting system environment variables.
+2. [Blender Setup](/en/aio-ocio/manual/blender-setup) — Custom overrides for Blender and setting up the Lin709 workflow.
 
 ---
 

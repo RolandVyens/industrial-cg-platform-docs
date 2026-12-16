@@ -27,7 +27,6 @@ La suite Industrial 3D fournit un ensemble de modules complémentaires open-sour
       </div>
     </div>
   </div>
-
   <!-- Light AOV Splitter -->
   <div class="tool-card">
     <img src="/features/light.webp" alt="Industrial Light AOV Splitter" class="tool-preview" />
@@ -45,7 +44,6 @@ La suite Industrial 3D fournit un ensemble de modules complémentaires open-sour
       </div>
     </div>
   </div>
-
   <!-- AIO-OCIO -->
   <div class="tool-card">
     <img src="/features/ocio.webp" alt="AIO-OCIO" class="tool-preview" />

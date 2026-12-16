@@ -1,2 +1,24 @@
 / /en/ 301
 /index.html /en/ 301
+
+# Legacy blog URLs (GSC 404 recovery)
+/zh/blog/blender-light-groups /zh/industrial-cg-platform/features/lightgroup-lobe-passes 301
+/zh/blog/blender-light-groups/ /zh/industrial-cg-platform/features/lightgroup-lobe-passes 301
+/blog/blender-light-groups /en/industrial-cg-platform/features/lightgroup-lobe-passes 301
+/blog/blender-light-groups/ /en/industrial-cg-platform/features/lightgroup-lobe-passes 301
+/blog/nuke-light-groups /en/auto-light-shuffle/ 301
+/blog/nuke-light-groups/ /en/auto-light-shuffle/ 301
+/zh/blog/nuke-light-groups /zh/auto-light-shuffle/ 301
+/zh/blog/nuke-light-groups/ /zh/auto-light-shuffle/ 301
+/blog/blender-aov /en/industrial-aov-connector/ 301
+/blog/blender-aov/ /en/industrial-aov-connector/ 301
+/blog/blender-compositor-camera /en/blender-to-nuke-workflow/ 301
+/blog/blender-compositor-camera/ /en/blender-to-nuke-workflow/ 301
+
+# Locale-prefixed blog roots -> shared English devlog
+/en/blog /blog/ 301
+/en/blog/ /blog/ 301
+/zh/blog /blog/ 301
+/zh/blog/ /blog/ 301
+/fr/blog /blog/ 301
+/fr/blog/ /blog/ 301

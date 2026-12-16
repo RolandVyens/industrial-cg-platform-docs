@@ -8,8 +8,8 @@ description: "欢迎阅读 Blender 插件 Industrial Light AOV Splitter 的官�
 
 ## **推荐阅读顺序**
 
-1. [使用说明与规范](./usage) — 了解如何配置灯光集合、命名规则以及视窗测试。
-2. [Nuke 自动合成集成](./nuke-setup) — 了解如何在 Nuke 后期合成软件中配置自动分流/拼合脚本。
+1. [使用说明与规范](/zh/industrial-light-aov-splitter/manual/usage) — 了解如何配置灯光集合、命名规则以及视窗测试。
+2. [Nuke 自动合成集成](/zh/industrial-light-aov-splitter/manual/nuke-setup) — 了解如何在 Nuke 后期合成软件中配置自动分流/拼合脚本。
 
 ---
 

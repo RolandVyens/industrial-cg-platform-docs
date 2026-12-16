@@ -7,10 +7,10 @@ description: "Welcome to the official user manual for the Industrial AOV Connect
 Welcome to the official user manual for the **Industrial AOV Connector** plugin.
 
 ## **Recommended Reading Order**
-1. [Basic Mode](./basic-mode) — Understanding the basic setup and primary controls.
-2. [Preferences](./preference) — Customizing naming conventions, denoising, and render settings.
-3. [Advanced Mode](./advanced-mode) — Exploring EXR codec formats and Independent DATA layers.
-4. [Fake Deep](./fakedeep) — Utilizing material-based depth for deep compositing workflows.
+1. [Basic Mode](/en/industrial-aov-connector/manual/basic-mode) — Understanding the basic setup and primary controls.
+2. [Preferences](/en/industrial-aov-connector/manual/preference) — Customizing naming conventions, denoising, and render settings.
+3. [Advanced Mode](/en/industrial-aov-connector/manual/advanced-mode) — Exploring EXR codec formats and Independent DATA layers.
+4. [Fake Deep](/en/industrial-aov-connector/manual/fakedeep) — Utilizing material-based depth for deep compositing workflows.
 
 ---
 
