@@ -26,6 +26,17 @@ If this project helps your studio, course, pipeline, or personal production work
 - Support the creator on [Afdian (爱发电)](https://www.ifdian.net/a/mogubobi2)
 - Star the repository and share it with Blender and VFX artists who need stronger production workflows
 
+## Community & Contact
+
+Join our community channels for workflow Q&A, release announcements, video walkthroughs, and studio pipeline discussions:
+
+- **Discord Community**: [discord.com/invite/qGyYXUNTnm](https://discord.com/invite/qGyYXUNTnm) — Real-time VFX workflow Q&A, feedback, and testing discussions
+- **YouTube**: [@cgweave](https://www.youtube.com/@cgweave) — Video tutorials, feature walkthroughs, and engineering demos
+- **Bilibili**: [蘑菇波比2 (`space.bilibili.com/188888992`)](https://space.bilibili.com/188888992) — Chinese video tutorials and technical updates
+- **LinkedIn**: [Yankai Qi](https://www.linkedin.com/in/yankai-qi-50b624454/) — Studio inquiries, pipeline collaboration, and professional updates
+- **WeChat**: `unleaff` — Direct technical exchange and studio collaboration
+- **GitHub**: [RolandVyens/industrial-cg-platform](https://github.com/RolandVyens/industrial-cg-platform) — Source code, releases, and issue tracking
+
 ## Upstream Relationship
 
 Industrial CG Platform is derived from Blender.

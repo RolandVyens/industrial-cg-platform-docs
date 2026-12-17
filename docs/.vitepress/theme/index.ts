@@ -3,6 +3,7 @@ import { useRoute, useRouter } from 'vitepress'
 import { computed, defineComponent, h, onBeforeUnmount, onMounted, Transition } from 'vue'
 import FeatureTrackingBoard from './components/FeatureTrackingBoard.vue'
 import TutorialsHub from './components/TutorialsHub.vue'
+import CommunityFooterBar from './components/CommunityFooterBar.vue'
 import './custom.css'
 
 const DynamicBrandLayout = defineComponent({
@@ -75,7 +76,8 @@ const DynamicBrandLayout = defineComponent({
             Transition,
             { name: 'vp-brand-switch', mode: 'out-in' },
             () => h('span', { key: brandTitle.value, class: 'vp-dynamic-brand-title' }, brandTitle.value)
-          )
+          ),
+        'layout-bottom': () => h(CommunityFooterBar),
       })
   }
 })

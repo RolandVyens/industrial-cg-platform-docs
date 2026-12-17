@@ -68,8 +68,8 @@
     "blob": "ddb2465e58e3e33db40ef7db2c377d3b100dcd63"
   },
   "en/index.md": {
-    "lastmod": "2026-11-28T07:47:24.000Z",
-    "blob": "66265c1571d79e4a71fac5972134cff90062fa87"
+    "lastmod": "2026-12-17T16:44:48.000Z",
+    "blob": "f73b3810e401830d333f3db584b1dd654a2a9198"
   },
   "en/industrial-aov-connector/index.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -96,8 +96,8 @@
     "blob": "c5604b53e5a493b805840cdb1fb626f57b96f513"
   },
   "en/industrial-cg-platform/about/index.md": {
-    "lastmod": "2026-11-28T07:47:24.000Z",
-    "blob": "709c3b6523978e431a6befbf6302cd84e8c3b3a1"
+    "lastmod": "2026-12-17T16:44:48.000Z",
+    "blob": "248aa11fb56363c4b6d21b82932956b50b5114b6"
   },
   "en/industrial-cg-platform/api/bqt-usage.md": {
     "lastmod": "2026-12-14T15:03:10.000Z",
@@ -124,7 +124,7 @@
     "blob": "c5dbdbda5b324cb604a348083bf3b27b1df085bd"
   },
   "en/industrial-cg-platform/features/atmosphere-volume.md": {
-    "lastmod": "2026-12-16T16:38:45.000Z",
+    "lastmod": "2026-12-16T16:38:53.000Z",
     "blob": "7fe435c75eb14082820437b9e67165944547fd1f"
   },
   "en/industrial-cg-platform/features/deep-exr.md": {
@@ -172,7 +172,7 @@
     "blob": "c00b94924068a653ba2ab5934cad87ef7cb6e0a8"
   },
   "en/industrial-cg-platform/index.md": {
-    "lastmod": "2026-12-16T16:38:45.000Z",
+    "lastmod": "2026-12-16T16:38:53.000Z",
     "blob": "c3aa92ba521ad65797c66f553d2969eb2d963577"
   },
   "en/industrial-cg-platform/releases/5.2.0-2026-05-19.md": {
@@ -252,8 +252,8 @@
     "blob": "33ac8edb81d26845d7b8be0fc55896d83910bfa3"
   },
   "fr/index.md": {
-    "lastmod": "2026-11-28T07:47:24.000Z",
-    "blob": "1bbdcba207dc6869d0f6e6b426c86bbb16d1cf19"
+    "lastmod": "2026-12-17T16:44:48.000Z",
+    "blob": "378f2a60bb4047514ad3f01d12caa9ecd71c5e3d"
   },
   "fr/industrial-aov-connector/index.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -280,8 +280,8 @@
     "blob": "9ab102171cc62e306cee18ea1e53c55922b7168b"
   },
   "fr/industrial-cg-platform/about/index.md": {
-    "lastmod": "2026-11-28T07:47:24.000Z",
-    "blob": "3a6fbb16e62aee38fcf78909333e38eeadca97eb"
+    "lastmod": "2026-12-17T16:44:48.000Z",
+    "blob": "8627df7b7f2da648d3fd599c68b1fd91ef5a009e"
   },
   "fr/industrial-cg-platform/api/bqt-usage.md": {
     "lastmod": "2026-12-14T15:03:10.000Z",
@@ -308,7 +308,7 @@
     "blob": "ed10dfdab3aed71e2e4d13b45b9d649d99c4dc98"
   },
   "fr/industrial-cg-platform/features/atmosphere-volume.md": {
-    "lastmod": "2026-12-16T16:38:45.000Z",
+    "lastmod": "2026-12-16T16:38:53.000Z",
     "blob": "9d7a4fab59ce00a2603ded90de70ffe517d755fb"
   },
   "fr/industrial-cg-platform/features/deep-exr.md": {
@@ -356,7 +356,7 @@
     "blob": "a3e6caf7c690b94e63248bde2794d6399606f1ac"
   },
   "fr/industrial-cg-platform/index.md": {
-    "lastmod": "2026-12-16T16:38:45.000Z",
+    "lastmod": "2026-12-16T16:38:53.000Z",
     "blob": "26966ab66b15edbd56e382f85fc067873dc7b5b8"
   },
   "fr/industrial-cg-platform/releases/5.2.0-2026-05-19.md": {
@@ -440,8 +440,8 @@
     "blob": "e01991fcec0e2a91af2146018e6f2505c06262b3"
   },
   "zh/index.md": {
-    "lastmod": "2026-11-28T07:47:24.000Z",
-    "blob": "6bca88f12f29b94accccbae9990f5419182f57a1"
+    "lastmod": "2026-12-17T16:44:48.000Z",
+    "blob": "bc430f174d3b1ea552ea61bfbd138cbffb5fcfda"
   },
   "zh/industrial-aov-connector/index.md": {
     "lastmod": "2026-11-18T11:40:10.000Z",
@@ -468,8 +468,8 @@
     "blob": "2e4da654d2ef1740678c7cb9dba39ef9e77b00d3"
   },
   "zh/industrial-cg-platform/about/index.md": {
-    "lastmod": "2026-11-28T07:47:24.000Z",
-    "blob": "ddb83f416c71efacc27c8cfef15d418ccbdc1d4e"
+    "lastmod": "2026-12-17T16:44:48.000Z",
+    "blob": "296394161977d8344ca405a59fba086712f8efee"
   },
   "zh/industrial-cg-platform/api/bqt-usage.md": {
     "lastmod": "2026-12-14T15:03:10.000Z",
@@ -496,7 +496,7 @@
     "blob": "98b0b990bd24c1ef20d0037dc9ee435227dae098"
   },
   "zh/industrial-cg-platform/features/atmosphere-volume.md": {
-    "lastmod": "2026-12-16T16:38:45.000Z",
+    "lastmod": "2026-12-16T16:38:53.000Z",
     "blob": "2e5223761356d561976ef21462176d7d407887a9"
   },
   "zh/industrial-cg-platform/features/deep-exr.md": {
@@ -544,7 +544,7 @@
     "blob": "2e6f349f32cf1578916eec8f062ed1ee3c878ce8"
   },
   "zh/industrial-cg-platform/index.md": {
-    "lastmod": "2026-12-16T16:38:45.000Z",
+    "lastmod": "2026-12-16T16:38:53.000Z",
     "blob": "219b48331d4d4a9a5f8988f3436cd83fb182d975"
   },
   "zh/industrial-cg-platform/releases/5.2.0-2026-05-19.md": {

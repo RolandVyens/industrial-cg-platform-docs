@@ -582,10 +582,15 @@ export function buildSeoHead(context: TransformContext): HeadConfig[] {
           sameAs: [
             'https://github.com/RolandVyens/industrial-cg-platform',
             'https://github.com/RolandVyens/industrial-cg-platform-docs',
+            'https://github.com/RolandVyens/industrial-cg-platform-mcp',
             'https://github.com/RolandVyens/Industrial-AOV-Connector',
             'https://github.com/RolandVyens/Industrial-Light-AOV-Splitter',
             'https://github.com/RolandVyens/auto-light-shuffle',
             'https://github.com/RolandVyens/AIO-OCIO',
+            'https://www.youtube.com/@cgweave',
+            'https://space.bilibili.com/188888992',
+            'https://discord.com/invite/qGyYXUNTnm',
+            'https://www.linkedin.com/in/yankai-qi-50b624454/',
           ],
         },
         {

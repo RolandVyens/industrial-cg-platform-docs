@@ -47,6 +47,9 @@ Explains the production motivation behind Industrial CG Platform, its relationsh
 ### Development Tracking — https://cgweave.com/en/feature-tracking
 Tracks shipped production features (Real-Time World Light Fog `Atmosphere Volume`, Built-in MCP Server `icp-blender-mcp`, Light Motion Blur — ported from Blender QCycles, World Volume Deep Support, Native Cycles Deep EXR, Deep EXR Architecture Upgrade v2, EXR Overscan, Lightgroup Lobe Passes, Artistic Shadow Color, and Qt ViewLayer Manager), active R&D (Linux Platform Support — 5.3.1 & 5.2.5 LTS Linux x64 Beta on Rocky Linux 8.10 / EL8 baseline), and planned roadmap directions (No Direct Lighting, Collection Material Override, Arbitrary LPE, Collection Visibility Control Upgrade, High Performance Data Manipulation Layer / Script Engine, Rendering Trace Set, Per-Shader & Per-Object Extra Samples, High-Performance Animation Initiative (targeting 100× rig evaluation performance), Viewport Lightgroup Preview, Qt Light Manager, and Qt Override Manager). Provides milestone checklists and status cards across the platform lifecycle.
 
+### Tutorials Hub — https://cgweave.com/en/tutorials/
+Unified Tutorials page combining official video walkthroughs from YouTube (`@cgweave`) and Bilibili (`蘑菇波比2`) with original written VFX tutorials covering Deep EXR, EXR Overscan, Lightgroup Lobe Passes, and Blender-to-Nuke compositing.
+
 ## Core Platform Features
 
 ### Deep EXR — https://cgweave.com/en/industrial-cg-platform/features/deep-exr
@@ -120,3 +123,12 @@ Details why per-lightgroup direct and indirect lobe separation is essential for 
 
 ### Code Quality Month — https://cgweave.com/blog/posts/2026-06-29-code-quality-month
 Documents the W0-W6 stabilization campaign prior to Blender 5.2 release, including Deep EXR memory reduction and packaging hardening.
+
+## Community & Official Channels
+
+- **Discord Community**: https://discord.com/invite/qGyYXUNTnm — Real-time VFX workflow Q&A, testing feedback, and community discussions.
+- **YouTube**: https://www.youtube.com/@cgweave — Official video tutorials, feature walkthroughs, and engineering demos.
+- **Bilibili**: https://space.bilibili.com/188888992 (蘑菇波比2) — Official Chinese video tutorials and engineering updates.
+- **LinkedIn**: https://www.linkedin.com/in/yankai-qi-50b624454/ — Studio inquiries, pipeline collaboration, and professional updates.
+- **WeChat**: `unleaff` — Direct technical exchange and studio collaboration.
+- **GitHub (MCP Server)**: https://github.com/RolandVyens/industrial-cg-platform-mcp — Bundled MCP server and Blender add-on repository.

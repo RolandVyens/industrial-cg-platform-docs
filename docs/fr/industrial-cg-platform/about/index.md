@@ -26,6 +26,17 @@ Si ce projet aide votre studio, votre cours, votre pipeline ou votre travail de 
 - Soutenez le créateur sur [Afdian](https://www.ifdian.net/a/mogubobi2)
 - Mettez une étoile (Star) sur le dépôt et partagez-le avec les artistes Blender et VFX qui ont besoin de flux de travail de production plus solides
 
+## Communauté et contact
+
+Rejoignez nos canaux officiels pour les questions de pipeline, les annonces de versions, les tutoriels vidéo et les échanges avec les studios :
+
+- **Communauté Discord** : [discord.com/invite/qGyYXUNTnm](https://discord.com/invite/qGyYXUNTnm) — Entraide VFX en direct, retours et discussions de test
+- **YouTube** : [@cgweave](https://www.youtube.com/@cgweave) — Tutoriels vidéo, présentations de fonctionnalités et démos d'ingénierie
+- **Bilibili** : [蘑菇波比2 (`space.bilibili.com/188888992`)](https://space.bilibili.com/188888992) — Tutoriels vidéo en chinois et actualités techniques
+- **LinkedIn** : [Yankai Qi](https://www.linkedin.com/in/yankai-qi-50b624454/) — Contacts studios, collaborations pipeline et réseau professionnel
+- **WeChat** : `unleaff` — Échanges techniques directs et collaborations studio
+- **GitHub** : [RolandVyens/industrial-cg-platform](https://github.com/RolandVyens/industrial-cg-platform) — Code source, versions publiées et suivi des tickets
+
 ## Relation avec l'Amont (Upstream)
 
 Industrial CG Platform est dérivé de Blender.

@@ -145,7 +145,8 @@ description: "免费下载 Industrial CG Platform (Windows x64)：面向 Nuke、
 <div style="text-align: center; margin-top: 4rem; padding-top: 4rem;">
   <h2 style="margin-bottom: 1rem; font-weight: 600; font-size: 1.5rem;">支持与赞助开发</h2>
   <p style="color: var(--vp-c-text-2); margin-bottom: 2rem;">Industrial 3D 流程工具集是作为专注于生产的开源研发项目进行开发的。</p>
-  <div style="display: flex; gap: 1rem; justify-content: center;">
+  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
     <a class="VPButton medium brand" href="/zh/donate">赞助支持项目</a>
+    <a class="VPButton medium alt" href="https://discord.com/invite/qGyYXUNTnm" target="_blank" rel="noopener noreferrer">加入 Discord 社区</a>
   </div>
 </div>

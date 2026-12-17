@@ -145,7 +145,8 @@ description: "Téléchargez Industrial CG Platform (Windows x64), un fork VFX ba
 <div style="text-align: center; margin-top: 4rem; padding-top: 4rem;">
   <h2 style="margin-bottom: 1rem; font-weight: 600; font-size: 1.5rem;">Soutenir le développement</h2>
   <p style="color: var(--vp-c-text-2); margin-bottom: 2rem;">Les outils Industrial 3D sont développés sous forme de projets R&D open-source axés sur la production.</p>
-  <div style="display: flex; gap: 1rem; justify-content: center;">
+  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
     <a class="VPButton medium brand" href="/fr/donate">Soutenir le Projet</a>
+    <a class="VPButton medium alt" href="https://discord.com/invite/qGyYXUNTnm" target="_blank" rel="noopener noreferrer">Rejoindre Discord</a>
   </div>
 </div>

@@ -19,6 +19,7 @@
 - [Tutorials Hub](https://cgweave.com/en/tutorials/): Video tutorials (`@CGWeave`) and written VFX workflow guides for Cycles Deep EXR, EXR Overscan, and Nuke compositing.
 - [About the Project](https://cgweave.com/en/industrial-cg-platform/about/): Project mission, upstream Blender relationship, credits, and GPL-3.0-or-later licensing details.
 - [Development Tracking](https://cgweave.com/en/feature-tracking): Live status of shipped features, active R&D, and planned roadmap items.
+- [Tutorials Hub](https://cgweave.com/en/tutorials/): Official YouTube (`@cgweave`) & Bilibili (`蘑菇波比2`) video episodes and original written VFX tutorials.
 
 ## Core Platform Features
 
@@ -56,6 +57,14 @@
 - [Blender Deep EXR in Nuke](https://cgweave.com/blog/posts/2026-07-22-deep-exr-compositing): Per-sample depth compositing for overlapping transparency, volumetrics, hair, and motion-blurred edges in Nuke.
 - [Lightgroup Lobe Passes in Nuke](https://cgweave.com/blog/posts/2026-07-22-lightgroup-lobe-passes): Separating direct and indirect diffuse, glossy, transmission, and volume passes per lightgroup.
 - [Code Quality Month](https://cgweave.com/blog/posts/2026-06-29-code-quality-month): W0-W6 refactoring and Deep EXR memory reduction log.
+
+## Community & Official Channels
+
+- [Discord Community](https://discord.com/invite/qGyYXUNTnm): Real-time VFX workflow Q&A, testing feedback, and community discussion.
+- [YouTube (@cgweave)](https://www.youtube.com/@cgweave): Official video tutorials, feature walkthroughs, and demos.
+- [Bilibili (蘑菇波比2)](https://space.bilibili.com/188888992): Official Chinese video tutorials and engineering updates.
+- [LinkedIn](https://www.linkedin.com/in/yankai-qi-50b624454/): Studio collaboration and professional contact.
+- WeChat: `unleaff`
 
 ## Multilingual Documentation
 

@@ -26,6 +26,17 @@ Industrial CG Platform 是作为专注于生产的开源研发项目进行开发
 - 在 [爱发电 (Afdian)](https://www.ifdian.net/a/mogubobi2) 上支持开发者
 - 给这个仓库点个 Star，并将其分享给需要更强生产流程的 Blender 和 VFX 艺术家们
 
+## 社区与联系
+
+欢迎通过以下官方频道参与流程交流、获取版本更新、观看视频教程或联系工作室合作：
+
+- **Discord 社区**：[discord.com/invite/qGyYXUNTnm](https://discord.com/invite/qGyYXUNTnm) — 实时 VFX 流程问答、测试反馈与社区讨论
+- **YouTube**：[@cgweave](https://www.youtube.com/@cgweave) — 视频教程、功能演示与工程研发分享
+- **B 站**：[蘑菇波比2 (`space.bilibili.com/188888992`)](https://space.bilibili.com/188888992) — 中文视频教程与版本动态
+- **LinkedIn**：[Yankai Qi](https://www.linkedin.com/in/yankai-qi-50b624454/) — 工作室对接、管线合作与职业联络
+- **微信**：`unleaff` — 技术交流与工作室管线合作
+- **GitHub**：[RolandVyens/industrial-cg-platform](https://github.com/RolandVyens/industrial-cg-platform) — 源码仓库、版本发布与问题反馈
+
 ## 上游关系
 
 Industrial CG Platform 衍生自 Blender。
