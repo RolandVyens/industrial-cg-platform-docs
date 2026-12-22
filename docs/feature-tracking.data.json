@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "upstream": {
     "repo": "RolandVyens/industrial-cg-platform",
-    "branch": "industrial-cg-platform",
+    "branch": "main",
     "roadmapPath": "ROADMAP.json",
     "localRepoRelative": "../blender"
   },
@@ -1470,6 +1470,38 @@
           "titleHtml": "Gestionnaire d'Overrides Qt (<code>Qt Override Manager</code>)",
           "badge": "Prévu",
           "descHtml": "Fenêtre Qt autonome dédiée à la création, l'inspection et la gestion par lots des remplacements de rendu (Overrides) par ViewLayer et par collection dans les plans VFX multicouches.",
+          "milestones": []
+        }
+      }
+    },
+    {
+      "id": "indirect-library-version-override",
+      "status": "planned",
+      "progress": 0,
+      "module": "Core · Libraries",
+      "thumb": null,
+      "thumbPosition": null,
+      "releaseTrack": null,
+      "releaseTag": null,
+      "syncedHash": "3364d8b0dccfca17",
+      "links": [],
+      "i18n": {
+        "en": {
+          "titleHtml": "Shot-Level Indirect Library Version Override",
+          "badge": "Planned",
+          "descHtml": "Allows multiple shots sharing the same published asset file to independently select which version of an indirectly linked lookdev library to load—storing the version choice per shot without duplicating model or rig publishes.",
+          "milestones": []
+        },
+        "zh": {
+          "titleHtml": "镜头级间接库版本覆盖 (<code>Indirect Library Version Override</code>)",
+          "badge": "规划中",
+          "descHtml": "支持多个镜头共用同一份资产发布文件时，各自独立选择其间接引用的外观库版本；版本选择保存在镜头文件内，无需为切换外观重复保存模型和绑定。",
+          "milestones": []
+        },
+        "fr": {
+          "titleHtml": "Remplacement de version de bibliothèque indirecte par plan (<code>Indirect Library Version Override</code>)",
+          "badge": "Prévu",
+          "descHtml": "Permet à plusieurs plans partageant le même fichier d'actif publié de choisir indépendamment la version d'une bibliothèque d'apparence liée indirectement, en enregistrant le choix par plan sans dupliquer les modèles ni les rigs.",
           "milestones": []
         }
       }

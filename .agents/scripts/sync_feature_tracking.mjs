@@ -113,7 +113,8 @@ function findLocalWorktreeOnBranch(localRepoDir, branch) {
 
 function tryLoadLocalRoadmap(upstreamCfg) {
   const roadmapRel = upstreamCfg?.roadmapPath || 'ROADMAP.json'
-  const branch = upstreamCfg?.branch || 'industrial-cg-platform'
+  const remoteBranch = upstreamCfg?.branch || 'main'
+  const branch = remoteBranch === 'main' ? 'industrial-cg-platform/main' : remoteBranch
   const localRepoRel = upstreamCfg?.localRepoRelative || '../blender'
   const localRepoDir = path.resolve(repoRoot, localRepoRel)
 
@@ -121,7 +122,7 @@ function tryLoadLocalRoadmap(upstreamCfg) {
     return null
   }
 
-  // 1. Prefer an active worktree checked out on the target upstream branch (e.g. industrial-cg-platform)
+  // 1. Prefer an active worktree checked out on the target upstream branch (e.g. industrial-cg-platform/main)
   const branchWorktree = findLocalWorktreeOnBranch(localRepoDir, branch)
   if (branchWorktree) {
     const candidate = path.join(branchWorktree, roadmapRel)
@@ -189,7 +190,7 @@ async function loadUpstreamRoadmap(upstreamCfg, args) {
     return { source: 'local_repo_not_found', origin: 'local_only', status: 'not_found_local', data: null }
   }
 
-  const branch = upstreamCfg.branch || 'industrial-cg-platform'
+  const branch = upstreamCfg.branch || 'main'
   const url = `https://raw.githubusercontent.com/${upstreamCfg.repo}/${branch}/${upstreamCfg.roadmapPath}`
   try {
     const res = await fetch(url, {
