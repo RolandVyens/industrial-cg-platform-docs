@@ -8,18 +8,18 @@
     "html_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/tag/industrial-cg-platform-5.3.1-r4",
     "assets": [
       {
-        "id": 883124918,
-        "name": "industrial-cg-platform-5.3.1.zip",
-        "size": 769645922,
-        "download_count": 17,
-        "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.3.1-r4/industrial-cg-platform-5.3.1.zip"
-      },
-      {
         "id": 883127781,
         "name": "industrial-cg-platform-5.3.1-linux-x64-beta.tar.xz",
         "size": 773832268,
         "download_count": 3,
         "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.3.1-r4/industrial-cg-platform-5.3.1-linux-x64-beta.tar.xz"
+      },
+      {
+        "id": 921858504,
+        "name": "industrial-cg-platform-5.3.1.zip",
+        "size": 769645943,
+        "download_count": 0,
+        "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.3.1-r4/industrial-cg-platform-5.3.1.zip"
       }
     ]
   },
@@ -44,6 +44,13 @@
         "size": 752981292,
         "download_count": 0,
         "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.2.5-r4/industrial-cg-platform-5.2.5.zip"
+      },
+      {
+        "id": 921863355,
+        "name": "hotfix-industrial-cg-platform-5.2.5-linux-x64-beta.tar.xz",
+        "size": 758893580,
+        "download_count": 0,
+        "browser_download_url": "https://github.com/RolandVyens/industrial-cg-platform/releases/download/industrial-cg-platform-5.2.5-r4/hotfix-industrial-cg-platform-5.2.5-linux-x64-beta.tar.xz"
       }
     ]
   },
