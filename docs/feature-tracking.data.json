@@ -135,7 +135,7 @@
       "thumbPosition": null,
       "releaseTrack": null,
       "releaseTag": "industrial-cg-platform-5.3.1-r4",
-      "syncedHash": "ac78f041ab8ab680",
+      "syncedHash": "4cb335a9554d9034",
       "links": [
         {
           "href": "/{locale}/industrial-cg-platform/features/atmosphere-volume",
@@ -1503,6 +1503,65 @@
           "badge": "Prévu",
           "descHtml": "Permet à plusieurs plans partageant le même fichier d'actif publié de choisir indépendamment la version d'une bibliothèque d'apparence liée indirectement, en enregistrant le choix par plan sans dupliquer les modèles ni les rigs.",
           "milestones": []
+        }
+      }
+    },
+    {
+      "id": "viewport-geometry-simplification",
+      "status": "planned",
+      "progress": 0,
+      "module": "Viewport Geometry",
+      "thumb": null,
+      "thumbPosition": null,
+      "releaseTrack": null,
+      "releaseTag": null,
+      "syncedHash": "ec0608c37da79d8c",
+      "links": [],
+      "i18n": {
+        "en": {
+          "titleHtml": "Real-Time Viewport Geometry Simplification",
+          "badge": "Planned",
+          "descHtml": "Planned Nanite-style real-time viewport geometry simplification for interactive heavy-scene display, with potential future expansion to EEVEE and Cycles.",
+          "milestones": [
+            {
+              "done": false,
+              "html": "Research and design real-time viewport geometry simplification"
+            },
+            {
+              "done": false,
+              "html": "Evaluate future expansion to EEVEE and Cycles"
+            }
+          ]
+        },
+        "zh": {
+          "titleHtml": "视窗几何体实时简化 (<code>Viewport Geometry Simplification</code>)",
+          "badge": "规划中",
+          "descHtml": "规划 Nanite 式视窗几何体实时简化，面向超大规模场景的交互式流畅预览，后续评估扩展至 EEVEE 与 Cycles 渲染器。",
+          "milestones": [
+            {
+              "done": false,
+              "html": "研究并规划视窗几何体实时简化"
+            },
+            {
+              "done": false,
+              "html": "评估后续扩展至 EEVEE 和 Cycles 的可能性"
+            }
+          ]
+        },
+        "fr": {
+          "titleHtml": "Simplification géométrique temps réel dans le viewport",
+          "badge": "Prévu",
+          "descHtml": "Planification d'une simplification géométrique temps réel de type Nanite pour le viewport afin de fluidifier l'affichage de scènes très denses, avec une extension potentielle vers EEVEE et Cycles.",
+          "milestones": [
+            {
+              "done": false,
+              "html": "Étudier et concevoir la simplification géométrique temps réel dans le viewport"
+            },
+            {
+              "done": false,
+              "html": "Évaluer une extension future vers EEVEE et Cycles"
+            }
+          ]
         }
       }
     }
